@@ -130,5 +130,15 @@
     "label": null,
     "sha256": "66e60496fd47e1825814a39f63c50e4ee4439bdf97f739301bbb433755bac961",
     "size": 27132610
+  },
+  "gh:875029068:2026-12-13T14:51:05Z": {
+    "packageName": "org.aevora.pocket",
+    "versionCode": 487958,
+    "versionName": "2026.12.05-2038",
+    "minSdk": 31,
+    "targetSdk": 35,
+    "label": "Aevora ECHO",
+    "sha256": "7724994d9363d49d13b2b876c511f5e733d558649d7d57f18fff6b5db2f792eb",
+    "size": 78049190
   }
 }

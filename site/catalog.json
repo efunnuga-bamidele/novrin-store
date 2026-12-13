@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T14:18:33Z",
+  "generatedAt": "2026-12-13T14:51:24Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -57,6 +57,65 @@
         }
       },
       "updatedAt": "2026-12-13T14:16:42Z"
+    },
+    {
+      "id": "aevora-echo",
+      "name": "Aevora ECHO",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Your private, on-device AI assistant.",
+      "description": "ECHO is the Aevora AI assistant and avatar. It runs an open language model on the device itself, so your questions stay on your phone unless you choose a cloud model.",
+      "icon": "icons/aevora-echo.png",
+      "accent": "#3fa9ff",
+      "featured": true,
+      "iconUrl": null,
+      "repoUrl": null,
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "AevoraECHO-2026.12.05-2038.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/echo-v2026.12.05-2038/AevoraECHO-2026.12.05-2038.apk",
+          "size": 78049190,
+          "versionName": "2026.12.05-2038",
+          "releasedAt": "2026-12-13T14:51:06Z",
+          "releaseNotes": "Aevora ECHO, your private, on-device AI assistant.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/echo-v2026.12.05-2038",
+          "packageName": "org.aevora.pocket",
+          "versionCode": 487958,
+          "minSdk": 31,
+          "targetSdk": 35,
+          "sha256": "7724994d9363d49d13b2b876c511f5e733d558649d7d57f18fff6b5db2f792eb"
+        }
+      },
+      "updatedAt": "2026-12-13T14:51:06Z"
+    },
+    {
+      "id": "drivesync",
+      "name": "DriveSync",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Google Drive backup and sync for Linux.",
+      "description": "Back up and sync folders on your Linux desktop with Google Drive, with a proper app window, a tray icon and syncing that keeps going in the background. Only new or changed files are uploaded.",
+      "icon": "icons/drivesync.png",
+      "accent": "#1e88e5",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/drivesync",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "DriveSync-0.1.2-x86_64.AppImage",
+          "url": "https://github.com/efunnuga-bamidele/drivesync/releases/download/v0.1.2/DriveSync-0.1.2-x86_64.AppImage",
+          "size": 81066488,
+          "versionName": "0.1.2",
+          "releasedAt": "2026-12-13T14:50:45Z",
+          "releaseNotes": "DriveSync 0.1.2: Google Drive backup and sync for Linux.\n\n- Fixed: the dock showed a question-mark icon.\n- Failed syncs now show rclone's own error message.\n- No more font warnings on newer Linux setups.\n- DriveSync adds itself to your app menu on first launch.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/drivesync/releases/tag/v0.1.2"
+        }
+      },
+      "updatedAt": "2026-12-13T14:50:45Z"
     },
     {
       "id": "wildkin",
@@ -329,38 +388,6 @@
         }
       },
       "updatedAt": "2026-11-23T18:18:25Z"
-    },
-    {
-      "id": "aevora-echo",
-      "name": "Aevora ECHO",
-      "developer": "BJTM Technologies",
-      "category": "Productivity",
-      "tagline": "Your private, on-device AI assistant.",
-      "description": "ECHO is the Aevora AI assistant and avatar. It runs an open language model on the device itself, so your questions stay on your phone unless you choose a cloud model.",
-      "icon": "icons/aevora-echo.png",
-      "accent": "#3fa9ff",
-      "featured": true,
-      "iconUrl": null,
-      "repoUrl": null,
-      "screenshots": [],
-      "releases": {},
-      "updatedAt": null
-    },
-    {
-      "id": "drivesync",
-      "name": "DriveSync",
-      "developer": "BJTM Technologies",
-      "category": "Productivity",
-      "tagline": "Google Drive backup and sync for Linux.",
-      "description": "Back up and sync folders on your Linux desktop with Google Drive, with a proper app window, a tray icon and syncing that keeps going in the background. Only new or changed files are uploaded.",
-      "icon": "icons/drivesync.png",
-      "accent": "#1e88e5",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/drivesync",
-      "screenshots": [],
-      "releases": {},
-      "updatedAt": null
     }
   ]
 }

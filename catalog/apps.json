@@ -141,9 +141,10 @@
       "sources": [
         {
           "platform": "android",
-          "kind": "drive",
-          "driveId": null,
-          "localPath": "~/Downloads/Aevora ECHO.apk"
+          "kind": "github",
+          "repo": "novrin-store",
+          "tagPrefix": "echo-v",
+          "asset": "^AevoraECHO-.*\\.apk$"
         }
       ]
     },
@@ -222,10 +223,9 @@
       "sources": [
         {
           "platform": "linux",
-          "kind": "drive",
-          "driveId": null,
-          "localPath": "~/Applications/DriveSync.AppImage",
-          "versionName": "0.1.0"
+          "kind": "github",
+          "repo": "drivesync",
+          "asset": "^DriveSync-.*\\.AppImage$"
         }
       ]
     },
