@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T15:55:55Z",
+  "generatedAt": "2026-12-13T15:59:08Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -138,11 +138,11 @@
     },
     {
       "id": "aevora-echo",
-      "name": "Aevora ECHO",
+      "name": "Novrin ECHO",
       "developer": "BJTM Technologies",
       "category": "Productivity",
       "tagline": "Your private, on-device AI assistant.",
-      "description": "ECHO is the Aevora AI assistant and avatar. It runs an open language model on the device itself, so your questions stay on your phone unless you choose a cloud model.",
+      "description": "ECHO is the Novrin AI assistant and avatar. It runs an open language model on the device itself, so your questions stay on your phone unless you choose a cloud model.",
       "icon": "icons/aevora-echo.png",
       "accent": "#3fa9ff",
       "featured": true,
@@ -262,11 +262,11 @@
     },
     {
       "id": "aevora-launcher",
-      "name": "Aevora",
+      "name": "Novrin",
       "developer": "BJTM Technologies",
       "category": "System",
-      "tagline": "The Aevora home screen and system layer.",
-      "description": "The Aevora launcher: My Home, Steam Toolkit, side sliders, standby, backup and app updates, built for the Galaxy Tab S9 FE and the POCO X7.",
+      "tagline": "The Novrin home screen and system layer.",
+      "description": "The Novrin launcher: My Home, Steam Toolkit, side sliders, standby, backup and app updates, built for the Galaxy Tab S9 FE and the POCO X7.",
       "icon": "icons/aevora-launcher.png",
       "accent": "#7c5cff",
       "featured": false,
@@ -294,7 +294,7 @@
     },
     {
       "id": "aevora-chat",
-      "name": "Aevora Chat",
+      "name": "Novrin Chat",
       "developer": "BJTM Technologies",
       "category": "Communication",
       "tagline": "WhatsApp Web on your Linux desktop, done properly.",
@@ -322,11 +322,11 @@
     },
     {
       "id": "aevora-agent",
-      "name": "Aevora Hub Agent",
+      "name": "Novrin Hub Agent",
       "developer": "BJTM Technologies",
       "category": "Tools",
       "tagline": "Let Claude act on your phone, with your approval.",
-      "description": "The Android agent for Aevora Hub. It connects your phone and tablet to Claude and shows an on-device approval card before any risky action.",
+      "description": "The Android agent for Novrin Hub. It connects your phone and tablet to Claude and shows an on-device approval card before any risky action.",
       "icon": "icons/aevora-agent.png",
       "accent": "#5c6bc0",
       "featured": false,
