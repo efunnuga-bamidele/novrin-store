@@ -2,7 +2,7 @@
 // Novrin Publisher: a local desktop app for publishing builds to the Novrin Store.
 // Serves a UI on 127.0.0.1 only, with a random per-launch token. Every action runs the
 // standard CLI (tools/novrin_store.py), so it publishes exactly like the terminal and the connector.
-import { spawn } from "node:child_process";
+import { spawn, execFile } from "node:child_process";
 import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { homedir, tmpdir } from "node:os";
@@ -76,7 +76,11 @@ function catalogData() {
       id: a.id, name: a.name, category: a.category, tagline: a.tagline, description: a.description || "", icon: a.icon, accent: a.accent, repo: a.repo || null,
       releases: Object.fromEntries(Object.entries(live[a.id]?.releases || {}).map(([p, r]) => [p, {
         versionName: r.versionName, versionCode: r.versionCode ?? null, source: r.source, url: r.url, releasedAt: r.releasedAt ?? null,
+        releaseUrl: r.releaseUrl ?? null,
       }])),
+      // The saved GitHub repo each platform follows: new releases there go live by themselves.
+      follows: a.sources.filter((s) => s.kind === "github" && s.repo).map((s) => ({
+        platform: s.platform, repoUrl: `https://github.com/${apps.store.owner}/${s.repo}`, tagPrefix: s.tagPrefix || "" })),
       updatedAt: live[a.id]?.updatedAt ?? null,
     })),
   };
@@ -89,8 +93,43 @@ function takeUpload(id) {
   return u;
 }
 
+/** Run the CLI and collect its output (for quick JSON answers, not publishes). */
+function runCliQuiet(args) {
+  return new Promise((done) => {
+    execFile("python3", [CLI, ...args], { cwd: ROOT, maxBuffer: 8 << 20, env: { ...process.env, PYTHONUNBUFFERED: "1" } },
+      (err, stdout, stderr) => done({ code: err ? (err.code ?? 1) : 0, stdout, stderr }));
+  });
+}
+
+/** Bring this copy of the store up to date with GitHub (apps added or changed elsewhere, catalog updates). */
+function syncRepo() {
+  return new Promise((done) => {
+    if (busy) return done(false);
+    execFile("git", ["pull", "-q", "--rebase", "--autostash"], { cwd: ROOT, timeout: 60_000 }, (err) => done(!err));
+  });
+}
+
 const routes = {
-  "GET /api/catalog": (req, res) => sendJson(res, 200, catalogData()),
+  "GET /api/catalog": async (req, res, url) => {
+    const synced = url.searchParams.get("sync") === "1" ? await syncRepo() : null;
+    sendJson(res, 200, { ...catalogData(), synced });
+  },
+
+  // Which apps have a newer release in their saved repo than the live store shows.
+  "GET /api/check": async (req, res, url) => {
+    if (busy) return sendJson(res, 409, { error: "A publish is running. Check again when it finishes." });
+    const app = url.searchParams.get("app");
+    const r = await runCliQuiet(["check", "--json", ...(app ? ["--app", app] : [])]);
+    if (r.code !== 0) {
+      const msg = (r.stderr.match(/^error: (.*)$/m) || [])[1] || "The check failed.";
+      return sendJson(res, 502, { error: msg });
+    }
+    try { sendJson(res, 200, JSON.parse(r.stdout.trim().split("\n").pop())); }
+    catch { sendJson(res, 502, { error: "The check returned something unexpected." }); }
+  },
+
+  // Put every waiting release live now.
+  "POST /api/apply": (req, res) => runCli(res, ["check", "--apply"]),
 
   "POST /api/ping": (req, res) => { lastSeen = Date.now(); sendJson(res, 200, { ok: true, busy }); },
 

@@ -70,6 +70,13 @@ the newest release live by itself: no link to paste per release. In a repo with 
 is still picked up. In a repo shared by several apps (novrin-store, novrin-kids), files go by name, so a
 renamed file there needs its release linked once.
 
+
+**In the Publisher:** each app page shows the repo it follows, the release the store has (with a link
+to it), and **Check for new release**. When something newer is waiting, **Publish it now** puts it live
+straight away instead of within 15 minutes. The Publisher checks every app when it opens and every
+15 minutes while it's open, and marks apps with a waiting release **New** in the list. Refresh (↻ or F5)
+loads apps added or changed elsewhere. From a terminal: `python3 tools/novrin_store.py check`
+(`--apply` to publish what's waiting).
 ## Making sure every future app lands in the store
 
 Option A (zero config): in the app's GitHub repo, add the topic **`novrin-store`** and attach the

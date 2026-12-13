@@ -5,7 +5,7 @@ const token = (location.hash.match(/t=([0-9a-f]+)/) || [])[1] || sessionStorage.
 if (token) { sessionStorage.setItem("novrin-token", token); history.replaceState(null, "", location.pathname); }
 
 const $ = (s, root = document) => root.querySelector(s);
-const state = { data: null, selected: null, filter: "" };
+const state = { data: null, selected: null, filter: "", check: null, checking: false };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmtSize = (n) => { const u = ["B", "KB", "MB", "GB"]; let i = 0; while (n >= 1024 && i < 3) { n /= 1024; i++; } return `${n.toFixed(i ? 1 : 0)} ${u[i]}`; };
@@ -25,8 +25,8 @@ function iconHtml(app, cls = "") {
 }
 const versionLine = (app) => Object.entries(app.releases).map(([p, r]) => `${PLAT[p] || p} ${r.versionName || ""}`.trim()).join(" · ") || "No builds yet";
 
-async function loadCatalog() {
-  state.data = await (await api("/api/catalog")).json();
+async function loadCatalog(sync = false) {
+  state.data = await (await api(`/api/catalog${sync ? "?sync=1" : ""}`)).json();
   $("#storeLink").href = state.data.store.siteUrl;
   renderList();
 }
@@ -34,10 +34,79 @@ async function loadCatalog() {
 function renderList() {
   const q = state.filter.toLowerCase();
   const apps = state.data.apps.filter((a) => !q || `${a.name} ${a.id}`.toLowerCase().includes(q));
-  $("#appList").innerHTML = apps.map((a) => `
+  $("#appList").innerHTML = apps.map((a) => {
+    const waiting = checkFor(a.id).filter((r) => r.status === "new" || r.status === "unmatched");
+    const badge = waiting.length ? `<span class="badge" title="A newer release is waiting">New ${esc(waiting[0].latest && waiting[0].status === "new" ? waiting[0].latest : waiting[0].newestTag || "")}</span>` : "";
+    return `
     <button class="app-item ${a.id === state.selected ? "on" : ""}" data-id="${esc(a.id)}">
-      ${iconHtml(a)}<div class="t"><div class="n">${esc(a.name)}</div><div class="v">${esc(versionLine(a))}</div></div>
-    </button>`).join("") || '<div class="hint" style="padding:8px">No matches</div>';
+      ${iconHtml(a)}<div class="t"><div class="n">${esc(a.name)}</div><div class="v">${esc(versionLine(a))}</div></div>${badge}
+    </button>`;
+  }).join("") || '<div class="hint" style="padding:8px">No matches</div>';
+}
+
+/* ---------------- new releases in the saved repos ---------------- */
+
+const checkFor = (id) => (state.check?.results || []).filter((r) => r.app === id);
+const ago = (iso) => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`; };
+
+/** Check every app's saved repo (or one app's). Updates the badges and the open app page. */
+async function checkReleases(appId = null) {
+  if (state.checking) return state.check;
+  state.checking = true;
+  $("#checkStatus").textContent = "Checking GitHub for new releases…";
+  try {
+    const res = await api(`/api/check${appId ? `?app=${encodeURIComponent(appId)}` : ""}`);
+    const j = await res.json();
+    if (!res.ok) throw new Error(j.error || `HTTP ${res.status}`);
+    if (appId && state.check) {
+      state.check = { checkedAt: j.checkedAt, results: [...state.check.results.filter((r) => r.app !== appId), ...j.results] };
+    } else {
+      state.check = j;
+    }
+    const waiting = new Set(state.check.results.filter((r) => r.status === "new").map((r) => r.app));
+    $("#checkStatus").textContent = waiting.size
+      ? `${waiting.size} app${waiting.size > 1 ? "s have" : " has"} a new release · checked ${ago(state.check.checkedAt)}`
+      : `All apps up to date · checked ${ago(state.check.checkedAt)}`;
+  } catch (e) {
+    $("#checkStatus").textContent = `Couldn't check: ${e.message}`;
+  } finally {
+    state.checking = false;
+    renderList();
+    if (state.selected && $("#main [data-slot=follow]")) renderFollow(state.data.apps.find((a) => a.id === state.selected));
+  }
+  return state.check;
+}
+
+/** The app page's "Updates from GitHub" card: the saved links and what the last check found. */
+function renderFollow(app) {
+  const main = $("#main");
+  const slot = (n) => $(`[data-slot="${n}"]`, main);
+  if (!app || !slot("follow")) return;
+  if (!app.follows.length) {
+    slot("followList").innerHTML = `<p class="hint">No GitHub repo saved. Paste the repo link once under <b>GitHub release link</b> below, or set it in <b>Edit listing</b>: after that, new releases are found by themselves.</p>`;
+    slot("check").hidden = true;
+    return;
+  }
+  const results = checkFor(app.id);
+  slot("followList").innerHTML = app.follows.map((f) => {
+    const r = results.find((x) => x.platform === f.platform);
+    const live = app.releases[f.platform];
+    const state_ = !r ? `<span class="hint">not checked yet</span>`
+      : r.status === "new" ? `<b class="new">New release ${esc(r.latest)}</b> waiting (store has ${esc(r.live || "nothing")})`
+      : r.status === "current" ? `Up to date`
+      : r.status === "unmatched" ? `<b class="new">${esc(r.newestTag)}</b> isn't picked up automatically: its file name changed in a repo shared by several apps. <a href="${esc(r.newestReleaseUrl)}" target="_blank" rel="noopener">Link that release</a> once below.`
+      : r.status === "none" ? `No release with a ${esc(PLAT[f.platform] || f.platform)} file yet`
+      : `Check failed: ${esc(r.message || "")}`;
+    return `<div class="follow-row">
+      <div><b>${esc(PLAT[f.platform] || f.platform)}</b> · follows <a href="${esc(f.repoUrl)}/releases" target="_blank" rel="noopener">${esc(f.repoUrl.replace("https://", ""))}</a>${f.tagPrefix ? ` <span class="hint">(tags ${esc(f.tagPrefix)}…)</span>` : ""}</div>
+      <div class="hint">In the store: ${live ? `${esc(live.versionName || "")}${live.releaseUrl ? ` · <a href="${esc(live.releaseUrl)}" target="_blank" rel="noopener">release page</a>` : ""}` : "nothing yet"}</div>
+      <div>${state_}</div>
+    </div>`;
+  }).join("");
+  const waiting = results.filter((r) => r.status === "new");
+  slot("apply").hidden = !waiting.length;
+  slot("apply").textContent = waiting.length ? `Publish ${waiting.map((r) => r.latest).filter((v, i, a) => a.indexOf(v) === i).join(", ")} now` : "Publish it now";
+  slot("checkNote").textContent = state.check ? `Checked ${ago(state.check.checkedAt)}. The store also picks up new releases by itself every 15 minutes.` : "";
 }
 
 /** Read a streamed CLI run into the log; resolves with the exit code. */
@@ -104,6 +173,32 @@ function showApp(id) {
   slot("view").href = `${state.data.store.siteUrl}#/app/${encodeURIComponent(app.id)}`;
   slot("edit").addEventListener("click", () => showNew(app));
   slot("go").textContent = `Publish to ${app.name}`;
+  // The saved repo, ready to use: the link box starts with it.
+  if (app.follows.length) slot("url").value = app.follows[0].repoUrl;
+  renderFollow(app);
+  slot("check").addEventListener("click", async () => {
+    slot("check").disabled = true;
+    slot("check").textContent = "Checking…";
+    await checkReleases(app.id);
+    slot("check").disabled = false;
+    slot("check").textContent = "Check for new release";
+  });
+  slot("apply").addEventListener("click", async () => {
+    const btn = slot("apply"), result = slot("checkResult");
+    btn.disabled = true;
+    result.hidden = true;
+    try {
+      const run = await streamRun(await api("/api/apply", { method: "POST" }), slot("checkLog"));
+      result.hidden = false;
+      result.className = `result ${run.code === 0 ? "ok" : "err"}`;
+      result.innerHTML = run.code === 0 ? "Published. The live store updates in about a minute." : esc(lastError(run.text));
+      await loadCatalog();
+      await checkReleases();
+      showApp(app.id);
+    } catch (e) {
+      result.hidden = false; result.className = "result err"; result.textContent = e.message;
+    } finally { btn.disabled = false; }
+  });
 
   let mode = "file";
   let file = null;
@@ -252,6 +347,23 @@ $("#filter").addEventListener("input", (e) => { state.filter = e.target.value; r
 $("#newAppBtn").addEventListener("click", () => showNew());
 setInterval(() => api("/api/ping", { method: "POST" }).catch(() => {}), 60_000);
 
-loadCatalog()
-  .then(showWelcome)
+// Refresh: pull what changed on GitHub (apps added or edited elsewhere) and show it, keeping the open page.
+async function refreshAll() {
+  $("#refreshBtn").disabled = true;
+  try {
+    await loadCatalog(true);
+    if (state.selected && state.data.apps.some((a) => a.id === state.selected) && $("#main [data-slot=follow]")) showApp(state.selected);
+  } finally { $("#refreshBtn").disabled = false; }
+  checkReleases();
+}
+$("#refreshBtn").addEventListener("click", refreshAll);
+$("#checkAllBtn").addEventListener("click", () => checkReleases());
+document.addEventListener("keydown", (e) => {
+  if (e.key === "F5" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r")) { e.preventDefault(); refreshAll(); }
+});
+// Check by itself: when the Publisher opens (below), then every 15 minutes while it's open.
+setInterval(() => { loadCatalog(true).then(() => checkReleases()).catch(() => {}); }, 15 * 60_000);
+
+loadCatalog(true)
+  .then(() => { showWelcome(); checkReleases(); })
   .catch((e) => { $("#main").innerHTML = `<div class="empty">${esc(e.message)}</div>`; });

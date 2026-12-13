@@ -106,3 +106,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .side { border-right: 0; border-bottom: 1px solid var(--line); max-height: 40vh; }
   .grid2 { grid-template-columns: 1fr; }
 }
+
+.side-tools { display: flex; gap: 8px; margin-top: 8px; }
+.side-tools .btn { flex: 1; }
+.side-tools .icon-only { flex: none; width: 38px; padding: 0; font-size: 16px; }
+.btn.small { padding: 6px 12px; font-size: 12px; }
+.side-status { font-size: 11px; color: var(--dim); margin: 6px 2px 0; min-height: 14px; }
+.badge { margin-left: auto; flex: none; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+.card.follow { margin-bottom: 18px; }
+.follow-row { display: grid; gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.follow-row:last-child { border-bottom: 0; }
+.follow-row a { color: var(--accent); }
+.follow-row .new { color: var(--ok); }

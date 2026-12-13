@@ -17,6 +17,11 @@
   <div class="layout">
     <aside class="side">
       <button class="btn block" id="newAppBtn">+ New app</button>
+      <div class="side-tools">
+        <button class="btn ghost small" id="checkAllBtn" title="Check every app's saved GitHub repo for a newer release">Check for new releases</button>
+        <button class="btn ghost small icon-only" id="refreshBtn" title="Refresh the app list (F5)" aria-label="Refresh">↻</button>
+      </div>
+      <div class="side-status" id="checkStatus"></div>
       <input class="filter" id="filter" type="search" placeholder="Filter apps">
       <nav id="appList" class="app-list" aria-label="Apps"></nav>
     </aside>
@@ -33,6 +38,18 @@
       </div>
       <button class="btn ghost" data-slot="edit">Edit listing</button>
       <a class="btn ghost" data-slot="view" target="_blank" rel="noopener">View in store ↗</a>
+    </section>
+
+    <section class="card follow" data-slot="follow">
+      <h2>Updates from GitHub</h2>
+      <div data-slot="followList"></div>
+      <div class="actions">
+        <button class="btn ghost" data-slot="check">Check for new release</button>
+        <button class="btn" data-slot="apply" hidden>Publish it now</button>
+        <span class="hint" data-slot="checkNote"></span>
+      </div>
+      <div class="result" data-slot="checkResult" hidden></div>
+      <pre class="log" data-slot="checkLog" hidden></pre>
     </section>
 
     <section class="card">

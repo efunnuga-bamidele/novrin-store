@@ -671,6 +671,76 @@ def list_apps(_args):
         print(f"{a['id']:<18} {a['name']:<20} {plats}")
 
 
+def check_releases(args):
+    """Compare each listing's saved repo with the live store: which apps have a newer release waiting.
+    --apply puts them live now (the store's own job does the same every 15 minutes)."""
+    cfg = load_json(APPS_FILE)
+    owner = cfg["store"]["owner"]
+    token = github_token()
+    url = cfg["store"]["siteUrl"].rstrip("/") + f"/catalog.json?t={int(dt.datetime.now().timestamp())}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "novrin-store-builder"}), timeout=30) as r:
+            live = {a["id"]: a for a in json.loads(r.read())["apps"]}
+    except (OSError, ValueError) as e:
+        raise StoreError(f"Couldn't read the live store ({e}). Check your connection.") from e
+    users = {}
+    for a in cfg["apps"]:
+        for s in a["sources"]:
+            if s.get("repo"):
+                users.setdefault(s["repo"].lower(), set()).add(a["id"])
+    shared = {r for r, ids in users.items() if len(ids) > 1}
+    apps = [find_app(cfg, args.app)] if args.app else cfg["apps"]
+    cache, release_cache, results = load_json(CACHE_FILE, {}), {}, []
+    for app in apps:
+        seen = set()
+        for src in app["sources"]:
+            if src["kind"] != "github" or src["platform"] in seen:
+                continue
+            seen.add(src["platform"])
+            item = {"app": app["id"], "name": app["name"], "platform": src["platform"],
+                    "repoUrl": f"https://github.com/{owner}/{src['repo']}"}
+            try:
+                found = resolve_github_source(src, owner, token, cache, release_cache, src["repo"].lower() in shared)
+            except StoreError as e:
+                results.append({**item, "status": "error", "message": str(e)})
+                continue
+            now = live.get(app["id"], {}).get("releases", {}).get(src["platform"]) or {}
+            prefix = src.get("tagPrefix", "")
+            newest = next((r for r in release_cache.get(f"{owner}/{src['repo']}", [])
+                           if not r.get("draft") and r["tag_name"].startswith(prefix)
+                           and any(platform_of(x["name"]) == src["platform"] for x in r.get("assets", []))), None)
+            item.update({"live": now.get("versionName"), "liveReleaseUrl": now.get("releaseUrl"),
+                         "latest": found and found["versionName"], "latestReleaseUrl": found and found.get("releaseUrl"),
+                         "fileName": found and found["fileName"]})
+            if found is None:
+                item["status"] = "none"
+            elif now.get("url") != found["url"]:
+                item["status"] = "new"
+            else:
+                item["status"] = "current"
+            if newest and found and newest.get("html_url") != found.get("releaseUrl") and item["status"] == "current":
+                # A newer release has a file for this platform that the listing can't tell apart (shared repo, renamed file).
+                item.update({"status": "unmatched", "newestReleaseUrl": newest.get("html_url"), "newestTag": newest["tag_name"]})
+            results.append(item)
+    save_json(CACHE_FILE, cache)
+    waiting = [r for r in results if r["status"] == "new"]
+    if args.json:
+        print(json.dumps({"checkedAt": now_iso(), "results": results}))
+    else:
+        for r in results:
+            msg = {"new": f"new release {r.get('latest')} waiting (live: {r.get('live') or 'none'})",
+                   "current": f"up to date ({r.get('live')})", "none": "no release with a file for this platform",
+                   "unmatched": f"newer release {r.get('newestTag')} isn't picked up: link it once ({r.get('newestReleaseUrl')})",
+                   "error": r.get("message", "")}[r["status"]]
+            print(f"{r['name']} [{r['platform']}]: {msg}")
+    if args.apply:
+        if not waiting:
+            print("nothing new to publish")
+            return
+        build()
+        deploy(argparse.Namespace(message="Publish new releases: " + ", ".join(f"{r['name']} {r['latest']}" for r in waiting)))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="novrin_store", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -712,6 +782,11 @@ def main(argv=None):
         pe.add_argument(opt)
     pe.add_argument("--deploy", action="store_true")
     pe.set_defaults(fn=edit_app)
+    pk = sub.add_parser("check", help="check each app's saved repo for a newer release than the live store")
+    pk.add_argument("--app")
+    pk.add_argument("--json", action="store_true")
+    pk.add_argument("--apply", action="store_true", help="publish the new releases now")
+    pk.set_defaults(fn=check_releases)
     pd = sub.add_parser("deploy")
     pd.add_argument("--message", default="Update store catalog")
     pd.set_defaults(fn=deploy)
