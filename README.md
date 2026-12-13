@@ -71,6 +71,12 @@ is still picked up. In a repo shared by several apps (novrin-store, novrin-kids)
 renamed file there needs its release linked once.
 
 
+**Instant updates:** every app repo has `.github/workflows/notify-store.yml`, which tells the store
+(`repository_dispatch` `app-released`) when a release is published, so it goes live within a minute or two.
+It needs the secret `NOVRIN_STORE_TOKEN` in each app repo: a fine-grained token with Contents read and
+write on this repo only. Without the secret it skips, and the 15-minute check or the Publisher picks the
+release up instead. A new app repo needs the same file and secret.
+
 **In the Publisher:** each app page shows the repo it follows, the release the store has (with a link
 to it), and **Check for new release**. When something newer is waiting, **Publish it now** puts it live
 straight away instead of within 15 minutes. The Publisher checks every app when it opens and every
