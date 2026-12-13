@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T19:19:21Z",
+  "generatedAt": "2026-12-13T19:22:02Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -67,7 +67,7 @@
       "category": "System",
       "tagline": "",
       "description": "",
-      "icon": null,
+      "icon": "icons/novrin-shield.png?v=1797189717",
       "accent": "#3554d1",
       "featured": false,
       "iconUrl": null,

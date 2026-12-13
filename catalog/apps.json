@@ -282,7 +282,7 @@
       "category": "System",
       "tagline": "",
       "description": "",
-      "icon": null,
+      "icon": "icons/novrin-shield.png?v=1797189717",
       "accent": "#3554d1",
       "featured": false,
       "repo": "novrin-shield",
