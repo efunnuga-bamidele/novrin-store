@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T20:45:09Z",
+  "generatedAt": "2026-12-13T21:08:44Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -21,17 +21,17 @@
       "screenshots": [],
       "releases": {
         "android": {
-          "fileName": "NovrinStore-1.0.3-release.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/v1.0.3/NovrinStore-1.0.3-release.apk",
+          "fileName": "NovrinStore-1.0.4-release.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/v1.0.4/NovrinStore-1.0.4-release.apk",
           "size": 1732001,
-          "versionName": "1.0.3",
-          "releasedAt": "2026-12-13T15:41:16Z",
-          "releaseNotes": "See the version installed on your phone for every app: on each app's page (\"Installed on this phone\", plus Installed and Latest under App info) and in the Updates tab's Installed list.",
+          "versionName": "1.0.4",
+          "releasedAt": "2026-12-13T21:08:35Z",
+          "releaseNotes": "New apps, versions and icons show up without restarting the app: the store always fetches the latest list, re-checks when you come back to it, and every 5 minutes while open.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/v1.0.3",
-          "sha256": "e6809d71c5aae339c3933fcef3c3850824c3484ee97a50ce14b578beb10c2596",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/v1.0.4",
+          "sha256": "95a9af7a02d58f577f6c10dfede0d2b699b12ec713acbd793258aad9558ab8b0",
           "packageName": "org.novrin.store",
-          "versionCode": 4,
+          "versionCode": 5,
           "minSdk": 26,
           "targetSdk": 35
         },
@@ -58,7 +58,7 @@
           "sha256": "4b24245e88907d09f9f0675e38b90b9774add046266e5dcd2af6561939c0d04e"
         }
       },
-      "updatedAt": "2026-12-13T19:22:02Z"
+      "updatedAt": "2026-12-13T21:08:35Z"
     },
     {
       "id": "aevora-kids",
