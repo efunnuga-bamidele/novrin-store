@@ -328,9 +328,15 @@ def run(cmd, **kw):
 
 
 def check_newer(app_id, meta):
-    """Refuse an Android build phones would never install as an update."""
+    """Refuse an Android build phones would never install as an update of this listing."""
     live = next((a for a in load_json(CATALOG_OUT, {"apps": []})["apps"] if a["id"] == app_id), None)
     cur = ((live or {}).get("releases") or {}).get("android") or {}
+    if cur.get("packageName") and meta.get("packageName") and meta["packageName"] != cur["packageName"]:
+        raise StoreError(
+            f"This build is {meta['packageName']}, but {(live or {}).get('name', app_id)} in the store is "
+            f"{cur['packageName']}. Is this the right app? Phones treat a different package name as a different "
+            f"app: existing installs would not update, the new one installs beside them. If you renamed the app "
+            f"on purpose, use --force (in the Publisher: tick 'Publish anyway').")
     if cur.get("versionCode") is not None and meta["versionCode"] <= cur["versionCode"]:
         same = meta.get("sha256") == cur.get("sha256")
         raise StoreError(
@@ -387,7 +393,19 @@ def link_release(args):
         raise StoreError(f"Release {rel['tag_name']} in {repo} has no installable files (.apk, .exe, .msi, .AppImage, .deb, .rpm, .dmg).")
     by_plat = {}
     for a in assets:
-        by_plat.setdefault(platform_of(a["name"]), a)
+        by_plat.setdefault(platform_of(a["name"]), []).append(a)
+    words = [w for w in re.split(r"[^a-z0-9]+", f"{app['name']} {app['id']}".lower()) if len(w) > 2]
+    for plat, cands in list(by_plat.items()):
+        if len(cands) == 1:
+            by_plat[plat] = cands[0]
+            continue
+        scored = sorted(((sum(w in c["name"].lower() for w in words), c) for c in cands), key=lambda t: -t[0])
+        if scored[0][0] == 0 or scored[0][0] == scored[1][0]:
+            raise StoreError(
+                f"Release {rel['tag_name']} has several {plat} files ({', '.join(c['name'] for c in cands)}) and none "
+                f"clearly belongs to {app['name']}. Paste the direct link of the right file instead "
+                f"(right-click it on the release page > Copy link).")
+        by_plat[plat] = scored[0][1]
 
     vm = re.search(r"[vV]?\d", rel["tag_name"])
     prefix = rel["tag_name"][:vm.start()] if vm else ""
@@ -507,7 +525,11 @@ def deploy(args):
         print("nothing to deploy")
         return
     run(["git", "-C", str(ROOT), "commit", "-m", args.message])
-    run(["git", "-C", str(ROOT), "push"])
+    if subprocess.run(["git", "-C", str(ROOT), "push", "-q"]).returncode != 0:
+        print("the live store changed meanwhile; merging and retrying ...")
+        # Only generated files can conflict; ours wins and the store rebuilds the catalog after the push anyway.
+        run(["git", "-C", str(ROOT), "pull", "-q", "--rebase", "-X", "theirs"])
+        run(["git", "-C", str(ROOT), "push", "-q"])
     print("pushed; the live store updates in about a minute")
 
 

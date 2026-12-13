@@ -102,6 +102,7 @@ function showApp(id) {
     `<span class="chip">${esc(PLAT[p] || p)} <b>${esc(r.versionName || "")}</b>${r.versionCode != null ? ` (code ${esc(r.versionCode)})` : ""}</span>`).join("")
     || '<span class="chip">No builds published yet</span>';
   slot("view").href = `${state.data.store.siteUrl}#/app/${encodeURIComponent(app.id)}`;
+  slot("go").textContent = `Publish to ${app.name}`;
 
   let mode = "file";
   let file = null;
@@ -194,7 +195,7 @@ function showNew() {
   slot("name").addEventListener("input", (e) => {
     if (!idTouched) slot("id").value = e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   });
-  slot("cancel").addEventListener("click", () => (state.data.apps[0] ? showApp(state.data.apps[0].id) : null));
+  slot("cancel").addEventListener("click", showWelcome);
   slot("go").addEventListener("click", async () => {
     const result = slot("result"), log = slot("log"), go = slot("go");
     const show = (ok, html) => { result.hidden = false; result.className = `result ${ok ? "ok" : "err"}`; result.innerHTML = html; go.disabled = false; };
@@ -218,6 +219,13 @@ function showNew() {
   });
 }
 
+function showWelcome() {
+  state.selected = null;
+  renderList();
+  $("#main").innerHTML = `<div class="empty"><h2 style="color:var(--text);margin:0 0 6px">Choose an app</h2>
+    Pick the app you're publishing on the left, or click <b>+ New app</b>.</div>`;
+}
+
 /* ---------------- start ---------------- */
 
 $("#appList").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) showApp(b.dataset.id); });
@@ -226,5 +234,5 @@ $("#newAppBtn").addEventListener("click", showNew);
 setInterval(() => api("/api/ping", { method: "POST" }).catch(() => {}), 60_000);
 
 loadCatalog()
-  .then(() => state.data.apps[0] && showApp(state.data.apps[0].id))
+  .then(showWelcome)
   .catch((e) => { $("#main").innerHTML = `<div class="empty">${esc(e.message)}</div>`; });
