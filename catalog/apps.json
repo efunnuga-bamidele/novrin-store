@@ -274,6 +274,26 @@
           "asset": "^novrin\\-vpn\\-.*\\.rpm$"
         }
       ]
+    },
+    {
+      "id": "novrin-shield",
+      "name": "Novrin Shield",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "",
+      "description": "",
+      "icon": null,
+      "accent": "#3554d1",
+      "featured": false,
+      "repo": "novrin-shield",
+      "sources": [
+        {
+          "platform": "linux",
+          "kind": "github",
+          "repo": "novrin-shield",
+          "asset": "^novrin\\-shield\\-.*\\.rpm$"
+        }
+      ]
     }
   ]
 }

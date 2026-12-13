@@ -375,6 +375,30 @@ function render(keepScroll) {
   if (keepScroll) window.scrollTo(0, y);
 }
 
+/** Load the newest catalog without reopening: new and changed apps appear, the current page stays. */
+let lastRefresh = 0;
+async function refreshCatalog(manual) {
+  if (!manual && Date.now() - lastRefresh < 30_000) return;
+  lastRefresh = Date.now();
+  const btn = $("#refresh");
+  btn?.classList.add("spin");
+  try {
+    const res = await fetch(new URL(`catalog.json?t=${Date.now()}`, BASE), { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const fresh = await res.json();
+    const changed = fresh.generatedAt !== state.catalog?.generatedAt;
+    state.catalog = fresh;
+    if (DESKTOP) state.installed = await DESKTOP.installed();
+    $("#genAt").textContent = `Catalog updated ${fmtDate(state.catalog.generatedAt)}`;
+    if (changed || manual) { tabs(); render(true); }
+    if (manual) toast(changed ? "Store refreshed" : "Already up to date");
+  } catch (e) {
+    if (manual) toast(`Couldn't refresh the store (${e.message})`, true);
+  } finally {
+    btn?.classList.remove("spin");
+  }
+}
+
 async function init() {
   try {
     const res = await fetch(new URL("catalog.json", BASE), { cache: "no-cache" });
@@ -389,6 +413,13 @@ async function init() {
     initDesktop();
   }
   $("#genAt").textContent = `Catalog updated ${fmtDate(state.catalog.generatedAt)}`;
+  lastRefresh = Date.now();
+  $("#refresh").addEventListener("click", () => refreshCatalog(true));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "F5" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r")) { e.preventDefault(); refreshCatalog(true); }
+  });
+  window.addEventListener("focus", () => refreshCatalog(false));
+  setInterval(() => refreshCatalog(false), 5 * 60_000);
   $("#tabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-cat]");
     if (!b) return;

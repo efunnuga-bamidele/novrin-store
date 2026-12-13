@@ -228,3 +228,9 @@ main { padding: 8px clamp(14px, 4vw, 40px) 40px; max-width: 1280px; margin: 0 au
 .toast.err { background: #b3261e; color: #fff; }
 html.desktop .get-store { display: inline-flex; align-items: center; }
 .dl .t a { color: var(--accent); }
+
+.refresh { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; flex: none; }
+.refresh:hover { color: var(--text); background: var(--surface); }
+.refresh svg { width: 18px; height: 18px; fill: currentColor; }
+.refresh.spin svg { animation: refresh-spin 0.8s linear infinite; }
+@keyframes refresh-spin { to { transform: rotate(360deg); } }
