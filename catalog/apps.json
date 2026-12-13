@@ -262,7 +262,7 @@
       "category": "Communication",
       "tagline": "One app for NordVPN and Surfshark on Novrin.",
       "description": "One app for NordVPN and Surfshark on Novrin. It lives in the system tray as a Plasma widget and opens as a window from the Start menu.\n\nNordVPN: connect to the fastest server or a chosen country, through NordVPN's own app (installed by Novrin; not a dependency of this package).\nSurfshark: Surfshark has no command line on Linux, so import one WireGuard .conf file from your Surfshark account (Manual setup, WireGuard). Its key reaches every Surfshark location, which come from Surfshark's public server list. The private key is never printed.\nOne VPN at a time: connecting one disconnects the other first.\nKill switch: blocks the internet if the VPN drops. For NordVPN it uses NordVPN's own; for Surfshark an nftables table loaded by a small root helper behind polkit, put back at boot before the network starts.\nOpen Wi-Fi: optionally connects the last VPN you used when an open Wi-Fi network comes up, waiting until a hotel or café sign-in page is done (when the kill switch is off).",
-      "icon": null,
+      "icon": "icons/novrin-vpn.png?v=1797187930",
       "accent": "#3554d1",
       "featured": false,
       "repo": "novrin-vpn",
