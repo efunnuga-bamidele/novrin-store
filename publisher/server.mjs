@@ -149,6 +149,7 @@ const routes = {
       try { u = takeUpload(b.iconUploadId); } catch (e) { return sendJson(res, 400, { error: e.message }); }
       args.push("--icon", u.path);
     }
+    args.push("--deploy");
     runCli(res, args, () => u && rmSync(u.dir, { recursive: true, force: true }));
   },
 

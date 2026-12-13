@@ -249,7 +249,7 @@ function showWelcome() {
 
 $("#appList").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) showApp(b.dataset.id); });
 $("#filter").addEventListener("input", (e) => { state.filter = e.target.value; renderList(); });
-$("#newAppBtn").addEventListener("click", showNew);
+$("#newAppBtn").addEventListener("click", () => showNew());
 setInterval(() => api("/api/ping", { method: "POST" }).catch(() => {}), 60_000);
 
 loadCatalog()

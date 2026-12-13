@@ -566,8 +566,21 @@ def publish(args):
         deploy(argparse.Namespace(message=f"Publish {app['name']} {version} ({plat})"))
 
 
+def repo_name(value):
+    """A repo name from a name or any GitHub link to it: https://github.com/OWNER/REPO[/releases/...] -> REPO"""
+    m = RELEASE_URL.match(value.strip())
+    name = m.group(2) if m else value.strip().strip("/")
+    if not re.fullmatch(r"[\w.-]+", name):
+        raise StoreError(f"'{value}' isn't a GitHub repo name or link")
+    return name
+
+
 def add_app(args):
     cfg = load_json(APPS_FILE)
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.id or ""):
+        raise StoreError("The ID must be lowercase letters, numbers and dashes, e.g. novrin-vpn")
+    if args.repo:
+        args.repo = repo_name(args.repo)
     if any(a["id"] == args.id for a in cfg["apps"]):
         raise StoreError(f"An app with id '{args.id}' already exists")
     icon = None
@@ -584,7 +597,18 @@ def add_app(args):
         **({"repo": args.repo} if args.repo else {}), "sources": [],
     })
     save_json(APPS_FILE, cfg)
-    print(f"added '{args.id}'. Publish a build with: novrin_store.py publish FILE --app {args.id}")
+    print(f"added '{args.id}'")
+    if args.repo:
+        # Follow the repo from the start: its latest release becomes the first build.
+        owner = cfg["store"]["owner"]
+        try:
+            return link_release(argparse.Namespace(url=f"https://github.com/{owner}/{args.repo}", app=args.id, version=None,
+                                                   notes=None, force=False, deploy=args.deploy))
+        except StoreError as e:
+            print(f"no build linked yet: {e}")
+    build()
+    if args.deploy:
+        deploy(argparse.Namespace(message=f"Add {args.name}"))
 
 
 def edit_app(args):
@@ -606,11 +630,7 @@ def edit_app(args):
         app["icon"] = f"{rel}?v={int(dt.datetime.now().timestamp())}"  # new URL, so no one sees a cached old icon
         changes.append(f"icon: {src.name}")
     if args.repo:
-        # A pasted link works too: https://github.com/OWNER/REPO[/releases/...] -> REPO
-        m = RELEASE_URL.match(args.repo.strip())
-        args.repo = m.group(2) if m else args.repo.strip().strip("/")
-        if not re.fullmatch(r"[\w.-]+", args.repo):
-            raise StoreError(f"'{args.repo}' isn't a GitHub repo name or link")
+        args.repo = repo_name(args.repo)  # a pasted link works too
     if args.repo and args.repo != app.get("repo"):
         old = app.get("repo")
         for s in app["sources"]:
@@ -684,6 +704,7 @@ def main(argv=None):
     pa.add_argument("--description")
     pa.add_argument("--icon")
     pa.add_argument("--accent", default="#7c5cff")
+    pa.add_argument("--deploy", action="store_true")
     pa.set_defaults(fn=add_app)
     pe = sub.add_parser("edit-app", help="rename or restyle a listing (the id stays the same)")
     pe.add_argument("--app", required=True)
