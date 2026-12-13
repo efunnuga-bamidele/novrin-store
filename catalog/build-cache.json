@@ -230,5 +230,15 @@
     "label": "Novrin",
     "sha256": "09193b07f1b92461cdb48dcaf802bdf3775a8c0a6559f771d4caa03f8a93a5d0",
     "size": 22490872
+  },
+  "gh:876074085:2026-12-13T19:33:38Z": {
+    "packageName": "org.aevora.home",
+    "versionCode": 499412,
+    "versionName": "1.0.499412",
+    "minSdk": 29,
+    "targetSdk": 35,
+    "label": "Novrin",
+    "sha256": "61a79a6a6d6fdd02004e603467e3853a579a5d8e8a83fa0cd23132d7a2cca9f3",
+    "size": 22490876
   }
 }

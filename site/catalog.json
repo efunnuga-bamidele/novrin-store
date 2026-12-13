@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T19:32:31Z",
+  "generatedAt": "2026-12-13T19:34:00Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -61,6 +61,38 @@
       "updatedAt": "2026-12-13T19:22:02Z"
     },
     {
+      "id": "aevora-launcher",
+      "name": "Novrin",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "The Novrin home screen and system layer.",
+      "description": "The Novrin launcher: My Home, Steam Toolkit, side sliders, standby, backup and app updates, built for the Galaxy Tab S9 FE and the POCO X7.",
+      "icon": "icons/aevora-launcher.png",
+      "accent": "#7c5cff",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-android",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "Novrin-1.0.499412.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-android/releases/download/launcher-1.0.499412/Novrin-1.0.499412.apk",
+          "size": 22490876,
+          "versionName": "1.0.499412",
+          "releasedAt": "2026-12-13T19:33:39Z",
+          "releaseNotes": "Built from fd43272. Install on the tablet or phone; the in-app updater compares the build number.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-android/releases/tag/launcher-1.0.499412",
+          "sha256": "61a79a6a6d6fdd02004e603467e3853a579a5d8e8a83fa0cd23132d7a2cca9f3",
+          "packageName": "org.aevora.home",
+          "versionCode": 499412,
+          "minSdk": 29,
+          "targetSdk": 35
+        }
+      },
+      "updatedAt": "2026-12-13T19:33:39Z"
+    },
+    {
       "id": "novrin-shield",
       "name": "Novrin Shield",
       "developer": "BJTM Technologies",
@@ -87,38 +119,6 @@
         }
       },
       "updatedAt": "2026-12-13T19:32:11Z"
-    },
-    {
-      "id": "aevora-launcher",
-      "name": "Novrin",
-      "developer": "BJTM Technologies",
-      "category": "System",
-      "tagline": "The Novrin home screen and system layer.",
-      "description": "The Novrin launcher: My Home, Steam Toolkit, side sliders, standby, backup and app updates, built for the Galaxy Tab S9 FE and the POCO X7.",
-      "icon": "icons/aevora-launcher.png",
-      "accent": "#7c5cff",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-android",
-      "screenshots": [],
-      "releases": {
-        "android": {
-          "fileName": "Novrin-1.0.499405.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-android/releases/download/launcher-1.0.499405/Novrin-1.0.499405.apk",
-          "size": 22490872,
-          "versionName": "1.0.499405",
-          "releasedAt": "2026-12-13T19:28:02Z",
-          "releaseNotes": "Built from fd43272. Install on the tablet or phone; the in-app updater compares the build number.",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-android/releases/tag/launcher-1.0.499405",
-          "sha256": "09193b07f1b92461cdb48dcaf802bdf3775a8c0a6559f771d4caa03f8a93a5d0",
-          "packageName": "org.aevora.home",
-          "versionCode": 499405,
-          "minSdk": 29,
-          "targetSdk": 35
-        }
-      },
-      "updatedAt": "2026-12-13T19:28:02Z"
     },
     {
       "id": "novrin-vpn",
