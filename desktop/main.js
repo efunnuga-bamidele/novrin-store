@@ -297,7 +297,12 @@ async function selfUpdate() {
     await verifyFile(`${me}.new`, rel);
     await fsp.chmod(`${me}.new`, 0o755);
     await fsp.rename(`${me}.new`, me);
-    app.relaunch({ execPath: me, args: [] });
+    // Start the new file once this copy has exited and released the single-instance lock.
+    // (app.relaunch starts it too early: it sees this copy still running and quits.)
+    const env = { ...process.env };
+    for (const k of ["APPIMAGE", "APPDIR", "ARGV0", "OWD"]) delete env[k];
+    if (env.LD_LIBRARY_PATH?.includes(process.env.APPDIR || "\0")) delete env.LD_LIBRARY_PATH;
+    spawn("/bin/sh", ["-c", 'sleep 2; exec "$0"', me], { detached: true, stdio: "ignore", env }).unref();
     app.exit(0);
   } else if (PLATFORM === "windows" && /\.exe$/i.test(rel.fileName)) {
     spawn(tmp, ["/S", "--force-run"], { detached: true, stdio: "ignore" }).unref();
