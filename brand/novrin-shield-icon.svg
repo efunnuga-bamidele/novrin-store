@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1446"/>
+      <stop offset="1" stop-color="#0a0d24"/>
+    </linearGradient>
+    <linearGradient id="aur" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="0.55" stop-color="#3fa9ff"/>
+      <stop offset="1" stop-color="#2ee6c5"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#2ee6c5" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#2ee6c5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <!-- shield: a bolder, rounder outline than the VPN's -->
+  <path d="M256 88 C300 112 348 124 400 126 V240 C400 340 340 404 256 432 C172 404 112 340 112 240 V126 C164 124 212 112 256 88 Z" fill="url(#aur)"/>
+  <!-- right half a shade darker: the classic two-tone security shield -->
+  <path d="M256 88 C300 112 348 124 400 126 V240 C400 340 340 404 256 432 Z" fill="#0d1030" fill-opacity="0.18"/>
+  <!-- check mark: protected -->
+  <path d="M184 262 L236 312 L332 206" fill="none" stroke="#0d1030" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- signal -->
+  <circle cx="404" cy="96" r="10" fill="#2ee6c5"/>
+  <circle cx="430" cy="70" r="5" fill="#9fe8ff"/>
+</svg>
