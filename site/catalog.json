@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T20:15:45Z",
+  "generatedAt": "2026-12-13T20:17:11Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -67,7 +67,7 @@
       "category": "Education",
       "tagline": "Learn, earn and grow, with parents in control.",
       "description": "A family learning system for Nigerian school children: a full curriculum, learn-to-earn rewards, and remote parental controls through the Novrin Parent app.",
-      "icon": null,
+      "icon": "icons/aevora-kids.png?v=1797193025",
       "accent": "#ffb300",
       "featured": true,
       "iconUrl": null,
