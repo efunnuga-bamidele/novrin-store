@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T18:54:16Z",
+  "generatedAt": "2026-12-13T18:59:54Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -75,18 +75,18 @@
       "screenshots": [],
       "releases": {
         "linux": {
-          "fileName": "novrin-vpn-1.0.0-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v1.0.0/novrin-vpn-1.0.0-1.noarch.rpm",
-          "size": 44827,
-          "versionName": "1.0.0",
-          "releasedAt": "2026-12-13T18:29:40Z",
-          "releaseNotes": "- Extracted from the Novrin OS repository (`efunnuga-bamidele/novrin`) with its git history.\n  No behaviour change: the command, kill switch helper, open Wi-Fi dispatcher, polkit files, boot\n  unit, tray widget and desktop entry are the files the OS shipped.\n- The tray widget's metadata now gives its licence as MIT, like the rest of the repository\n  (it said GPL-2.0-or-later).\n- The boot unit test now fails when the unit lacks a required line (it passed before).\n- Packaged as a noarch RPM (`novrin-vpn-1.0.0-1.noarch.rpm`), built and checked in CI; the kill\n  switch unit is enabled by a systemd preset.",
+          "fileName": "novrin-vpn-1.0.1-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v1.0.1/novrin-vpn-1.0.1-1.noarch.rpm",
+          "size": 133562,
+          "versionName": "1.0.1",
+          "releasedAt": "2026-12-13T18:59:19Z",
+          "releaseNotes": "- App icon: the Novrin VPN shield (`org.novrin.vpn`, SVG and 256 px PNG). The Start menu entry and the\n  dock use it instead of the theme's generic `network-vpn` glyph; the tray icon is unchanged.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v1.0.0",
-          "sha256": "fee97b8c27553f4dd2cf35362aaa9164e621e1268afdc4abff27182b2b6ada51"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v1.0.1",
+          "sha256": "aa4e18150b343d3b033f207d72f35e3429cc27deb8be5d6be8859c16676f250a"
         }
       },
-      "updatedAt": "2026-12-13T18:29:40Z"
+      "updatedAt": "2026-12-13T18:59:19Z"
     },
     {
       "id": "aevora-kids",
