@@ -124,3 +124,19 @@ python3 ../tools/novrin_store.py publish app/build/outputs/apk/release/NovrinSto
 
 Release signing reads `~/.config/novrin-store/keystore.properties` (kept out of the repo).
 Bump `novrin.versionCode` in `android/gradle.properties` for every store update.
+
+## Novrin Publisher (desktop app)
+
+A window for publishing without the terminal. Install it once:
+
+```bash
+./publisher/install.sh
+```
+
+Then open **Novrin Publisher** from your app menu. Pick an app (or **+ New app**), then either drop in a build file or paste a GitHub release link, add what's new, and click **Publish**. It runs the same `novrin_store` commands, with the same version checks, and only listens on this computer (127.0.0.1, with a random key per launch). It closes itself 15 minutes after its window is closed.
+
+The same release-link import is available on the command line:
+
+```bash
+python3 tools/novrin_store.py link-release https://github.com/OWNER/REPO/releases/tag/v1.2.0 --app my-app --notes "What changed" --deploy
+```

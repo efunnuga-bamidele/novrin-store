@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Novrin Publisher launcher: starts the local publisher (once) and opens it in an app window.
+set -euo pipefail
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+STATE="${XDG_RUNTIME_DIR:-$HOME/.cache}/novrin-publisher/instance.json"
+export PATH="$HOME/.local/bin:$PATH"
+
+find_node() {
+  command -v node && return
+  ls -1d "$HOME"/.config/nvm/versions/node/*/bin/node "$HOME"/.nvm/versions/node/*/bin/node 2>/dev/null | sort -V | tail -1
+}
+
+url_from_state() {
+  [ -f "$STATE" ] || return 1
+  local pid url
+  pid=$(sed -n 's/.*"pid":\([0-9]*\).*/\1/p' "$STATE")
+  url=$(sed -n 's/.*"url":"\([^"]*\)".*/\1/p' "$STATE")
+  [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null && [ -n "$url" ] && echo "$url"
+}
+
+open_window() {
+  local url="$1"
+  for app in com.google.Chrome org.chromium.Chromium com.microsoft.Edge com.brave.Browser; do
+    if flatpak info "$app" >/dev/null 2>&1; then
+      setsid flatpak run "$app" --app="$url" >/dev/null 2>&1 & return
+    fi
+  done
+  for b in google-chrome google-chrome-stable chromium chromium-browser microsoft-edge brave-browser; do
+    if command -v "$b" >/dev/null; then setsid "$b" --app="$url" >/dev/null 2>&1 & return; fi
+  done
+  xdg-open "$url" >/dev/null 2>&1 &
+}
+
+URL="$(url_from_state || true)"
+if [ -z "$URL" ]; then
+  NODE="$(find_node || true)"
+  if [ -z "$NODE" ]; then
+    notify-send "Novrin Publisher" "Node.js was not found. Install Node.js 20 or later." 2>/dev/null || echo "Node.js not found" >&2
+    exit 1
+  fi
+  LOG="${XDG_RUNTIME_DIR:-$HOME/.cache}/novrin-publisher/server.log"
+  mkdir -p "$(dirname "$LOG")"
+  setsid "$NODE" "$HERE/server.mjs" >"$LOG" 2>&1 < /dev/null &
+  for _ in $(seq 1 50); do URL="$(url_from_state || true)"; [ -n "$URL" ] && break; sleep 0.1; done
+  [ -n "$URL" ] || { echo "Novrin Publisher failed to start; see $LOG" >&2; exit 1; }
+fi
+[ "${1:-}" = "--print-url" ] && { echo "$URL"; exit 0; }
+open_window "$URL"

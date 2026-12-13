@@ -8,6 +8,8 @@ Commands
   publish FILE --app ID        Publish a build. Default: a GitHub Release in the app's repo.
           [--via github|drive] --via drive uploads to Google Drive with rclone (for big files).
           [--version V] [--notes TEXT] [--deploy]
+  link-release URL --app ID    Attach a GitHub release link (your repos: no re-upload; others: re-published).
+          [--notes TEXT] [--deploy]
   add-app --id ID --name NAME  Add a new listing to catalog/apps.json.
           [--repo REPO] [--category C] [--tagline T] [--description D] [--icon PATH]
   deploy [--message M]         Commit and push the site so the live store updates.
@@ -325,6 +327,89 @@ def run(cmd, **kw):
     return r.stdout.strip()
 
 
+def check_newer(app_id, meta):
+    """Refuse an Android build phones would never install as an update."""
+    live = next((a for a in load_json(CATALOG_OUT, {"apps": []})["apps"] if a["id"] == app_id), None)
+    cur = ((live or {}).get("releases") or {}).get("android") or {}
+    if cur.get("versionCode") is not None and meta["versionCode"] <= cur["versionCode"]:
+        same = meta.get("sha256") == cur.get("sha256")
+        raise StoreError(
+            (f"This exact build ({meta['versionName']}, code {meta['versionCode']}) is already published. Nothing to do."
+             if same else
+             f"versionCode {meta['versionCode']} is not higher than the published {cur['versionCode']} "
+             f"({cur.get('versionName')}). Phones only update to a higher versionCode: raise it in the app's "
+             f"build settings and rebuild.") + " (Use --force to publish anyway.)")
+
+
+RELEASE_URL = re.compile(
+    r"^https://github\.com/([\w.-]+)/([\w.-]+)/releases(?:/(?:tag/([^/?#]+)|download/([^/?#]+)/([^/?#]+)|latest))?/?(?:[?#].*)?$")
+
+
+def asset_pattern(name):
+    """A regex matching this asset and its future versions, e.g. AevoraKids-Android-v0.1.1.apk -> ^AevoraKids\\-Android\\-.*\\.apk$"""
+    stem, dot, ext = name.rpartition(".")
+    m = re.search(r"[vV]?\d", stem)
+    if not m:
+        return "^" + re.escape(name) + "$"
+    return "^" + re.escape(stem[:m.start()]) + ".*" + re.escape(dot + ext) + "$"
+
+
+def link_release(args):
+    """Attach a GitHub release to a listing. Own repos: point the listing at it (no re-upload).
+    Other repos: download the asset and publish it like an uploaded file."""
+    m = RELEASE_URL.match(args.url.strip())
+    if not m:
+        raise StoreError("That isn't a GitHub release link. Use https://github.com/OWNER/REPO/releases/tag/TAG "
+                         "or a direct .../releases/download/TAG/FILE link.")
+    r_owner, repo, tag, dl_tag, dl_asset = m.groups()
+    tag = tag or dl_tag
+    cfg = load_json(APPS_FILE)
+    app = find_app(cfg, args.app)
+    owner = cfg["store"]["owner"]
+    token = github_token()
+
+    if r_owner.lower() != owner.lower():
+        if not dl_asset:
+            raise StoreError(f"{r_owner}/{repo} isn't one of your repos. Paste the direct download link of the file "
+                             f"(right-click the asset on the release page > Copy link) and it will be re-published.")
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / urllib.parse.unquote(dl_asset)
+            print(f"downloading {f.name} ...")
+            download(args.url, f, token)
+            return publish(argparse.Namespace(file=str(f), app=args.app, via=None, platform=None, version=args.version,
+                                              notes=args.notes, repo=None, deploy=args.deploy, force=args.force))
+
+    rel = gh_api(f"repos/{owner}/{repo}/releases/" + (f"tags/{tag}" if tag else "latest"), token)
+    if not rel:
+        raise StoreError(f"No release {'tag ' + tag if tag else '(latest)'} in {owner}/{repo}. Is it published (not a draft)?")
+    assets = [a for a in rel.get("assets", []) if platform_of(a["name"]) and (not dl_asset or a["name"] == urllib.parse.unquote(dl_asset))]
+    if not assets:
+        raise StoreError(f"Release {rel['tag_name']} in {repo} has no installable files (.apk, .exe, .msi, .AppImage, .deb, .rpm, .dmg).")
+    by_plat = {}
+    for a in assets:
+        by_plat.setdefault(platform_of(a["name"]), a)
+
+    vm = re.search(r"[vV]?\d", rel["tag_name"])
+    prefix = rel["tag_name"][:vm.start()] if vm else ""
+    for plat, a in by_plat.items():
+        if plat == "android" and not args.force:
+            with tempfile.TemporaryDirectory() as td:
+                f = Path(td) / "a.apk"
+                print(f"checking {a['name']} ...")
+                download(a["browser_download_url"], f, token)
+                check_newer(app["id"], describe_apk(f))
+        src = {"platform": plat, "kind": "github", "repo": repo, "asset": asset_pattern(a["name"])}
+        if prefix:
+            src["tagPrefix"] = prefix
+        app["sources"] = [s for s in app["sources"] if s["platform"] != plat] + [src]
+        print(f"linked {plat}: {repo} release {rel['tag_name']} / {a['name']}")
+    app.setdefault("repo", repo)
+    save_json(APPS_FILE, cfg)
+    build()
+    if args.deploy:
+        deploy(argparse.Namespace(message=f"Link {app['name']} {rel['tag_name']} ({', '.join(by_plat)})"))
+
+
 def publish(args):
     f = Path(args.file).expanduser().resolve()
     if not f.is_file():
@@ -342,16 +427,7 @@ def publish(args):
     owner = cfg["store"]["owner"]
 
     if plat == "android" and not args.force:
-        live = next((a for a in load_json(CATALOG_OUT, {"apps": []})["apps"] if a["id"] == app["id"]), None)
-        cur = ((live or {}).get("releases") or {}).get("android") or {}
-        if cur.get("versionCode") is not None and meta["versionCode"] <= cur["versionCode"]:
-            same = meta.get("sha256") == cur.get("sha256")
-            raise StoreError(
-                (f"This exact build ({meta['versionName']}, code {meta['versionCode']}) is already published. Nothing to do."
-                 if same else
-                 f"versionCode {meta['versionCode']} is not higher than the published {cur['versionCode']} "
-                 f"({cur.get('versionName')}). Phones only update to a higher versionCode: raise it in the app's "
-                 f"build settings and rebuild.") + " (Use --force to publish anyway.)")
+        check_newer(app["id"], meta)
 
     if via == "github":
         repo = args.repo or app.get("repo")
@@ -458,6 +534,14 @@ def main(argv=None):
     pp.add_argument("--deploy", action="store_true")
     pp.add_argument("--force", action="store_true", help="publish even if the versionCode is not higher")
     pp.set_defaults(fn=publish)
+    pl = sub.add_parser("link-release", help="attach a GitHub release link to an app")
+    pl.add_argument("url")
+    pl.add_argument("--app", required=True)
+    pl.add_argument("--version")
+    pl.add_argument("--notes")
+    pl.add_argument("--deploy", action="store_true")
+    pl.add_argument("--force", action="store_true")
+    pl.set_defaults(fn=link_release)
     pa = sub.add_parser("add-app")
     pa.add_argument("--id", required=True)
     pa.add_argument("--name", required=True)

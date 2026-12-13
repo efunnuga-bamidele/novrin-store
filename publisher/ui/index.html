@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Novrin Publisher</title>
+  <link rel="icon" href="publisher-icon.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><img src="publisher-icon.png" alt="" width="30" height="30"><span>Novrin <b>Publisher</b></span></div>
+    <a id="storeLink" class="link" target="_blank" rel="noopener">Open store ↗</a>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <button class="btn block" id="newAppBtn">+ New app</button>
+      <input class="filter" id="filter" type="search" placeholder="Filter apps">
+      <nav id="appList" class="app-list" aria-label="Apps"></nav>
+    </aside>
+    <main id="main" class="main"><div class="empty">Loading…</div></main>
+  </div>
+
+  <template id="tplPublish">
+    <section class="head">
+      <div data-slot="icon"></div>
+      <div class="head-txt">
+        <h1 data-slot="name"></h1>
+        <div class="sub" data-slot="sub"></div>
+        <div class="versions" data-slot="versions"></div>
+      </div>
+      <a class="btn ghost" data-slot="view" target="_blank" rel="noopener">View in store ↗</a>
+    </section>
+
+    <section class="card">
+      <h2>Publish an update</h2>
+      <div class="seg" role="tablist">
+        <button class="seg-btn on" data-mode="file" role="tab">Upload a file</button>
+        <button class="seg-btn" data-mode="link" role="tab">GitHub release link</button>
+      </div>
+
+      <div data-pane="file">
+        <label class="drop" data-slot="drop">
+          <input type="file" hidden data-slot="file">
+          <div class="drop-icon">⬆</div>
+          <div class="drop-main" data-slot="dropMain">Drop a build here, or <u>choose a file</u></div>
+          <div class="drop-sub">.apk · .exe · .msi · .zip · .AppImage · .deb · .rpm · .dmg</div>
+        </label>
+        <div class="field" data-slot="versionRow" hidden>
+          <label>Version <span class="hint">needed for non-Android builds</span></label>
+          <input data-slot="version" placeholder="e.g. 1.2.0">
+        </div>
+        <div class="field">
+          <label>Where to host the file</label>
+          <select data-slot="via">
+            <option value="">Automatic (GitHub Release in the app's repo)</option>
+            <option value="github">GitHub Release</option>
+            <option value="drive">Google Drive (needs rclone)</option>
+          </select>
+        </div>
+      </div>
+
+      <div data-pane="link" hidden>
+        <div class="field">
+          <label>Release link</label>
+          <input data-slot="url" placeholder="https://github.com/efunnuga-bamidele/my-app/releases/tag/v1.2.0">
+          <div class="hint">Releases in your own repos are linked directly, with no re-upload. A direct file link from anywhere else is downloaded and re-published.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>What's new <span class="hint">shown on the app page</span></label>
+        <textarea data-slot="notes" rows="4" placeholder="Bug fixes and improvements"></textarea>
+      </div>
+
+      <div class="opts">
+        <label class="check"><input type="checkbox" data-slot="deploy" checked> Push to the live store now</label>
+        <label class="check"><input type="checkbox" data-slot="force"> Publish even if the version isn't higher</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn" data-slot="go">Publish</button>
+        <div class="progress" data-slot="progress" hidden><div class="progress-track"><div class="progress-bar" data-slot="bar"></div></div><span data-slot="ptext"></span></div>
+      </div>
+      <div class="result" data-slot="result" hidden></div>
+      <pre class="log" data-slot="log" hidden></pre>
+    </section>
+  </template>
+
+  <template id="tplNew">
+    <section class="card">
+      <h2>Add a new app</h2>
+      <p class="lead">Create the store listing, then publish its first build.</p>
+      <div class="grid2">
+        <div class="field"><label>Name</label><input data-slot="name" placeholder="My App"></div>
+        <div class="field"><label>ID <span class="hint">lowercase, used in links</span></label><input data-slot="id" placeholder="my-app"></div>
+        <div class="field"><label>Category</label>
+          <select data-slot="category">
+            <option>Productivity</option><option>Games</option><option>Education</option><option>Tools</option>
+            <option>Communication</option><option>Business</option><option>System</option><option>Entertainment</option>
+          </select>
+        </div>
+        <div class="field"><label>GitHub repo <span class="hint">optional</span></label><input data-slot="repo" placeholder="my-app"></div>
+      </div>
+      <div class="field"><label>Tagline</label><input data-slot="tagline" placeholder="One line about what it does"></div>
+      <div class="field"><label>Description</label><textarea data-slot="description" rows="4"></textarea></div>
+      <div class="grid2">
+        <div class="field"><label>Icon <span class="hint">square PNG, 512×512 is ideal</span></label><input type="file" data-slot="icon" accept="image/png"></div>
+        <div class="field"><label>Accent color</label><input type="color" data-slot="accent" value="#3554d1"></div>
+      </div>
+      <div class="actions"><button class="btn" data-slot="go">Create listing</button><button class="btn ghost" data-slot="cancel">Cancel</button></div>
+      <div class="result" data-slot="result" hidden></div>
+      <pre class="log" data-slot="log" hidden></pre>
+    </section>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
