@@ -140,5 +140,25 @@
     "label": "Aevora ECHO",
     "sha256": "7724994d9363d49d13b2b876c511f5e733d558649d7d57f18fff6b5db2f792eb",
     "size": 78049190
+  },
+  "gh:875056423:2026-12-13T14:58:22Z": {
+    "packageName": "org.novrin.kids",
+    "versionCode": 201,
+    "versionName": "0.2.1",
+    "minSdk": 29,
+    "targetSdk": 37,
+    "label": null,
+    "sha256": "356526830c019d2b0d363d9056649445616d183df68a7fa98ecd18f4f7dd6a08",
+    "size": 27165378
+  },
+  "gh:875056422:2026-12-13T14:58:21Z": {
+    "packageName": "org.novrin.parent",
+    "versionCode": 201,
+    "versionName": "0.2.1",
+    "minSdk": 29,
+    "targetSdk": 37,
+    "label": null,
+    "sha256": "53e101dc6aa084f2407174d23d87ce73d8909bc4c1a24d583cd8e7c129ad6d05",
+    "size": 2967266
   }
 }
