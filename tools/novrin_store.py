@@ -11,6 +11,8 @@ Commands
   link-release URL --app ID    Attach a GitHub release link (your repos: no re-upload; others: re-published).
           [--notes TEXT] [--deploy]
   add-app --id ID --name NAME  Add a new listing to catalog/apps.json.
+  edit-app --app ID [--name N] [--icon PNG] [--tagline T] [--description D] [--category C] [--repo R] [--deploy]
+                               Rename or restyle a listing; its id stays, so installs and updates carry over.
           [--repo REPO] [--category C] [--tagline T] [--description D] [--icon PATH]
   deploy [--message M]         Commit and push the site so the live store updates.
 
@@ -475,9 +477,16 @@ def publish(args):
         else:
             run(["gh", "release", "create", tag, str(f), "-R", f"{owner}/{repo}", "--title",
                  f"{app['name']} {version}", "--notes", args.notes or f"{app['name']} {version}"])
-        if not any(s["platform"] == plat and s.get("repo") == repo for s in app["sources"]):
-            app["sources"].append({"platform": plat, "kind": "github", "repo": repo,
-                                   **({"tagPrefix": prefix} if prefix else {})})
+        src = next((s for s in app["sources"] if s["platform"] == plat and s.get("repo") == repo), None)
+        if src is None:
+            src = {"platform": plat, "kind": "github", "repo": repo, **({"tagPrefix": prefix} if prefix else {})}
+            app["sources"].append(src)
+        if src.get("asset") and not re.search(src["asset"], f.name, re.I):
+            # The file was renamed (e.g. Aevora -> Novrin): accept the new name from now on.
+            print(f"file name changed: the listing now accepts {f.name} (was {src['asset']})")
+            src["asset"] = asset_pattern(f.name)
+        # This repo now provides this platform: list it ahead of any older source for it.
+        app["sources"] = [src] + [s for s in app["sources"] if s is not src]
         print(f"published {f.name} to github.com/{owner}/{repo} release {tag}")
     elif via == "drive":
         rclone = shutil.which("rclone")
@@ -507,7 +516,11 @@ def publish(args):
         raise StoreError("--via must be github or drive")
 
     save_json(APPS_FILE, cfg)
-    build()
+    catalog = build()
+    shown = next((a for a in catalog["apps"] if a["id"] == app["id"]), {}).get("releases", {}).get(plat, {})
+    if via == "github" and shown.get("fileName") != f.name:
+        raise StoreError(f"{f.name} was uploaded, but the store still shows {shown.get('fileName') or 'nothing'} for "
+                         f"{plat}, so nothing was made live. Check the listing's sources in catalog/apps.json.")
     if args.deploy:
         deploy(argparse.Namespace(message=f"Publish {app['name']} {version} ({plat})"))
 
@@ -531,6 +544,41 @@ def add_app(args):
     })
     save_json(APPS_FILE, cfg)
     print(f"added '{args.id}'. Publish a build with: novrin_store.py publish FILE --app {args.id}")
+
+
+def edit_app(args):
+    """Rename or restyle a listing. The id never changes, so links, installs and update history carry over."""
+    cfg = load_json(APPS_FILE)
+    app = find_app(cfg, args.app)
+    changes = []
+    for field in ("name", "tagline", "description", "category", "accent"):
+        val = getattr(args, field)
+        if val is not None and val != app.get(field):
+            changes.append(f"{field}: {app.get(field)!r} -> {val!r}")
+            app[field] = val
+    if args.icon:
+        src = Path(args.icon).expanduser()
+        if not src.is_file():
+            raise StoreError(f"Icon {src} not found")
+        rel = f"icons/{app['id']}{src.suffix.lower()}"
+        shutil.copyfile(src, SITE / rel)
+        app["icon"] = f"{rel}?v={int(dt.datetime.now().timestamp())}"  # new URL, so no one sees a cached old icon
+        changes.append(f"icon: {src.name}")
+    if args.repo and args.repo != app.get("repo"):
+        old = app.get("repo")
+        for s in app["sources"]:
+            if s.get("repo") == old:
+                s["repo"] = args.repo
+        app["repo"] = args.repo
+        changes.append(f"repo: {old} -> {args.repo}")
+    if not changes:
+        print("nothing to change")
+        return
+    save_json(APPS_FILE, cfg)
+    print(f"{app['id']}: " + "; ".join(changes))
+    build()
+    if args.deploy:
+        deploy(argparse.Namespace(message=f"Update listing: {app['name']}"))
 
 
 def deploy(args):
@@ -590,6 +638,12 @@ def main(argv=None):
     pa.add_argument("--icon")
     pa.add_argument("--accent", default="#7c5cff")
     pa.set_defaults(fn=add_app)
+    pe = sub.add_parser("edit-app", help="rename or restyle a listing (the id stays the same)")
+    pe.add_argument("--app", required=True)
+    for opt in ("--name", "--tagline", "--description", "--category", "--accent", "--icon", "--repo"):
+        pe.add_argument(opt)
+    pe.add_argument("--deploy", action="store_true")
+    pe.set_defaults(fn=edit_app)
     pd = sub.add_parser("deploy")
     pd.add_argument("--message", default="Update store catalog")
     pd.set_defaults(fn=deploy)

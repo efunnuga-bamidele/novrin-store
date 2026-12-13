@@ -1,0 +1,67 @@
+"""Tests for publishing renamed builds and editing listings. Run: python3 -m unittest tools/test_novrin_store.py"""
+import argparse
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).parent))
+import novrin_store as ns  # noqa: E402
+
+
+class StoreTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        d = Path(self.tmp.name)
+        self.apps, self.cat, self.site = d / "apps.json", d / "catalog.json", d / "site"
+        (self.site / "icons").mkdir(parents=True)
+        self.apps.write_text(json.dumps({"store": {"owner": "me", "name": "S", "siteUrl": "https://x/"}, "apps": [
+            {"id": "chat", "name": "Aevora Chat", "repo": "aevora-chat", "category": "Tools", "tagline": "", "icon": None,
+             "sources": [{"platform": "linux", "kind": "github", "repo": "aevora-chat", "asset": "^AevoraChat-.*\\.AppImage$"}]}]}))
+        self.cat.write_text(json.dumps({"apps": []}))
+        for name, val in (("APPS_FILE", self.apps), ("CATALOG_OUT", self.cat), ("SITE", self.site)):
+            p = mock.patch.object(ns, name, val)
+            p.start()
+            self.addCleanup(p.stop)
+        self.file = d / "NovrinChat-0.2.0-x86_64.AppImage"
+        self.file.write_bytes(b"x" * 10)
+        # No real GitHub: every gh call succeeds and the release doesn't exist yet.
+        for target in ("run", "subprocess.run"):
+            p = mock.patch(f"novrin_store.{target}", return_value=mock.Mock(returncode=1))
+            p.start()
+            self.addCleanup(p.stop)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def publish(self):
+        return ns.publish(argparse.Namespace(file=str(self.file), app="chat", via="github", platform=None, version="0.2.0",
+                                             notes=None, repo=None, deploy=False, force=False))
+
+    def catalog_showing(self, file_name):
+        return {"apps": [{"id": "chat", "releases": {"linux": {"fileName": file_name}}}]}
+
+    def test_renamed_file_updates_the_accepted_name(self):
+        with mock.patch.object(ns, "build", return_value=self.catalog_showing(self.file.name)):
+            self.publish()
+        src = json.loads(self.apps.read_text())["apps"][0]["sources"][0]
+        self.assertRegex(self.file.name, src["asset"])
+
+    def test_upload_the_listing_does_not_show_is_refused(self):
+        with mock.patch.object(ns, "build", return_value=self.catalog_showing("AevoraChat-0.1.1-x86_64.AppImage")):
+            with self.assertRaisesRegex(ns.StoreError, "still shows AevoraChat-0.1.1"):
+                self.publish()
+
+    def test_edit_app_renames_but_keeps_the_id(self):
+        with mock.patch.object(ns, "build"):
+            ns.edit_app(argparse.Namespace(app="chat", name="Novrin Chat", tagline=None, description=None, category=None,
+                                           accent=None, icon=None, repo="novrin-chat", deploy=False))
+        app = json.loads(self.apps.read_text())["apps"][0]
+        self.assertEqual((app["id"], app["name"], app["repo"]), ("chat", "Novrin Chat", "novrin-chat"))
+        self.assertEqual(app["sources"][0]["repo"], "novrin-chat")
+
+
+if __name__ == "__main__":
+    unittest.main()

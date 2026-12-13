@@ -31,6 +31,7 @@
         <div class="sub" data-slot="sub"></div>
         <div class="versions" data-slot="versions"></div>
       </div>
+      <button class="btn ghost" data-slot="edit">Edit listing</button>
       <a class="btn ghost" data-slot="view" target="_blank" rel="noopener">View in store ↗</a>
     </section>
 
@@ -91,8 +92,8 @@
 
   <template id="tplNew">
     <section class="card">
-      <h2>Add a new app</h2>
-      <p class="lead">Create the store listing, then publish its first build.</p>
+      <h2 data-slot="title">Add a new app</h2>
+      <p class="lead" data-slot="lead">Create the store listing, then publish its first build.</p>
       <div class="grid2">
         <div class="field"><label>Name</label><input data-slot="name" placeholder="My App"></div>
         <div class="field"><label>ID <span class="hint">lowercase, used in links</span></label><input data-slot="id" placeholder="my-app"></div>
@@ -107,7 +108,7 @@
       <div class="field"><label>Tagline</label><input data-slot="tagline" placeholder="One line about what it does"></div>
       <div class="field"><label>Description</label><textarea data-slot="description" rows="4"></textarea></div>
       <div class="grid2">
-        <div class="field"><label>Icon <span class="hint">square PNG, 512×512 is ideal</span></label><input type="file" data-slot="icon" accept="image/png"></div>
+        <div class="field"><label>Icon <span class="hint" data-slot="iconHint">square PNG, 512×512 is ideal</span></label><input type="file" data-slot="icon" accept="image/png"></div>
         <div class="field"><label>Accent color</label><input type="color" data-slot="accent" value="#3554d1"></div>
       </div>
       <div class="actions"><button class="btn" data-slot="go">Create listing</button><button class="btn ghost" data-slot="cancel">Cancel</button></div>

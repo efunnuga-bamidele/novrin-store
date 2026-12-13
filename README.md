@@ -7,7 +7,7 @@ publish tool, and an MCP connector so Claude and ChatGPT can publish for you.
 |---|---|
 | `catalog/apps.json` | Store listings: names, descriptions, icons, and where each app's builds live |
 | `site/` | The website (static, no build step). `site/catalog.json` is generated |
-| `tools/novrin_store.py` | The standard CLI: `build`, `publish`, `add-app`, `list`, `deploy` |
+| `tools/novrin_store.py` | The standard CLI: `build`, `publish`, `add-app`, `edit-app`, `list`, `deploy` |
 | `android/` | The Novrin Store Android app (Kotlin, Jetpack Compose) |
 | `mcp/` | The Novrin Store MCP connector (Claude Code, Claude Desktop, claude.ai, ChatGPT) |
 | `brand/` | Store icon sources |
@@ -47,6 +47,20 @@ New app? Create the listing first:
 python3 tools/novrin_store.py add-app --id my-app --name "My App" --repo my-app \
   --category Productivity --tagline "One line about it" --icon path/to/icon.png
 ```
+
+## Renaming an app (for example Aevora to Novrin)
+
+1. **Rename the listing.** In the Publisher, open the app and click **Edit listing**. Or:
+   `python3 tools/novrin_store.py edit-app --app aevora-chat --name "Novrin Chat" --icon new.png --deploy`.
+   Never change the listing's ID: links, PC installs and update checks all use it.
+2. **Keep the Android package ID and the signing key.** Change only the app's visible name in the build.
+   Then the renamed version installs as a normal update. A new package ID makes phones treat it as a
+   different app: the old one stays installed and must be removed by hand. The store asks before
+   publishing a changed package ("Publish anyway").
+3. **Publish the renamed build as usual.** If the file name changed (`Aevora-2.0.apk` to `Novrin-2.0.apk`),
+   the listing starts accepting the new name. If the store would still show the old file, publishing
+   stops with an error instead of silently doing nothing.
+4. **Renamed the GitHub repo too?** Put the new name in the listing's "GitHub repo" field.
 
 ## Making sure every future app lands in the store
 

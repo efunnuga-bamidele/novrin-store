@@ -102,6 +102,7 @@ function showApp(id) {
     `<span class="chip">${esc(PLAT[p] || p)} <b>${esc(r.versionName || "")}</b>${r.versionCode != null ? ` (code ${esc(r.versionCode)})` : ""}</span>`).join("")
     || '<span class="chip">No builds published yet</span>';
   slot("view").href = `${state.data.store.siteUrl}#/app/${encodeURIComponent(app.id)}`;
+  slot("edit").addEventListener("click", () => showNew(app));
   slot("go").textContent = `Publish to ${app.name}`;
 
   let mode = "file";
@@ -184,18 +185,34 @@ function showApp(id) {
 
 /* ---------------- new app view ---------------- */
 
-function showNew() {
-  state.selected = null;
+/** The listing form: a new app, or (with `editing`) an existing listing, whose id never changes. */
+function showNew(editing = null) {
+  state.selected = editing?.id || null;
   renderList();
   const main = $("#main");
   main.replaceChildren($("#tplNew").content.cloneNode(true));
   const slot = (n) => $(`[data-slot="${n}"]`, main);
-  let idTouched = false;
+  if (editing) {
+    slot("title").textContent = `Edit ${editing.name}`;
+    slot("lead").textContent = "Change the name, icon or text shown in the store. The ID stays the same, so installed copies keep getting updates.";
+    slot("iconHint").textContent = "leave empty to keep the current icon";
+    slot("name").value = editing.name;
+    slot("id").value = editing.id;
+    slot("id").disabled = true;
+    if (![...slot("category").options].some((o) => o.value === editing.category)) slot("category").add(new Option(editing.category));
+    slot("category").value = editing.category;
+    slot("repo").value = editing.repo || "";
+    slot("tagline").value = editing.tagline || "";
+    slot("description").value = editing.description || "";
+    if (/^#[0-9a-f]{6}$/i.test(editing.accent || "")) slot("accent").value = editing.accent;
+    slot("go").textContent = "Save and publish";
+  }
+  let idTouched = Boolean(editing);
   slot("id").addEventListener("input", () => { idTouched = true; });
   slot("name").addEventListener("input", (e) => {
     if (!idTouched) slot("id").value = e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   });
-  slot("cancel").addEventListener("click", showWelcome);
+  slot("cancel").addEventListener("click", () => (editing ? showApp(editing.id) : showWelcome()));
   slot("go").addEventListener("click", async () => {
     const result = slot("result"), log = slot("log"), go = slot("go");
     const show = (ok, html) => { result.hidden = false; result.className = `result ${ok ? "ok" : "err"}`; result.innerHTML = html; go.disabled = false; };
@@ -206,9 +223,11 @@ function showNew() {
       let iconUploadId = null;
       const icon = slot("icon").files[0];
       if (icon) iconUploadId = (await uploadFile(icon, () => {})).uploadId;
-      const res = await api("/api/add-app", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, name, category: slot("category").value, tagline: slot("tagline").value.trim(),
-          description: slot("description").value.trim(), repo: slot("repo").value.trim(), accent: slot("accent").value, iconUploadId }) });
+      const fields = { name, category: slot("category").value, tagline: slot("tagline").value.trim(),
+        description: slot("description").value.trim(), repo: slot("repo").value.trim(), accent: slot("accent").value, iconUploadId };
+      const res = editing
+        ? await api("/api/edit-app", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ app: id, ...fields }) })
+        : await api("/api/add-app", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, ...fields }) });
       const run = await streamRun(res, log);
       if (run.code !== 0) return show(false, esc(lastError(run.text)));
       await loadCatalog();

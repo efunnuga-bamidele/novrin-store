@@ -73,7 +73,7 @@ function catalogData() {
   return {
     store: apps.store,
     apps: apps.apps.map((a) => ({
-      id: a.id, name: a.name, category: a.category, tagline: a.tagline, icon: a.icon, accent: a.accent, repo: a.repo || null,
+      id: a.id, name: a.name, category: a.category, tagline: a.tagline, description: a.description || "", icon: a.icon, accent: a.accent, repo: a.repo || null,
       releases: Object.fromEntries(Object.entries(live[a.id]?.releases || {}).map(([p, r]) => [p, {
         versionName: r.versionName, versionCode: r.versionCode ?? null, source: r.source, url: r.url, releasedAt: r.releasedAt ?? null,
       }])),
@@ -149,6 +149,21 @@ const routes = {
       try { u = takeUpload(b.iconUploadId); } catch (e) { return sendJson(res, 400, { error: e.message }); }
       args.push("--icon", u.path);
     }
+    runCli(res, args, () => u && rmSync(u.dir, { recursive: true, force: true }));
+  },
+
+  "POST /api/edit-app": async (req, res) => {
+    const b = await readJson(req);
+    const args = ["edit-app", "--app", String(b.app || "")];
+    for (const k of ["name", "category", "tagline", "description"]) if (typeof b[k] === "string") args.push(`--${k}`, b[k]);
+    if (b.repo) args.push("--repo", String(b.repo));
+    if (b.accent && /^#[0-9a-f]{6}$/i.test(b.accent)) args.push("--accent", b.accent);
+    let u = null;
+    if (b.iconUploadId) {
+      try { u = takeUpload(b.iconUploadId); } catch (e) { return sendJson(res, 400, { error: e.message }); }
+      args.push("--icon", u.path);
+    }
+    args.push("--deploy");
     runCli(res, args, () => u && rmSync(u.dir, { recursive: true, force: true }));
   },
 
