@@ -96,14 +96,14 @@
         {
           "platform": "android",
           "kind": "github",
-          "repo": "aevora-kids",
-          "asset": "^AevoraKids-Android-.*\\.apk$"
+          "repo": "novrin-kids",
+          "asset": "^NovrinKids\\-Android\\-.*\\.apk$"
         },
         {
           "platform": "windows",
           "kind": "github",
-          "repo": "aevora-kids",
-          "asset": "^AevoraKids-Windows-.*\\.zip$"
+          "repo": "novrin-kids",
+          "asset": "^NovrinKids\\-Windows\\-.*\\.zip$"
         }
       ]
     },

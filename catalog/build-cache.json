@@ -120,5 +120,15 @@
     "label": null,
     "sha256": "01bb2b088b1ecd34be182aef5365a9d6de1743803950a9933c5172c48272dba7",
     "size": 2967266
+  },
+  "gh:874710818:2026-12-13T13:21:59Z": {
+    "packageName": "org.novrin.kids",
+    "versionCode": 200,
+    "versionName": "0.2.0",
+    "minSdk": 29,
+    "targetSdk": 37,
+    "label": null,
+    "sha256": "66e60496fd47e1825814a39f63c50e4ee4439bdf97f739301bbb433755bac961",
+    "size": 27132610
   }
 }
