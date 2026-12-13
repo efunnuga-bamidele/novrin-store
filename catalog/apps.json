@@ -164,8 +164,8 @@
           "platform": "android",
           "kind": "github",
           "repo": "novrin-android",
-          "tagPrefix": "launcher-",
-          "asset": "^Aevora-.*\\.apk$"
+          "asset": "^Novrin\\-.*\\.apk$",
+          "tagPrefix": "launcher-"
         }
       ]
     },
