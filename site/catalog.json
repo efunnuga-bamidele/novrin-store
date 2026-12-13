@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T13:12:16Z",
+  "generatedAt": "2026-12-13T13:27:14Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -39,6 +39,38 @@
       "updatedAt": "2026-12-13T13:11:59Z"
     },
     {
+      "id": "wildkin",
+      "name": "Wildkin",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Tame, raise and battle wild creatures across a hand-built world.",
+      "description": "Wildkin is a creature-collecting adventure. Explore 36 hand-crafted maps, befriend wild Kin, and take on 72 story battles and more than 400 optional ones, through the credits and into the postgame.",
+      "icon": "icons/wildkin.png",
+      "accent": "#e8663a",
+      "featured": true,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/wildkin",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "Wildkin.apk",
+          "url": "https://github.com/efunnuga-bamidele/wildkin/releases/download/v0.1.0/Wildkin.apk",
+          "size": 273070968,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-13T13:26:19Z",
+          "releaseNotes": "Wildkin 0.1.0: 36 hand-crafted maps, 72 story battles and 400+ optional battles through the credits and into the postgame.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/wildkin/releases/tag/v0.1.0",
+          "packageName": "com.dele.wildkin",
+          "versionCode": 1,
+          "minSdk": 24,
+          "targetSdk": 36,
+          "sha256": "819c2e0886321da83179c218419e7d22732efcc47c16d44c84ff402e0bef3fac"
+        }
+      },
+      "updatedAt": "2026-12-13T13:26:19Z"
+    },
+    {
       "id": "aevora-kids",
       "name": "Aevora Kids",
       "developer": "BJTM Technologies",
@@ -54,13 +86,13 @@
       "releases": {
         "android": {
           "fileName": "AevoraKids-Android-v0.1.1.apk",
-          "url": "https://github.com/efunnuga-bamidele/aevora-kids/releases/download/v0.1.1/AevoraKids-Android-v0.1.1.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.1.1/AevoraKids-Android-v0.1.1.apk",
           "size": 27015880,
           "versionName": "0.1.1",
           "releasedAt": "2026-12-13T11:55:31Z",
           "releaseNotes": "Aevora Kids for Windows v0.1.1\r\n\r\n## How to install\r\n\r\n1. Download `AevoraKids-Windows-v0.1.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Aevora Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\AevoraKids-Windows-v0.1.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-AevoraKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/aevora-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nAevora Kids Android v0.1.1. For QR setup use provisioning-v0.1.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). AevoraParent-Android-v0.1.1.apk is Aevora Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-kids/releases/tag/v0.1.1",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.1.1",
           "packageName": "org.aevora.kids",
           "versionCode": 2,
           "minSdk": 29,
@@ -69,13 +101,13 @@
         },
         "windows": {
           "fileName": "AevoraKids-Windows-v0.1.1.zip",
-          "url": "https://github.com/efunnuga-bamidele/aevora-kids/releases/download/v0.1.1/AevoraKids-Windows-v0.1.1.zip",
+          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.1.1/AevoraKids-Windows-v0.1.1.zip",
           "size": 96153639,
           "versionName": "0.1.1",
           "releasedAt": "2026-12-13T11:55:31Z",
           "releaseNotes": "Aevora Kids for Windows v0.1.1\r\n\r\n## How to install\r\n\r\n1. Download `AevoraKids-Windows-v0.1.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Aevora Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\AevoraKids-Windows-v0.1.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-AevoraKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/aevora-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nAevora Kids Android v0.1.1. For QR setup use provisioning-v0.1.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). AevoraParent-Android-v0.1.1.apk is Aevora Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-kids/releases/tag/v0.1.1"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.1.1"
         }
       },
       "updatedAt": "2026-12-13T11:55:31Z"
@@ -96,13 +128,13 @@
       "releases": {
         "android": {
           "fileName": "AevoraParent-Android-v0.1.1.apk",
-          "url": "https://github.com/efunnuga-bamidele/aevora-kids/releases/download/v0.1.1/AevoraParent-Android-v0.1.1.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.1.1/AevoraParent-Android-v0.1.1.apk",
           "size": 9787883,
           "versionName": "0.1.1",
           "releasedAt": "2026-12-13T11:55:31Z",
           "releaseNotes": "Aevora Kids for Windows v0.1.1\r\n\r\n## How to install\r\n\r\n1. Download `AevoraKids-Windows-v0.1.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Aevora Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\AevoraKids-Windows-v0.1.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-AevoraKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/aevora-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nAevora Kids Android v0.1.1. For QR setup use provisioning-v0.1.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). AevoraParent-Android-v0.1.1.apk is Aevora Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-kids/releases/tag/v0.1.1",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.1.1",
           "packageName": "org.aevora.parent",
           "versionCode": 2,
           "minSdk": 29,
@@ -143,37 +175,6 @@
         }
       },
       "updatedAt": "2026-12-12T20:34:13Z"
-    },
-    {
-      "id": "wildkin",
-      "name": "Wildkin",
-      "developer": "BJTM Technologies",
-      "category": "Games",
-      "tagline": "Tame, raise and battle wild creatures across a hand-built world.",
-      "description": "Wildkin is a creature-collecting adventure. Explore 36 hand-crafted maps, befriend wild Kin, and take on 72 story battles and more than 400 optional ones, through the credits and into the postgame.",
-      "icon": "icons/wildkin.png",
-      "accent": "#e8663a",
-      "featured": true,
-      "iconUrl": null,
-      "repoUrl": null,
-      "screenshots": [],
-      "releases": {
-        "android": {
-          "fileName": "Wildkin.apk",
-          "url": "https://drive.usercontent.google.com/download?id=1ZCHVo9Akr5xbYXYt73RlyarqC-Rym0Q_&export=download&confirm=t",
-          "size": 273070968,
-          "sha256": "819c2e0886321da83179c218419e7d22732efcc47c16d44c84ff402e0bef3fac",
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-12T15:38:05Z",
-          "releaseNotes": "",
-          "source": "drive",
-          "packageName": "com.dele.wildkin",
-          "versionCode": 1,
-          "minSdk": 24,
-          "targetSdk": 36
-        }
-      },
-      "updatedAt": "2026-12-12T15:38:05Z"
     },
     {
       "id": "aevora-launcher",

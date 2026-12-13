@@ -40,11 +40,12 @@
       "sources": [
         {
           "platform": "android",
-          "kind": "drive",
-          "driveId": "1ZCHVo9Akr5xbYXYt73RlyarqC-Rym0Q_",
-          "localPath": "~/Documents/Game Development/build/android/Wildkin.apk"
+          "kind": "github",
+          "repo": "wildkin",
+          "asset": "\\.apk$"
         }
-      ]
+      ],
+      "repo": "wildkin"
     },
     {
       "id": "blockwild",
