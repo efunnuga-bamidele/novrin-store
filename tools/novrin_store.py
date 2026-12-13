@@ -341,6 +341,18 @@ def publish(args):
     via = args.via or ("github" if app.get("repo") else "drive")
     owner = cfg["store"]["owner"]
 
+    if plat == "android" and not args.force:
+        live = next((a for a in load_json(CATALOG_OUT, {"apps": []})["apps"] if a["id"] == app["id"]), None)
+        cur = ((live or {}).get("releases") or {}).get("android") or {}
+        if cur.get("versionCode") is not None and meta["versionCode"] <= cur["versionCode"]:
+            same = meta.get("sha256") == cur.get("sha256")
+            raise StoreError(
+                (f"This exact build ({meta['versionName']}, code {meta['versionCode']}) is already published. Nothing to do."
+                 if same else
+                 f"versionCode {meta['versionCode']} is not higher than the published {cur['versionCode']} "
+                 f"({cur.get('versionName')}). Phones only update to a higher versionCode: raise it in the app's "
+                 f"build settings and rebuild.") + " (Use --force to publish anyway.)")
+
     if via == "github":
         repo = args.repo or app.get("repo")
         if not repo:
@@ -444,6 +456,7 @@ def main(argv=None):
     pp.add_argument("--notes")
     pp.add_argument("--repo")
     pp.add_argument("--deploy", action="store_true")
+    pp.add_argument("--force", action="store_true", help="publish even if the versionCode is not higher")
     pp.set_defaults(fn=publish)
     pa = sub.add_parser("add-app")
     pa.add_argument("--id", required=True)
