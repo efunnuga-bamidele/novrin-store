@@ -395,7 +395,14 @@ def link_release(args):
     for a in assets:
         by_plat.setdefault(platform_of(a["name"]), []).append(a)
     words = [w for w in re.split(r"[^a-z0-9]+", f"{app['name']} {app['id']}".lower()) if len(w) > 2]
+    score = lambda c: sum(w in c["name"].lower() for w in words)
+    names_this_app = any(score(c) for cs in by_plat.values() for c in cs)
     for plat, cands in list(by_plat.items()):
+        if names_this_app and not any(score(c) for c in cands):
+            # The release names this app in other files, so these belong to a sibling app (e.g. Kids vs Parent).
+            print(f"skipped {plat}: {', '.join(c['name'] for c in cands)} (not {app['name']})")
+            del by_plat[plat]
+            continue
         if len(cands) == 1:
             by_plat[plat] = cands[0]
             continue
