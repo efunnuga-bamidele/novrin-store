@@ -38,6 +38,16 @@ data class StoreApp(
 ) {
     val android: Release? get() = releases["android"]
     val otherPlatforms: List<String> get() = releases.keys.filter { it != "android" }
+
+    /** "Android 1.0.1 · Linux 1.0.5 · Windows 1.0.5" */
+    val versionsLine: String get() = releases.entries.joinToString(" · ") { (p, r) ->
+        listOf(platformLabel(p), r.versionName.takeIf { p != "web" }).filter { !it.isNullOrEmpty() }.joinToString(" ")
+    }
+}
+
+fun platformLabel(p: String): String = when (p) {
+    "android" -> "Android"; "windows" -> "Windows"; "linux" -> "Linux"; "macos" -> "macOS"; "web" -> "Web"
+    else -> p.replaceFirstChar(Char::uppercase)
 }
 
 @Serializable
@@ -54,6 +64,8 @@ data class Release(
     val releasedAt: String? = null,
     val releaseNotes: String = "",
     val source: String? = null,
+    /** Set when the app needs manual setup steps: open this page instead of installing. */
+    val installGuide: String? = null,
 )
 
 /** Fetches the catalog from the website and keeps the last good copy for offline use. */

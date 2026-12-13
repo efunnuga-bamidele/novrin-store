@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import org.novrin.store.BuildConfig
 import org.novrin.store.Prefs
 import org.novrin.store.data.StoreApp
+import org.novrin.store.data.platformLabel
 import org.novrin.store.install.DeviceStatus
 import org.novrin.store.install.Installer
 
@@ -181,7 +182,7 @@ fun AppRow(app: StoreApp, vm: StoreViewModel, onClick: () -> Unit) {
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
             Text(app.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(app.tagline, style = MaterialTheme.typography.bodyMedium, color = Novrin.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            val meta = listOfNotNull(app.category, app.android?.let { formatSize(it.size) }?.takeIf { it.isNotEmpty() }).joinToString(" · ")
+            val meta = listOf(app.category, app.versionsLine).filter { it.isNotEmpty() }.joinToString(" · ")
             Text(meta, style = MaterialTheme.typography.labelSmall, color = Novrin.Dim)
         }
         InstallButton(app, vm, compact = true)
@@ -206,9 +207,22 @@ fun DetailScreen(id: String, vm: StoreViewModel, back: () -> Unit) {
             }
         }
         Row(Modifier.fillMaxWidth().padding(18.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-            Stat(rel?.versionName?.ifEmpty { null } ?: app.releases.values.firstOrNull()?.versionName ?: "—", "Version")
+            Stat(rel?.versionName?.ifEmpty { null } ?: app.releases.values.firstOrNull()?.versionName ?: "—",
+                if (rel != null && app.releases.size > 1) "Android version" else "Version")
             Stat(formatSize(rel?.size).ifEmpty { "—" }, "Size")
             Stat(app.updatedAt?.take(10) ?: "—", "Updated")
+        }
+        if (app.releases.isNotEmpty()) {
+            Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, bottom = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                app.releases.forEach { (p, r) ->
+                    Row(Modifier.clip(RoundedCornerShape(8.dp)).background(Novrin.Surface).padding(horizontal = 10.dp, vertical = 5.dp)) {
+                        Text(platformLabel(p), style = MaterialTheme.typography.labelSmall, color = Novrin.Muted)
+                        if (p != "web" && r.versionName.isNotEmpty())
+                            Text(" " + r.versionName, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
         }
         Box(Modifier.padding(horizontal = 18.dp).fillMaxWidth()) { InstallButton(app, vm, Modifier.fillMaxWidth()) }
         val st = vm.status(app)
@@ -270,6 +284,7 @@ fun UpdatesScreen(vm: StoreViewModel, open: (String) -> Unit) {
                 Text(if (updates.isEmpty()) "All apps are up to date" else "${updates.size} update${if (updates.size > 1) "s" else ""} available",
                     style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 if (updates.size > 1) GradientButton("Update all", compact = true) { updates.forEach(vm::install) }
+                else OutlinedButton(onClick = vm::refresh, enabled = !ui.loading) { Text(if (ui.loading) "Checking…" else "Check now") }
             }
         }
         items(updates, key = { "u-" + it.id }) { AppRow(it, vm) { open(it.id) } }
@@ -304,6 +319,16 @@ fun SettingsScreen(vm: StoreViewModel, back: () -> Unit) {
         }
         Panel("About") {
             Info("Version", "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+            val ui by vm.ui.collectAsState()
+            val self = ui.catalog?.apps?.firstOrNull { it.id == "novrin-store" }
+            val latest = self?.android
+            Info("Latest", when {
+                latest == null -> "—"
+                (latest.versionCode ?: 0) > BuildConfig.VERSION_CODE -> "${latest.versionName} available"
+                else -> "You're up to date"
+            })
+            if (self != null && latest != null && (latest.versionCode ?: 0) > BuildConfig.VERSION_CODE)
+                GradientButton("Update Novrin Store", Modifier.padding(top = 10.dp)) { vm.install(self) }
             Info("Made by", "BJTM Technologies")
             Info("Catalog", BuildConfig.CATALOG_URL)
             OutlinedButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(vm.repo.baseUrl))) },

@@ -1,6 +1,7 @@
 package org.novrin.store.ui
 
 import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -107,9 +108,14 @@ fun InstallButton(app: StoreApp, vm: StoreViewModel, modifier: Modifier = Modifi
             if (!compact) Text(state.message, color = Novrin.Error, style = MaterialTheme.typography.labelSmall,
                 modifier = Modifier.padding(top = 6.dp))
         }
-        InstallState.Idle -> when (status) {
+        InstallState.Idle -> if (app.android?.installGuide != null && status !is DeviceStatus.UpToDate) {
+            // Needs manual setup steps: show the guide instead of installing.
+            GradientButton(if (compact) "Guide" else "How to install", modifier, compact) {
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(app.android!!.installGuide)))
+            }
+        } else when (status) {
             DeviceStatus.NotAndroid -> OutlinedButton(onClick = {}, enabled = false, modifier = modifier) {
-                Text(if (app.otherPlatforms.isNotEmpty()) "On ${app.otherPlatforms.joinToString { it.replaceFirstChar(Char::uppercase) }}" else "Coming soon")
+                Text(if (app.otherPlatforms.isNotEmpty()) "For ${app.otherPlatforms.joinToString { org.novrin.store.data.platformLabel(it) }}" else "Coming soon")
             }
             DeviceStatus.NotInstalled -> GradientButton("Install", modifier, compact) { start() }
             is DeviceStatus.UpdateAvailable -> GradientButton("Update", modifier, compact) { start() }

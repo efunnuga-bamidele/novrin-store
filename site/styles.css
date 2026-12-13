@@ -126,6 +126,9 @@ main { padding: 8px clamp(14px, 4vw, 40px) 40px; max-width: 1280px; margin: 0 au
 
 .plat { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 2px 8px; border-radius: 6px; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
 .plat svg { width: 12px; height: 12px; fill: currentColor; }
+.plat b { color: var(--text); font-weight: 600; }
+.versions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.versions .plat { font-size: 12px; padding: 4px 10px; }
 
 /* promo */
 .promo {

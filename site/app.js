@@ -45,7 +45,12 @@ function userPlatform() {
   return null;
 }
 function platSvg(p) { return `<svg viewBox="0 0 24 24">${PLATFORMS[p].icon}</svg>`; }
-function platChip(p) { return `<span class="plat">${platSvg(p)}${PLATFORMS[p].label}</span>`; }
+/** A platform label with that platform's version, e.g. "Android 1.0.1". */
+function platChip(p, r) {
+  const v = r?.versionName && p !== "web" ? ` <b>${esc(r.versionName)}</b>` : "";
+  return `<span class="plat">${platSvg(p)}${PLATFORMS[p].label}${v}</span>`;
+}
+function platChips(app) { return Object.entries(app.releases).map(([p, r]) => platChip(p, r)).join(""); }
 
 function iconHtml(app, cls = "") {
   const src = app.icon || app.iconUrl;
@@ -84,7 +89,7 @@ function tabs() {
 }
 
 function listing(app) {
-  const plats = Object.keys(app.releases).map(platChip).join("");
+  const plats = platChips(app);
   const [, r] = primaryRelease(app);
   return `<a class="listing" href="#/app/${encodeURIComponent(app.id)}">
     ${iconHtml(app, "sm")}
@@ -167,11 +172,12 @@ function detailView(id) {
         <h1>${esc(app.name)}</h1>
         <span class="dev">by ${esc(app.developer || "BJTM Technologies")}</span>
         <div class="stats">
-          <div class="stat"><b>${esc(versionOf(app) || "—")}</b><span>Version</span></div>
+          <div class="stat"><b>${esc(versionOf(app) || "—")}</b><span>${pp && pp !== "web" && plats.length > 1 ? PLATFORMS[pp].label + " version" : "Version"}</span></div>
           <div class="stat"><b>${esc(fmtSize(pr?.size) || "—")}</b><span>Size</span></div>
           <div class="stat"><b>${esc(app.category)}</b><span>Category</span></div>
           <div class="stat"><b>${esc(fmtDate(app.updatedAt) || "—")}</b><span>Updated</span></div>
         </div>
+        ${plats.length ? `<div class="versions">${platChips(app)}</div>` : ""}
         <div class="actions">${primaryBtn}
           ${androidViaStore ? `<a class="btn ghost" href="novrin://app/${encodeURIComponent(app.id)}">Open in Novrin Store</a>` : ""}
           ${app.repoUrl ? `<a class="btn ghost" href="${esc(safeUrl(app.repoUrl))}" target="_blank" rel="noopener">Source</a>` : ""}
@@ -183,7 +189,7 @@ function detailView(id) {
     ${app.screenshots?.length ? `<div class="section screens">${app.screenshots.map((s) => `<img src="${esc(safeUrl(s))}" alt="" loading="lazy">`).join("")}</div>` : ""}
     <div class="cols">
       <div>
-        <div class="panel"><h3>About this app</h3><p>${esc(app.description)}</p><div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">${plats.map(platChip).join("")}</div></div>
+        <div class="panel"><h3>About this app</h3><p>${esc(app.description)}</p><div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">${platChips(app)}</div></div>
         ${notes ? `<div class="panel" style="margin-top:16px"><h3>What's new</h3><div class="notes">${esc(notes)}</div></div>` : ""}
       </div>
       <div>

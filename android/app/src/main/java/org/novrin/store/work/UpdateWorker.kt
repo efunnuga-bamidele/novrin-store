@@ -38,7 +38,7 @@ class UpdateWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx
         val needsUser = mutableListOf<String>()
         for (app in updates) {
             val pkg = app.android?.packageName ?: continue
-            if (silent && Installer.installedByUs(applicationContext, pkg)) {
+            if (silent && app.android?.installGuide == null && Installer.installedByUs(applicationContext, pkg)) {
                 runCatching { Installer.install(applicationContext, app) }
                     .onFailure { Log.w(TAG, "auto-update of ${app.id} failed", it); needsUser += app.name }
             } else {
