@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T15:41:34Z",
+  "generatedAt": "2026-12-13T15:54:55Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -62,16 +62,16 @@
     },
     {
       "id": "aevora-kids",
-      "name": "Aevora Kids",
+      "name": "Novrin Kids",
       "developer": "BJTM Technologies",
       "category": "Education",
       "tagline": "Learn, earn and grow, with parents in control.",
-      "description": "A family learning system for Nigerian school children: a full curriculum, learn-to-earn rewards, and remote parental controls through the Aevora Parent app.",
+      "description": "A family learning system for Nigerian school children: a full curriculum, learn-to-earn rewards, and remote parental controls through the Novrin Parent app.",
       "icon": null,
       "accent": "#ffb300",
       "featured": true,
       "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/aevora-kids",
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-kids",
       "screenshots": [],
       "releases": {
         "android": {
@@ -276,13 +276,13 @@
       "releases": {
         "android": {
           "fileName": "Aevora-1.0.497323.apk",
-          "url": "https://github.com/efunnuga-bamidele/aevora-android/releases/download/launcher-1.0.497323/Aevora-1.0.497323.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-android/releases/download/launcher-1.0.497323/Aevora-1.0.497323.apk",
           "size": 22489988,
           "versionName": "1.0.497323",
           "releasedAt": "2026-12-12T08:44:51Z",
           "releaseNotes": "Built from f22fd09. Install on the tablet or phone; the in-app updater compares the build number.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-android/releases/tag/launcher-1.0.497323",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-android/releases/tag/launcher-1.0.497323",
           "sha256": "35ae8a98541000839db3c228abe29b0b9eb25079c3f4d5a03a539955c18a483c",
           "packageName": "org.aevora.home",
           "versionCode": 497323,
@@ -308,13 +308,13 @@
       "releases": {
         "linux": {
           "fileName": "AevoraChat-0.1.1-x86_64.AppImage",
-          "url": "https://github.com/efunnuga-bamidele/aevora-chat/releases/download/v0.1.1/AevoraChat-0.1.1-x86_64.AppImage",
+          "url": "https://github.com/efunnuga-bamidele/novrin-chat/releases/download/v0.1.1/AevoraChat-0.1.1-x86_64.AppImage",
           "size": 207477240,
           "versionName": "0.1.1",
           "releasedAt": "2026-12-09T20:51:07Z",
           "releaseNotes": "Fixes for starting on newer Linux desktops (found on Fedora 45, KDE Wayland, Intel graphics). Unofficial app for WhatsApp Web, not affiliated with WhatsApp or Meta.\r\n\r\n- **Fixed:** crash on start. The AppImage now carries only Python and Qt; graphics drivers and other system libraries come from your desktop.\r\n- **Fixed:** crash on start when an account was set up (idle lock).\r\n- **Fixed:** update check failed with \"certificate verify failed\" on Fedora.\r\n- Every build is now started on Fedora 45 and Ubuntu 24.04 before release.\r\n\r\n**Coming from v0.1.0:** download `AevoraChat-0.1.1-x86_64.AppImage` once by hand (v0.1.0 cannot update itself). It is added by the build a few minutes after publishing.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-chat/releases/tag/v0.1.1",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-chat/releases/tag/v0.1.1",
           "sha256": "89496cae850657229e61620b5d0283f459fd8356b6bf82c1427c34064a856899"
         }
       },
@@ -336,13 +336,13 @@
       "releases": {
         "android": {
           "fileName": "aevora-agent-0.1.6.apk",
-          "url": "https://github.com/efunnuga-bamidele/aevora-hub/releases/download/v0.1.6/aevora-agent-0.1.6.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-hub/releases/download/v0.1.6/aevora-agent-0.1.6.apk",
           "size": 28741290,
           "versionName": "0.1.6",
           "releasedAt": "2026-12-08T21:52:12Z",
           "releaseNotes": "Signed release build of the Aevora Agent for Android. Check the APK's SHA-256 against SHA256SUMS.txt before installing. Every release is signed with the same key, so it installs over the previous release (not over a debug or test build).",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-hub/releases/tag/v0.1.6",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-hub/releases/tag/v0.1.6",
           "sha256": "131b716ac525b7adf04e784c93e14e47ecd9e3fc89c8603f84e2b892736ccbb2",
           "packageName": "org.aevora.agent",
           "versionCode": 9,

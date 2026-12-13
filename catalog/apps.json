@@ -83,15 +83,15 @@
     },
     {
       "id": "aevora-kids",
-      "name": "Aevora Kids",
+      "name": "Novrin Kids",
       "developer": "BJTM Technologies",
       "category": "Education",
       "tagline": "Learn, earn and grow, with parents in control.",
-      "description": "A family learning system for Nigerian school children: a full curriculum, learn-to-earn rewards, and remote parental controls through the Aevora Parent app.",
+      "description": "A family learning system for Nigerian school children: a full curriculum, learn-to-earn rewards, and remote parental controls through the Novrin Parent app.",
       "icon": null,
       "accent": "#ffb300",
       "featured": true,
-      "repo": "aevora-kids",
+      "repo": "novrin-kids",
       "sources": [
         {
           "platform": "android",
