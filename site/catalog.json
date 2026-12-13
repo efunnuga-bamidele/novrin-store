@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T19:30:41Z",
+  "generatedAt": "2026-12-13T19:32:31Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -61,6 +61,34 @@
       "updatedAt": "2026-12-13T19:22:02Z"
     },
     {
+      "id": "novrin-shield",
+      "name": "Novrin Shield",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "",
+      "description": "",
+      "icon": "icons/novrin-shield.png?v=1797189717",
+      "accent": "#3554d1",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-shield",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "novrin-shield-1.0.1-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.0.1/novrin-shield-1.0.1-1.noarch.rpm",
+          "size": 129121,
+          "versionName": "1.0.1",
+          "releasedAt": "2026-12-13T19:32:11Z",
+          "releaseNotes": "- App icon: a two-tone shield with a check mark (`org.novrin.shield`, SVG and 256 px PNG). The Start\n  menu entry and the dock use it instead of the theme's generic `security-high` glyph; the tray icon is\n  unchanged.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.0.1",
+          "sha256": "66e46f43167ec52976646f3bdd3bc0eb5ab2e702590b5c3984cce57dae915f84"
+        }
+      },
+      "updatedAt": "2026-12-13T19:32:11Z"
+    },
+    {
       "id": "aevora-launcher",
       "name": "Novrin",
       "developer": "BJTM Technologies",
@@ -91,34 +119,6 @@
         }
       },
       "updatedAt": "2026-12-13T19:28:02Z"
-    },
-    {
-      "id": "novrin-shield",
-      "name": "Novrin Shield",
-      "developer": "BJTM Technologies",
-      "category": "System",
-      "tagline": "",
-      "description": "",
-      "icon": "icons/novrin-shield.png?v=1797189717",
-      "accent": "#3554d1",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-shield",
-      "screenshots": [],
-      "releases": {
-        "linux": {
-          "fileName": "novrin-shield-1.0.0-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.0.0/novrin-shield-1.0.0-1.noarch.rpm",
-          "size": 42343,
-          "versionName": "1.0.0",
-          "releasedAt": "2026-12-13T19:10:00Z",
-          "releaseNotes": "- Extracted from the Novrin OS repository (`efunnuga-bamidele/novrin`) with its git history.\n  No behaviour change: the antivirus command, the firewall, DNS and USB helper, the open Wi-Fi\n  dispatcher, the USB notifier, polkit files, firewall zones, systemd units, ClamAV settings, tray\n  widget and desktop entry are the files the OS shipped.\n- The tray widget's metadata now gives its licence as MIT, like the rest of the repository\n  (it said GPL-2.0-or-later).\n- Packaged as a noarch RPM (`novrin-shield-1.0.0-1.noarch.rpm`), built and checked in CI; the\n  weekly scan timer and the USB notifier are enabled for every user by a systemd user preset.",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.0.0",
-          "sha256": "70fd24a6065db64b1d88619f4c003deb9368dcf74d4b0ed39990f585af4dc8df"
-        }
-      },
-      "updatedAt": "2026-12-13T19:10:00Z"
     },
     {
       "id": "novrin-vpn",
