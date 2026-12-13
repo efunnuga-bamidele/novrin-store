@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T20:17:11Z",
+  "generatedAt": "2026-12-13T20:17:31Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -111,7 +111,7 @@
       "category": "Education",
       "tagline": "Guide your child's learning from your phone.",
       "description": "The companion app for Novrin Kids. Set learning goals, approve rewards and manage screen time on your child's device, remotely.",
-      "icon": "icons/aevora-parent.png",
+      "icon": "icons/aevora-parent.png?v=1797193046",
       "accent": "#26a69a",
       "featured": false,
       "iconUrl": null,
