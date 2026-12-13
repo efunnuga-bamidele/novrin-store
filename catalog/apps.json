@@ -110,15 +110,15 @@
     },
     {
       "id": "aevora-parent",
-      "name": "Aevora Parent",
+      "name": "Novrin Parent",
       "developer": "BJTM Technologies",
       "category": "Education",
       "tagline": "Guide your child's learning from your phone.",
-      "description": "The companion app for Aevora Kids. Set learning goals, approve rewards and manage screen time on your child's device, remotely.",
+      "description": "The companion app for Novrin Kids. Set learning goals, approve rewards and manage screen time on your child's device, remotely.",
       "icon": "icons/aevora-parent.png",
       "accent": "#26a69a",
       "featured": false,
-      "repo": "aevora-kids",
+      "repo": "novrin-kids",
       "sources": [
         {
           "platform": "android",

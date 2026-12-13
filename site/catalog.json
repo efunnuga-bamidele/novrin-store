@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T15:55:08Z",
+  "generatedAt": "2026-12-13T15:55:11Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -106,16 +106,16 @@
     },
     {
       "id": "aevora-parent",
-      "name": "Aevora Parent",
+      "name": "Novrin Parent",
       "developer": "BJTM Technologies",
       "category": "Education",
       "tagline": "Guide your child's learning from your phone.",
-      "description": "The companion app for Aevora Kids. Set learning goals, approve rewards and manage screen time on your child's device, remotely.",
+      "description": "The companion app for Novrin Kids. Set learning goals, approve rewards and manage screen time on your child's device, remotely.",
       "icon": "icons/aevora-parent.png",
       "accent": "#26a69a",
       "featured": false,
       "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/aevora-kids",
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-kids",
       "screenshots": [],
       "releases": {
         "android": {
