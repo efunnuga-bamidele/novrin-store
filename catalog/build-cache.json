@@ -250,5 +250,15 @@
     "label": "Novrin Agent",
     "sha256": "b03c823acbdf27faf36873c972731fa489656037a5be5f4bc708eeee87c47e06",
     "size": 28742138
+  },
+  "gh:876182169:2026-12-13T20:03:42Z": {
+    "packageName": "com.efunnuga.blockwild",
+    "versionCode": 8,
+    "versionName": "1.0.8",
+    "minSdk": 26,
+    "targetSdk": 37,
+    "label": null,
+    "sha256": "345d8c96a99d2117c0d003ebc318f7eef2e9598d05b55f0cfb064118e91a1571",
+    "size": 5052397
   }
 }

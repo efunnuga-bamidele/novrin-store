@@ -176,7 +176,7 @@
       "category": "Tools",
       "tagline": "Let Claude act on your phone, with your approval.",
       "description": "The Android agent for Novrin Hub. It connects your phone and tablet to Claude and shows an on-device approval card before any risky action.",
-      "icon": "icons/aevora-agent.png",
+      "icon": "icons/aevora-agent.png?v=1797192557",
       "accent": "#5c6bc0",
       "featured": false,
       "repo": "novrin-hub",

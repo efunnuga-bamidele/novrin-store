@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T20:02:54Z",
+  "generatedAt": "2026-12-13T20:09:23Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -61,13 +61,89 @@
       "updatedAt": "2026-12-13T19:22:02Z"
     },
     {
+      "id": "aevora-kids",
+      "name": "Novrin Kids",
+      "developer": "BJTM Technologies",
+      "category": "Education",
+      "tagline": "Learn, earn and grow, with parents in control.",
+      "description": "A family learning system for Nigerian school children: a full curriculum, learn-to-earn rewards, and remote parental controls through the Novrin Parent app.",
+      "icon": null,
+      "accent": "#ffb300",
+      "featured": true,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-kids",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "NovrinKids-Android-v0.2.3.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.2.3/NovrinKids-Android-v0.2.3.apk",
+          "size": 27181790,
+          "versionName": "0.2.3",
+          "releasedAt": "2026-12-13T17:54:39Z",
+          "releaseNotes": "Novrin Kids for Windows v0.2.3\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.2.3.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.2.3\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nNovrin Kids Android v0.2.3. For QR setup use provisioning-v0.2.3.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). NovrinParent-Android-v0.2.3.apk is Novrin Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.2.3",
+          "sha256": "924f5004bf245dc900f84cfdf28e0e239767cc8f57ff21526736042067cec1f7",
+          "packageName": "org.novrin.kids",
+          "versionCode": 203,
+          "minSdk": 29,
+          "targetSdk": 37
+        },
+        "windows": {
+          "fileName": "NovrinKids-Windows-v0.2.4.zip",
+          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.2.4/NovrinKids-Windows-v0.2.4.zip",
+          "size": 96154007,
+          "versionName": "0.2.4",
+          "releasedAt": "2026-12-13T20:08:55Z",
+          "releaseNotes": "Novrin Kids for Windows v0.2.4\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.2.4.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.2.4\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.2.4",
+          "sha256": "3ca46bbc66d778848d493f5c67bc3f3ce5d02c6072d5068706693480f064739d",
+          "installGuide": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.2.4"
+        }
+      },
+      "updatedAt": "2026-12-13T20:08:55Z"
+    },
+    {
+      "id": "blockwild",
+      "name": "Blockwild",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Build anything in an endless voxel sandbox.",
+      "description": "Blockwild is an original voxel sandbox game for Android and the browser. Dig, build and explore a world made of blocks. Designed by Dad, built for Samuel.",
+      "icon": "icons/blockwild.png",
+      "accent": "#4caf50",
+      "featured": true,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/blockwild",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "Blockwild.apk",
+          "url": "https://github.com/efunnuga-bamidele/blockwild/releases/download/build-8/Blockwild.apk",
+          "size": 5052397,
+          "versionName": "1.0.8",
+          "releasedAt": "2026-12-13T20:03:43Z",
+          "releaseNotes": "Android APK built from 7562ac8. Install it on your phone by opening the file (allow installing from this source when asked).",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/blockwild/releases/tag/build-8",
+          "sha256": "345d8c96a99d2117c0d003ebc318f7eef2e9598d05b55f0cfb064118e91a1571",
+          "packageName": "com.efunnuga.blockwild",
+          "versionCode": 8,
+          "minSdk": 26,
+          "targetSdk": 37
+        }
+      },
+      "updatedAt": "2026-12-13T20:03:43Z"
+    },
+    {
       "id": "aevora-agent",
       "name": "Novrin Hub Agent",
       "developer": "BJTM Technologies",
       "category": "Tools",
       "tagline": "Let Claude act on your phone, with your approval.",
       "description": "The Android agent for Novrin Hub. It connects your phone and tablet to Claude and shows an on-device approval card before any risky action.",
-      "icon": "icons/aevora-agent.png",
+      "icon": "icons/aevora-agent.png?v=1797192557",
       "accent": "#5c6bc0",
       "featured": false,
       "iconUrl": null,
@@ -179,50 +255,6 @@
         }
       },
       "updatedAt": "2026-12-13T18:59:19Z"
-    },
-    {
-      "id": "aevora-kids",
-      "name": "Novrin Kids",
-      "developer": "BJTM Technologies",
-      "category": "Education",
-      "tagline": "Learn, earn and grow, with parents in control.",
-      "description": "A family learning system for Nigerian school children: a full curriculum, learn-to-earn rewards, and remote parental controls through the Novrin Parent app.",
-      "icon": null,
-      "accent": "#ffb300",
-      "featured": true,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-kids",
-      "screenshots": [],
-      "releases": {
-        "android": {
-          "fileName": "NovrinKids-Android-v0.2.3.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.2.3/NovrinKids-Android-v0.2.3.apk",
-          "size": 27181790,
-          "versionName": "0.2.3",
-          "releasedAt": "2026-12-13T17:54:39Z",
-          "releaseNotes": "Novrin Kids for Windows v0.2.3\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.2.3.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.2.3\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nNovrin Kids Android v0.2.3. For QR setup use provisioning-v0.2.3.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). NovrinParent-Android-v0.2.3.apk is Novrin Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.2.3",
-          "sha256": "924f5004bf245dc900f84cfdf28e0e239767cc8f57ff21526736042067cec1f7",
-          "packageName": "org.novrin.kids",
-          "versionCode": 203,
-          "minSdk": 29,
-          "targetSdk": 37
-        },
-        "windows": {
-          "fileName": "NovrinKids-Windows-v0.2.3.zip",
-          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.2.3/NovrinKids-Windows-v0.2.3.zip",
-          "size": 96153976,
-          "versionName": "0.2.3",
-          "releasedAt": "2026-12-13T17:54:39Z",
-          "releaseNotes": "Novrin Kids for Windows v0.2.3\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.2.3.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.2.3\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nNovrin Kids Android v0.2.3. For QR setup use provisioning-v0.2.3.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). NovrinParent-Android-v0.2.3.apk is Novrin Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.2.3",
-          "sha256": "cd899410b8d39d64065d1256724230f8ed3acf441aa0f3cf4d7564a17d7d8232",
-          "installGuide": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.2.3"
-        }
-      },
-      "updatedAt": "2026-12-13T17:54:39Z"
     },
     {
       "id": "aevora-parent",
@@ -347,38 +379,6 @@
         }
       },
       "updatedAt": "2026-12-13T13:26:19Z"
-    },
-    {
-      "id": "blockwild",
-      "name": "Blockwild",
-      "developer": "BJTM Technologies",
-      "category": "Games",
-      "tagline": "Build anything in an endless voxel sandbox.",
-      "description": "Blockwild is an original voxel sandbox game for Android and the browser. Dig, build and explore a world made of blocks. Designed by Dad, built for Samuel.",
-      "icon": "icons/blockwild.png",
-      "accent": "#4caf50",
-      "featured": true,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/blockwild",
-      "screenshots": [],
-      "releases": {
-        "android": {
-          "fileName": "Blockwild.apk",
-          "url": "https://github.com/efunnuga-bamidele/blockwild/releases/download/build-7/Blockwild.apk",
-          "size": 5052397,
-          "versionName": "1.0.7",
-          "releasedAt": "2026-12-12T20:34:13Z",
-          "releaseNotes": "Android APK built from 4ddfd38. Install it on your phone by opening the file (allow installing from this source when asked).",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/blockwild/releases/tag/build-7",
-          "sha256": "30453b2700fae32fd1b43aad1bef58a005b853b919be7fe275f85f2c0082bdd4",
-          "packageName": "com.efunnuga.blockwild",
-          "versionCode": 7,
-          "minSdk": 26,
-          "targetSdk": 37
-        }
-      },
-      "updatedAt": "2026-12-12T20:34:13Z"
     },
     {
       "id": "aevora-chat",
