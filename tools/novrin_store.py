@@ -396,6 +396,17 @@ def asset_pattern(name):
     return "^" + re.escape(stem[:m.start()]) + ".*" + re.escape(dot + ext) + "$"
 
 
+def name_words(a):
+    return {w for w in re.split(r"[^a-z0-9]+", f"{a['name']} {a['id']}".lower()) if len(w) > 2}
+
+
+def distinctive_words(app, apps):
+    """Words that tell this app's files apart: "parent" for Novrin Parent, not the "novrin" every app shares."""
+    mine = name_words(app)
+    others = set().union(*(name_words(o) for o in apps if o["id"] != app["id"]))
+    return sorted(mine - others) or sorted(mine)
+
+
 def link_release(args):
     """Attach a GitHub release to a listing. Own repos: point the listing at it (no re-upload).
     Other repos: download the asset and publish it like an uploaded file."""
@@ -430,7 +441,7 @@ def link_release(args):
     by_plat = {}
     for a in assets:
         by_plat.setdefault(platform_of(a["name"]), []).append(a)
-    words = [w for w in re.split(r"[^a-z0-9]+", f"{app['name']} {app['id']}".lower()) if len(w) > 2]
+    words = distinctive_words(app, cfg["apps"])
     score = lambda c: sum(w in c["name"].lower() for w in words)
     names_this_app = any(score(c) for cs in by_plat.values() for c in cs)
     for plat, cands in list(by_plat.items()):

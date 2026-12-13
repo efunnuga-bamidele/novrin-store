@@ -93,5 +93,19 @@ class FollowRepoTest(unittest.TestCase):
         self.assertEqual(ns.RELEASE_URL.match("https://github.com/me/novrin-chat").groups()[:3], ("me", "novrin-chat", None))
 
 
+class SharedReleaseTest(unittest.TestCase):
+    """One release holding files for several apps: each app gets only its own files."""
+    APPS = [{"id": "aevora-kids", "name": "Novrin Kids"}, {"id": "aevora-parent", "name": "Novrin Parent"},
+            {"id": "novrin-store", "name": "Novrin Store"}]
+
+    def test_brand_shared_by_every_app_does_not_count(self):
+        parent, kids = self.APPS[1], self.APPS[0]
+        self.assertEqual(ns.distinctive_words(parent, self.APPS), ["parent"])
+        self.assertEqual(ns.distinctive_words(kids, self.APPS), ["kids"])
+        # Kids' zip must not count as a Parent file just because both say "Novrin".
+        words = ns.distinctive_words(parent, self.APPS)
+        self.assertFalse(any(w in "novrinkids-windows-v0.2.2.zip" for w in words))
+
+
 if __name__ == "__main__":
     unittest.main()
