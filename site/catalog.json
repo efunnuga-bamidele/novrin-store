@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T20:09:45Z",
+  "generatedAt": "2026-12-13T20:09:51Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -207,7 +207,7 @@
       "category": "System",
       "tagline": "The Novrin home screen and system layer.",
       "description": "The Novrin launcher: My Home, Steam Toolkit, side sliders, standby, backup and app updates, built for the Galaxy Tab S9 FE and the POCO X7.",
-      "icon": "icons/aevora-launcher.png",
+      "icon": "icons/aevora-launcher.png?v=1797192576",
       "accent": "#7c5cff",
       "featured": false,
       "iconUrl": null,
