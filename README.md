@@ -163,6 +163,9 @@ The same release-link import is available on the command line:
 python3 tools/novrin_store.py link-release https://github.com/OWNER/REPO/releases/tag/v1.2.0 --app my-app --notes "What changed" --deploy
 ```
 
+
+The Publisher opens in its own app window (`publisher/electron`, using the Electron that `npm install` in
+`desktop/` provides), so it has its own icon and name in the taskbar. Without that, it opens in a browser window.
 ## Novrin Store for PC (Linux and Windows)
 
 `desktop/` is the store app for computers. It shows the same store as the website, but **Install**, **Open**, **Update** and **Uninstall** work directly:

@@ -20,6 +20,12 @@ url_from_state() {
 
 open_window() {
   local url="$1"
+  # Its own app window (Electron, shared with the PC store's build tools): the Publisher's icon and name
+  # in the taskbar and dock. Without it (a fresh clone before npm install in desktop/), a browser window.
+  local electron="$HERE/../desktop/node_modules/electron/dist/electron"
+  if [ -x "$electron" ]; then
+    setsid "$electron" "$HERE/electron" --url="$url" >/dev/null 2>&1 & return
+  fi
   for app in com.google.Chrome org.chromium.Chromium com.microsoft.Edge com.brave.Browser; do
     if flatpak info "$app" >/dev/null 2>&1; then
       setsid flatpak run "$app" --app="$url" >/dev/null 2>&1 & return

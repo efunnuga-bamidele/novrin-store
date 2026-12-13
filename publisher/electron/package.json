@@ -1,0 +1,8 @@
+{
+  "name": "novrin-publisher",
+  "productName": "Novrin Publisher",
+  "desktopName": "novrin-publisher.desktop",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js"
+}
