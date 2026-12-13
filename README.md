@@ -1,0 +1,126 @@
+# Novrin Store
+
+Your own app store: a website, an Android store app with in-app installs and updates, a one-command
+publish tool, and an MCP connector so Claude and ChatGPT can publish for you.
+
+| Path | What |
+|---|---|
+| `catalog/apps.json` | Store listings: names, descriptions, icons, and where each app's builds live |
+| `site/` | The website (static, no build step). `site/catalog.json` is generated |
+| `tools/novrin_store.py` | The standard CLI: `build`, `publish`, `add-app`, `list`, `deploy` |
+| `android/` | The Novrin Store Android app (Kotlin, Jetpack Compose) |
+| `mcp/` | The Novrin Store MCP connector (Claude Code, Claude Desktop, claude.ai, ChatGPT) |
+| `brand/` | Store icon sources |
+| `.github/workflows/store.yml` | Hourly catalog refresh and website deploy |
+
+## How it fits together
+
+```
+app repo ──GitHub Release──┐
+big build ──Google Drive───┼──> novrin_store.py build ──> site/catalog.json ──> website (GitHub Pages)
+apps.json (listings) ──────┘                                    │
+                                                                └──> Novrin Store app on Android
+```
+
+- **GitHub Releases** hold most builds (up to 2 GB per file, free, public).
+- **Google Drive** holds anything you'd rather not put on GitHub (huge games, closed-source builds).
+  Files are shared as "anyone with the link"; the store downloads them with Drive's direct link.
+- The catalog records each Android build's package name, version code and SHA-256, so the app
+  knows when an update exists and verifies every download before installing.
+
+## Publishing (the standard method)
+
+One command, whatever the platform:
+
+```bash
+python3 tools/novrin_store.py publish path/to/MyApp.apk --app my-app --notes "What changed" --deploy
+```
+
+- Android: version is read from the APK. Other platforms: add `--version 1.2.0`.
+- Default destination is a GitHub Release in the app's repo. Add `--via drive` for Google Drive
+  (needs `rclone`; it reuses DriveSync's `gdrive` remote in `~/.config/drivesync/rclone.conf`).
+- `--deploy` commits and pushes, so the live store updates in about a minute.
+
+New app? Create the listing first:
+
+```bash
+python3 tools/novrin_store.py add-app --id my-app --name "My App" --repo my-app \
+  --category Productivity --tagline "One line about it" --icon path/to/icon.png
+```
+
+## Making sure every future app lands in the store
+
+Option A (zero config): in the app's GitHub repo, add the topic **`novrin-store`** and attach the
+build to a GitHub Release. The hourly store job finds the repo, reads an optional
+`novrin-store.json` from its root (see `docs/novrin-store.example.json`) for name, category and
+icon, and lists every `.apk`, `.exe`, `.msi`, `.AppImage`, `.deb`, `.rpm` and `.dmg` it finds.
+
+Option B (instant): also copy `docs/notify-store.yml` into the app repo's `.github/workflows/`.
+Publishing a release then refreshes the store within a minute.
+
+From then on, **releasing an app is deploying it to the store.**
+
+## Installing on Android without "unknown sources" every time
+
+Android always requires one approval before any app other than Google Play can install apps.
+Nobody can remove that step without making the store a device-owner or system app. The store
+reduces it to a single, one-time approval:
+
+1. Install the Novrin Store APK once (the browser asks for permission that one time).
+2. The first Install inside the store asks to "Allow from this source" for Novrin Store. Once.
+3. After that every install is the store's button plus Android's normal confirm sheet, and on
+   **Android 12+ updates to apps the store installed happen silently in the background**
+   (the `UPDATE_PACKAGES_WITHOUT_USER_ACTION` permission plus `setRequireUserAction`).
+
+Apps you installed some other way (adb, browser) are updated with a confirm prompt the first
+time; after the store has installed them once, later updates are silent.
+
+**Signing matters:** an update only installs if it is signed with the same key as the copy on the
+phone. Always sign each app with its own release key.
+
+## The MCP connector (Claude and ChatGPT)
+
+Tools: `list_apps`, `get_app`, `publish_build`, `add_app`, `refresh_catalog`.
+
+Claude Code / Claude Desktop (local, stdio):
+
+```bash
+claude mcp add novrin-store -- node "/var/home/ebamidele/Documents/App Store/mcp/server.mjs"
+```
+
+claude.ai and ChatGPT (remote, needs a public HTTPS address):
+
+```bash
+export NOVRIN_STORE_MCP_TOKEN=$(openssl rand -hex 24)
+node mcp/server.mjs --http            # listens on 127.0.0.1:8787
+```
+
+Expose port 8787 with the same tunnel you use for Aevora Hub (or Cloudflare Tunnel / Tailscale
+Funnel), then add the connector URL `https://<your-host>/mcp/<token>`:
+- claude.ai: Settings → Connectors → Add custom connector.
+- ChatGPT: Settings → Connectors → Advanced → Developer mode → Create.
+
+The token is part of the URL, so treat that URL like a password.
+
+## Going live (one time)
+
+```bash
+cd "/var/home/ebamidele/Documents/App Store"
+git init -b main && git add -A && git commit -m "Novrin Store"
+gh repo create efunnuga-bamidele/novrin-store --public --source . --push
+gh api -X POST repos/efunnuga-bamidele/novrin-store/pages -f build_type=workflow
+```
+
+The site will be at <https://efunnuga-bamidele.github.io/novrin-store/>. That URL is baked into
+the Android app (`android/gradle.properties` → `novrin.catalogUrl`); change it there if you
+use a custom domain.
+
+## Building the Android store app
+
+```bash
+cd android && ./gradlew assembleRelease
+python3 ../tools/novrin_store.py publish app/build/outputs/apk/release/NovrinStore-1.0.0-release.apk --app novrin-store --deploy
+```
+
+Release signing reads `~/.config/novrin-store/keystore.properties` (kept out of the repo).
+Bump `novrin.versionCode` in `android/gradle.properties` for every store update.

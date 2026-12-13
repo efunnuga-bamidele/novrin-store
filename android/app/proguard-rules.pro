@@ -1,0 +1,8 @@
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class org.novrin.store.**$$serializer { *; }
+-keepclassmembers class org.novrin.store.** { *** Companion; }
+-keepclasseswithmembers class org.novrin.store.** { kotlinx.serialization.KSerializer serializer(...); }
+-dontwarn okhttp3.internal.platform.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**

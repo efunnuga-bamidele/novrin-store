@@ -1,0 +1,471 @@
+#!/usr/bin/env python3
+"""Novrin Store: the one standard way to publish apps and rebuild the store catalog.
+
+Commands
+  list                         Show every app and its latest version per platform.
+  build                        Rebuild site/catalog.json from catalog/apps.json, GitHub Releases
+                               and repos tagged with the 'novrin-store' topic.
+  publish FILE --app ID        Publish a build. Default: a GitHub Release in the app's repo.
+          [--via github|drive] --via drive uploads to Google Drive with rclone (for big files).
+          [--version V] [--notes TEXT] [--deploy]
+  add-app --id ID --name NAME  Add a new listing to catalog/apps.json.
+          [--repo REPO] [--category C] [--tagline T] [--description D] [--icon PATH]
+  deploy [--message M]         Commit and push the site so the live store updates.
+
+Standard library only. Uses the GitHub CLI (`gh`) for releases and `rclone` for Drive.
+"""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from apkinfo import apk_info  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+APPS_FILE = ROOT / "catalog" / "apps.json"
+CACHE_FILE = ROOT / "catalog" / "build-cache.json"
+SITE = ROOT / "site"
+CATALOG_OUT = SITE / "catalog.json"
+
+RCLONE_CONFIG = os.environ.get("NOVRIN_RCLONE_CONFIG", str(Path.home() / ".config/drivesync/rclone.conf"))
+RCLONE_REMOTE = os.environ.get("NOVRIN_RCLONE_REMOTE", "gdrive")
+DRIVE_FOLDER = os.environ.get("NOVRIN_DRIVE_FOLDER", "Novrin Store")
+
+PLATFORM_BY_EXT = [
+    (re.compile(r"\.apk$", re.I), "android"),
+    (re.compile(r"\.(exe|msi|msix|appx)$", re.I), "windows"),
+    (re.compile(r"\.(appimage|deb|rpm|flatpak)$", re.I), "linux"),
+    (re.compile(r"\.(dmg|pkg)$", re.I), "macos"),
+    (re.compile(r"win(dows)?.*\.zip$", re.I), "windows"),
+]
+SKIP_ASSET = re.compile(r"(sha256|checksums?|\.txt$|\.json$|\.ps1$|\.sig$|\.idsig$|\.asc$)", re.I)
+
+
+class StoreError(Exception):
+    """A failure the user must act on. Message says what to do."""
+
+
+# ---------------------------------------------------------------- helpers
+
+def load_json(path, default=None):
+    if not path.exists():
+        if default is None:
+            raise StoreError(f"{path} is missing")
+        return default
+    return json.loads(path.read_text())
+
+
+def save_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    tmp.replace(path)
+
+
+def now_iso():
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def github_token():
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if tok:
+        return tok
+    if shutil.which("gh"):
+        r = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True)
+        if r.returncode == 0:
+            return r.stdout.strip()
+    return None
+
+
+def gh_api(path, token, raw=False):
+    url = path if path.startswith("http") else f"https://api.github.com/{path.lstrip('/')}"
+    req = urllib.request.Request(url, headers={
+        "Accept": "application/vnd.github.raw" if raw else "application/vnd.github+json",
+        "User-Agent": "novrin-store-builder",
+        **({"Authorization": f"Bearer {token}"} if token else {}),
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            body = r.read()
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise StoreError(f"GitHub API {url} failed: HTTP {e.code} {e.reason}") from e
+    return body if raw else json.loads(body)
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def download(url, dest, token=None):
+    headers = {"User-Agent": "novrin-store-builder", "Accept": "application/octet-stream"}
+    if token and "api.github.com" in url:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=600) as r, open(dest, "wb") as f:
+        shutil.copyfileobj(r, f, 1 << 20)
+
+
+def platform_of(name):
+    if SKIP_ASSET.search(name):
+        return None
+    for rx, plat in PLATFORM_BY_EXT:
+        if rx.search(name):
+            return plat
+    return None
+
+
+def drive_download_url(file_id):
+    return f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t"
+
+
+def version_from_tag(tag, prefix=""):
+    t = tag[len(prefix):] if prefix and tag.startswith(prefix) else tag
+    return t[1:] if re.match(r"^v\d", t) else t
+
+
+# ---------------------------------------------------------------- build
+
+def describe_apk(path):
+    info = apk_info(path)
+    info["sha256"] = sha256_file(path)
+    info["size"] = os.path.getsize(path)
+    return info
+
+
+def resolve_github_source(src, owner, token, cache, release_cache):
+    repo = src["repo"]
+    key = f"{owner}/{repo}"
+    if key not in release_cache:
+        release_cache[key] = gh_api(f"repos/{owner}/{repo}/releases?per_page=30", token) or []
+    asset_rx = re.compile(src.get("asset", "."), re.I)
+    prefix = src.get("tagPrefix", "")
+    for rel in release_cache[key]:
+        if rel.get("draft") or not rel["tag_name"].startswith(prefix):
+            continue
+        for a in rel.get("assets", []):
+            if not asset_rx.search(a["name"]) or platform_of(a["name"]) != src["platform"]:
+                continue
+            out = {
+                "fileName": a["name"],
+                "url": a["browser_download_url"],
+                "size": a["size"],
+                "versionName": version_from_tag(rel["tag_name"], prefix),
+                "releasedAt": rel.get("published_at") or a.get("updated_at"),
+                "releaseNotes": (rel.get("body") or "").strip()[:2000],
+                "source": "github",
+                "releaseUrl": rel.get("html_url"),
+            }
+            if src["platform"] == "android":
+                ck = f"gh:{a['id']}:{a['updated_at']}"
+                if ck not in cache:
+                    with tempfile.TemporaryDirectory() as td:
+                        p = Path(td) / "a.apk"
+                        print(f"  reading {repo}/{a['name']} ...", file=sys.stderr)
+                        download(a["browser_download_url"], p, token)
+                        cache[ck] = describe_apk(p)
+                meta = cache[ck]
+                out.update({k: meta[k] for k in ("packageName", "versionCode", "minSdk", "targetSdk", "sha256")})
+                if meta.get("versionName"):
+                    out["versionName"] = meta["versionName"]
+            return out
+    return None
+
+
+def resolve_drive_source(src, cache):
+    if not src.get("driveId"):
+        return None  # not uploaded yet
+    ck = f"drive:{src['driveId']}"
+    meta = cache.get(ck)
+    if meta is None and src.get("localPath"):
+        p = Path(os.path.expanduser(src["localPath"]))
+        if p.exists():
+            meta = describe_apk(p) if src["platform"] == "android" else {
+                "sha256": sha256_file(p), "size": p.stat().st_size}
+            meta["fileName"] = src.get("fileName") or p.name
+            meta["releasedAt"] = dt.datetime.fromtimestamp(p.stat().st_mtime, dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+            cache[ck] = meta
+    if meta is None:
+        raise StoreError(f"Drive file {src['driveId']} has no recorded metadata. Re-publish it with "
+                         f"`novrin_store.py publish FILE --app ... --via drive`.")
+    out = {
+        "fileName": meta.get("fileName") or src.get("fileName") or "download",
+        "url": drive_download_url(src["driveId"]),
+        "size": meta.get("size"),
+        "sha256": meta.get("sha256"),
+        "versionName": meta.get("versionName") or src.get("versionName") or "",
+        "releasedAt": meta.get("releasedAt") or src.get("releasedAt"),
+        "releaseNotes": src.get("releaseNotes", ""),
+        "source": "drive",
+    }
+    for k in ("packageName", "versionCode", "minSdk", "targetSdk"):
+        if k in meta:
+            out[k] = meta[k]
+    return out
+
+
+def discover_topic_repos(cfg, token, known_repos):
+    """Repos tagged with the discovery topic that have no listing yet become listings."""
+    owner, topic = cfg["store"]["owner"], cfg["store"]["discoveryTopic"]
+    res = gh_api(f"search/repositories?q={urllib.parse.quote(f'user:{owner} topic:{topic}')}&per_page=100", token)
+    found = []
+    for repo in (res or {}).get("items", []):
+        if repo["name"] in known_repos:
+            continue
+        meta = {}
+        raw = gh_api(f"repos/{owner}/{repo['name']}/contents/novrin-store.json", token, raw=True)
+        if raw:
+            meta = json.loads(raw)
+        app = {
+            "id": meta.get("id", repo["name"]),
+            "name": meta.get("name", repo["name"].replace("-", " ").title()),
+            "developer": meta.get("developer", "BJTM Technologies"),
+            "category": meta.get("category", "Tools"),
+            "tagline": meta.get("tagline", repo.get("description") or ""),
+            "description": meta.get("description", repo.get("description") or ""),
+            "icon": None,
+            "iconUrl": meta.get("iconUrl") or (
+                f"https://raw.githubusercontent.com/{owner}/{repo['name']}/HEAD/{meta['icon']}" if meta.get("icon") else None),
+            "accent": meta.get("accent", "#7c5cff"),
+            "featured": bool(meta.get("featured", False)),
+            "repo": repo["name"],
+            "webUrl": meta.get("webUrl") or repo.get("homepage") or None,
+            "sources": meta.get("sources") or [
+                {"platform": p, "kind": "github", "repo": repo["name"]} for p in ("android", "windows", "linux", "macos")],
+            "discovered": True,
+        }
+        for s in app["sources"]:
+            s.setdefault("kind", "github")
+            s.setdefault("repo", repo["name"])
+        found.append(app)
+    return found
+
+
+def build(args=None):
+    cfg = load_json(APPS_FILE)
+    cache = load_json(CACHE_FILE, {})
+    token = github_token()
+    owner = cfg["store"]["owner"]
+    apps = list(cfg["apps"])
+    known = {a.get("repo") for a in apps} | {s.get("repo") for a in apps for s in a["sources"]}
+    try:
+        apps += discover_topic_repos(cfg, token, known)
+    except StoreError as e:
+        print(f"warning: topic discovery skipped: {e}", file=sys.stderr)
+
+    release_cache = {}
+    out_apps, problems = [], []
+    for app in apps:
+        releases = {}
+        for src in app["sources"]:
+            try:
+                r = (resolve_github_source(src, owner, token, cache, release_cache) if src["kind"] == "github"
+                     else resolve_drive_source(src, cache) if src["kind"] == "drive" else None)
+            except StoreError as e:
+                problems.append(f"{app['id']}/{src['platform']}: {e}")
+                continue
+            if r and src["platform"] not in releases:
+                releases[src["platform"]] = r
+        if app.get("webUrl"):
+            releases["web"] = {"url": app["webUrl"], "versionName": "", "source": "web"}
+        entry = {k: app.get(k) for k in ("id", "name", "developer", "category", "tagline", "description",
+                                         "icon", "accent", "featured")}
+        entry["iconUrl"] = app.get("iconUrl")
+        entry["repoUrl"] = f"https://github.com/{owner}/{app['repo']}" if app.get("repo") else None
+        entry["screenshots"] = app.get("screenshots", [])
+        entry["releases"] = releases
+        dates = [r["releasedAt"] for r in releases.values() if r.get("releasedAt")]
+        entry["updatedAt"] = max(dates) if dates else None
+        out_apps.append(entry)
+
+    out_apps.sort(key=lambda a: (a["id"] != "novrin-store", -(dt.datetime.fromisoformat(a["updatedAt"].replace("Z", "+00:00")).timestamp() if a["updatedAt"] else 0)))
+    catalog = {
+        "schema": 1,
+        "store": {"name": cfg["store"]["name"], "siteUrl": cfg["store"]["siteUrl"]},
+        "generatedAt": now_iso(),
+        "apps": out_apps,
+    }
+    save_json(CATALOG_OUT, catalog)
+    save_json(CACHE_FILE, cache)
+    n = sum(1 for a in out_apps if a["releases"])
+    print(f"catalog: {len(out_apps)} apps, {n} with downloads -> {CATALOG_OUT.relative_to(ROOT)}")
+    for p in problems:
+        print(f"problem: {p}", file=sys.stderr)
+    return catalog
+
+
+# ---------------------------------------------------------------- publish
+
+def find_app(cfg, app_id):
+    for a in cfg["apps"]:
+        if a["id"] == app_id:
+            return a
+    raise StoreError(f"No app '{app_id}' in catalog/apps.json. Add it first with `add-app`.")
+
+
+def run(cmd, **kw):
+    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if r.returncode != 0:
+        raise StoreError(f"`{' '.join(cmd[:3])} ...` failed:\n{r.stderr.strip() or r.stdout.strip()}")
+    return r.stdout.strip()
+
+
+def publish(args):
+    f = Path(args.file).expanduser().resolve()
+    if not f.is_file():
+        raise StoreError(f"{f} does not exist")
+    plat = args.platform or platform_of(f.name)
+    if not plat:
+        raise StoreError(f"Can't tell the platform of {f.name}; pass --platform android|windows|linux|macos")
+    cfg = load_json(APPS_FILE)
+    app = find_app(cfg, args.app)
+    meta = describe_apk(f) if plat == "android" else {"sha256": sha256_file(f), "size": f.stat().st_size}
+    version = args.version or meta.get("versionName")
+    if not version:
+        raise StoreError("Pass --version for non-Android builds (e.g. --version 1.2.0)")
+    via = args.via or ("github" if app.get("repo") else "drive")
+    owner = cfg["store"]["owner"]
+
+    if via == "github":
+        repo = args.repo or app.get("repo")
+        if not repo:
+            raise StoreError(f"App '{app['id']}' has no repo; pass --repo or use --via drive")
+        prefix = next((s.get("tagPrefix", "") for s in app["sources"] if s.get("repo") == repo), "")
+        tag = f"{prefix}{version}" if prefix else f"v{version}"
+        exists = subprocess.run(["gh", "release", "view", tag, "-R", f"{owner}/{repo}"], capture_output=True).returncode == 0
+        if exists:
+            run(["gh", "release", "upload", tag, str(f), "--clobber", "-R", f"{owner}/{repo}"])
+        else:
+            run(["gh", "release", "create", tag, str(f), "-R", f"{owner}/{repo}", "--title",
+                 f"{app['name']} {version}", "--notes", args.notes or f"{app['name']} {version}"])
+        if not any(s["platform"] == plat and s.get("repo") == repo for s in app["sources"]):
+            app["sources"].append({"platform": plat, "kind": "github", "repo": repo,
+                                   **({"tagPrefix": prefix} if prefix else {})})
+        print(f"published {f.name} to github.com/{owner}/{repo} release {tag}")
+    elif via == "drive":
+        rclone = shutil.which("rclone")
+        if not rclone:
+            raise StoreError("rclone is not installed. Install it (https://rclone.org/install/) and run again.")
+        if not Path(RCLONE_CONFIG).exists():
+            raise StoreError(f"rclone config {RCLONE_CONFIG} not found. Set NOVRIN_RCLONE_CONFIG.")
+        dest = f"{RCLONE_REMOTE}:{DRIVE_FOLDER}/{app['id']}/{version}/{f.name}"
+        base = [rclone, "--config", RCLONE_CONFIG]
+        run(base + ["copyto", str(f), dest])
+        link = run(base + ["link", dest])  # makes it 'anyone with the link' and prints the link
+        m = re.search(r"id=([\w-]+)", link) or re.search(r"/d/([\w-]+)", link)
+        if not m:
+            raise StoreError(f"Could not read a Drive file id from rclone link output: {link}")
+        file_id = m.group(1)
+        cache = load_json(CACHE_FILE, {})
+        meta.update({"fileName": f.name, "versionName": version, "releasedAt": now_iso()})
+        cache[f"drive:{file_id}"] = meta
+        save_json(CACHE_FILE, cache)
+        src = next((s for s in app["sources"] if s["platform"] == plat and s["kind"] == "drive"), None)
+        if src is None:
+            src = {"platform": plat, "kind": "drive"}
+            app["sources"].insert(0, src)
+        src.update({"driveId": file_id, "releaseNotes": args.notes or "", "versionName": version})
+        print(f"uploaded {f.name} to Google Drive ({DRIVE_FOLDER}/{app['id']}/{version}), id {file_id}")
+    else:
+        raise StoreError("--via must be github or drive")
+
+    save_json(APPS_FILE, cfg)
+    build()
+    if args.deploy:
+        deploy(argparse.Namespace(message=f"Publish {app['name']} {version} ({plat})"))
+
+
+def add_app(args):
+    cfg = load_json(APPS_FILE)
+    if any(a["id"] == args.id for a in cfg["apps"]):
+        raise StoreError(f"An app with id '{args.id}' already exists")
+    icon = None
+    if args.icon:
+        src = Path(args.icon).expanduser()
+        if not src.is_file():
+            raise StoreError(f"Icon {src} not found")
+        icon = f"icons/{args.id}{src.suffix.lower()}"
+        shutil.copyfile(src, SITE / icon)
+    cfg["apps"].append({
+        "id": args.id, "name": args.name, "developer": "BJTM Technologies", "category": args.category,
+        "tagline": args.tagline or "", "description": args.description or args.tagline or "",
+        "icon": icon, "accent": args.accent, "featured": False,
+        **({"repo": args.repo} if args.repo else {}), "sources": [],
+    })
+    save_json(APPS_FILE, cfg)
+    print(f"added '{args.id}'. Publish a build with: novrin_store.py publish FILE --app {args.id}")
+
+
+def deploy(args):
+    if not (ROOT / ".git").exists():
+        raise StoreError("This folder is not a git repository yet; see README 'Going live'.")
+    run(["git", "-C", str(ROOT), "add", "site", "catalog"])
+    if subprocess.run(["git", "-C", str(ROOT), "diff", "--cached", "--quiet"]).returncode == 0:
+        print("nothing to deploy")
+        return
+    run(["git", "-C", str(ROOT), "commit", "-m", args.message])
+    run(["git", "-C", str(ROOT), "push"])
+    print("pushed; the live store updates in about a minute")
+
+
+def list_apps(_args):
+    cat = load_json(CATALOG_OUT)
+    for a in cat["apps"]:
+        plats = ", ".join(f"{p} {r.get('versionName') or ''}".strip() for p, r in a["releases"].items()) or "no builds yet"
+        print(f"{a['id']:<18} {a['name']:<20} {plats}")
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="novrin_store", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list").set_defaults(fn=list_apps)
+    sub.add_parser("build").set_defaults(fn=build)
+    pp = sub.add_parser("publish")
+    pp.add_argument("file")
+    pp.add_argument("--app", required=True)
+    pp.add_argument("--via", choices=["github", "drive"])
+    pp.add_argument("--platform", choices=["android", "windows", "linux", "macos"])
+    pp.add_argument("--version")
+    pp.add_argument("--notes")
+    pp.add_argument("--repo")
+    pp.add_argument("--deploy", action="store_true")
+    pp.set_defaults(fn=publish)
+    pa = sub.add_parser("add-app")
+    pa.add_argument("--id", required=True)
+    pa.add_argument("--name", required=True)
+    pa.add_argument("--repo")
+    pa.add_argument("--category", default="Tools")
+    pa.add_argument("--tagline")
+    pa.add_argument("--description")
+    pa.add_argument("--icon")
+    pa.add_argument("--accent", default="#7c5cff")
+    pa.set_defaults(fn=add_app)
+    pd = sub.add_parser("deploy")
+    pd.add_argument("--message", default="Update store catalog")
+    pd.set_defaults(fn=deploy)
+    args = p.parse_args(argv)
+    try:
+        args.fn(args)
+    except StoreError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

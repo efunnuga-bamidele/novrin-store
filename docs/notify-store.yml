@@ -1,0 +1,16 @@
+# Copy this file into an app repo as .github/workflows/notify-store.yml.
+# When you publish a GitHub Release, the Novrin Store refreshes within a minute
+# (without it, the store still picks the release up on its hourly run).
+# Needs a repo secret STORE_DISPATCH_TOKEN: a fine-grained token with
+# "Contents: read and write" on efunnuga-bamidele/novrin-store.
+name: Notify Novrin Store
+on:
+  release:
+    types: [published]
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api repos/efunnuga-bamidele/novrin-store/dispatches -f event_type=app-released -F client_payload[repo]=${{ github.event.repository.name }}
+        env:
+          GH_TOKEN: ${{ secrets.STORE_DISPATCH_TOKEN }}

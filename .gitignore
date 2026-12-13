@@ -1,0 +1,14 @@
+.venv/
+.tools/node_modules/
+mcp/node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore
+keystore.properties
+.forge/
+__pycache__/
+.claude/
+android/app/build/

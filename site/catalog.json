@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "store": {
+    "name": "Novrin Store",
+    "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
+  },
+  "generatedAt": "2026-12-13T13:07:54Z",
+  "apps": [
+    {
+      "id": "novrin-store",
+      "name": "Novrin Store",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Every Novrin app, in one place.",
+      "description": "The home of every Novrin app. Browse, install and update apps for Android, Windows, Linux and the web, with one-tap installs and automatic update checks.",
+      "icon": "icons/novrin-store.png",
+      "accent": "#7c5cff",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-store",
+      "screenshots": [],
+      "releases": {},
+      "updatedAt": null
+    },
+    {
+      "id": "aevora-kids",
+      "name": "Aevora Kids",
+      "developer": "BJTM Technologies",
+      "category": "Education",
+      "tagline": "Learn, earn and grow, with parents in control.",
+      "description": "A family learning system for Nigerian school children: a full curriculum, learn-to-earn rewards, and remote parental controls through the Aevora Parent app.",
+      "icon": null,
+      "accent": "#ffb300",
+      "featured": true,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/aevora-kids",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "AevoraKids-Android-v0.1.1.apk",
+          "url": "https://github.com/efunnuga-bamidele/aevora-kids/releases/download/v0.1.1/AevoraKids-Android-v0.1.1.apk",
+          "size": 27015880,
+          "versionName": "0.1.1",
+          "releasedAt": "2026-12-13T11:55:31Z",
+          "releaseNotes": "Aevora Kids for Windows v0.1.1\r\n\r\n## How to install\r\n\r\n1. Download `AevoraKids-Windows-v0.1.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Aevora Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\AevoraKids-Windows-v0.1.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-AevoraKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/aevora-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nAevora Kids Android v0.1.1. For QR setup use provisioning-v0.1.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). AevoraParent-Android-v0.1.1.apk is Aevora Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-kids/releases/tag/v0.1.1",
+          "packageName": "org.aevora.kids",
+          "versionCode": 2,
+          "minSdk": 29,
+          "targetSdk": 37,
+          "sha256": "6388f7d5b11250a008397628a42096a669be0a684cf9de14a648faedd73dcea0"
+        },
+        "windows": {
+          "fileName": "AevoraKids-Windows-v0.1.1.zip",
+          "url": "https://github.com/efunnuga-bamidele/aevora-kids/releases/download/v0.1.1/AevoraKids-Windows-v0.1.1.zip",
+          "size": 96153639,
+          "versionName": "0.1.1",
+          "releasedAt": "2026-12-13T11:55:31Z",
+          "releaseNotes": "Aevora Kids for Windows v0.1.1\r\n\r\n## How to install\r\n\r\n1. Download `AevoraKids-Windows-v0.1.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Aevora Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\AevoraKids-Windows-v0.1.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-AevoraKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/aevora-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nAevora Kids Android v0.1.1. For QR setup use provisioning-v0.1.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). AevoraParent-Android-v0.1.1.apk is Aevora Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-kids/releases/tag/v0.1.1"
+        }
+      },
+      "updatedAt": "2026-12-13T11:55:31Z"
+    },
+    {
+      "id": "aevora-parent",
+      "name": "Aevora Parent",
+      "developer": "BJTM Technologies",
+      "category": "Education",
+      "tagline": "Guide your child's learning from your phone.",
+      "description": "The companion app for Aevora Kids. Set learning goals, approve rewards and manage screen time on your child's device, remotely.",
+      "icon": "icons/aevora-parent.png",
+      "accent": "#26a69a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/aevora-kids",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "AevoraParent-Android-v0.1.1.apk",
+          "url": "https://github.com/efunnuga-bamidele/aevora-kids/releases/download/v0.1.1/AevoraParent-Android-v0.1.1.apk",
+          "size": 9787883,
+          "versionName": "0.1.1",
+          "releasedAt": "2026-12-13T11:55:31Z",
+          "releaseNotes": "Aevora Kids for Windows v0.1.1\r\n\r\n## How to install\r\n\r\n1. Download `AevoraKids-Windows-v0.1.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Aevora Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\AevoraKids-Windows-v0.1.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-AevoraKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/aevora-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nAevora Kids Android v0.1.1. For QR setup use provisioning-v0.1.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). AevoraParent-Android-v0.1.1.apk is Aevora Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-kids/releases/tag/v0.1.1",
+          "packageName": "org.aevora.parent",
+          "versionCode": 2,
+          "minSdk": 29,
+          "targetSdk": 37,
+          "sha256": "fafac0361abbe8ca838013278307a168cbeeadc8445b05ca6c9ef229a1a34ab9"
+        }
+      },
+      "updatedAt": "2026-12-13T11:55:31Z"
+    },
+    {
+      "id": "blockwild",
+      "name": "Blockwild",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Build anything in an endless voxel sandbox.",
+      "description": "Blockwild is an original voxel sandbox game for Android and the browser. Dig, build and explore a world made of blocks. Designed by Dad, built for Samuel.",
+      "icon": "icons/blockwild.png",
+      "accent": "#4caf50",
+      "featured": true,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/blockwild",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "Blockwild.apk",
+          "url": "https://github.com/efunnuga-bamidele/blockwild/releases/download/build-7/Blockwild.apk",
+          "size": 5052397,
+          "versionName": "1.0.7",
+          "releasedAt": "2026-12-12T20:34:13Z",
+          "releaseNotes": "Android APK built from 4ddfd38. Install it on your phone by opening the file (allow installing from this source when asked).",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/blockwild/releases/tag/build-7",
+          "packageName": "com.efunnuga.blockwild",
+          "versionCode": 7,
+          "minSdk": 26,
+          "targetSdk": 37,
+          "sha256": "30453b2700fae32fd1b43aad1bef58a005b853b919be7fe275f85f2c0082bdd4"
+        }
+      },
+      "updatedAt": "2026-12-12T20:34:13Z"
+    },
+    {
+      "id": "wildkin",
+      "name": "Wildkin",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Tame, raise and battle wild creatures across a hand-built world.",
+      "description": "Wildkin is a creature-collecting adventure. Explore 36 hand-crafted maps, befriend wild Kin, and take on 72 story battles and more than 400 optional ones, through the credits and into the postgame.",
+      "icon": "icons/wildkin.png",
+      "accent": "#e8663a",
+      "featured": true,
+      "iconUrl": null,
+      "repoUrl": null,
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "Wildkin.apk",
+          "url": "https://drive.usercontent.google.com/download?id=1ZCHVo9Akr5xbYXYt73RlyarqC-Rym0Q_&export=download&confirm=t",
+          "size": 273070968,
+          "sha256": "819c2e0886321da83179c218419e7d22732efcc47c16d44c84ff402e0bef3fac",
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-12T15:38:05Z",
+          "releaseNotes": "",
+          "source": "drive",
+          "packageName": "com.dele.wildkin",
+          "versionCode": 1,
+          "minSdk": 24,
+          "targetSdk": 36
+        }
+      },
+      "updatedAt": "2026-12-12T15:38:05Z"
+    },
+    {
+      "id": "aevora-launcher",
+      "name": "Aevora",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "The Aevora home screen and system layer.",
+      "description": "The Aevora launcher: My Home, Steam Toolkit, side sliders, standby, backup and app updates, built for the Galaxy Tab S9 FE and the POCO X7.",
+      "icon": "icons/aevora-launcher.png",
+      "accent": "#7c5cff",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/aevora-android",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "Aevora-1.0.497323.apk",
+          "url": "https://github.com/efunnuga-bamidele/aevora-android/releases/download/launcher-1.0.497323/Aevora-1.0.497323.apk",
+          "size": 22489988,
+          "versionName": "1.0.497323",
+          "releasedAt": "2026-12-12T08:44:51Z",
+          "releaseNotes": "Built from f22fd09. Install on the tablet or phone; the in-app updater compares the build number.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-android/releases/tag/launcher-1.0.497323",
+          "packageName": "org.aevora.home",
+          "versionCode": 497323,
+          "minSdk": 29,
+          "targetSdk": 35,
+          "sha256": "35ae8a98541000839db3c228abe29b0b9eb25079c3f4d5a03a539955c18a483c"
+        }
+      },
+      "updatedAt": "2026-12-12T08:44:51Z"
+    },
+    {
+      "id": "aevora-chat",
+      "name": "Aevora Chat",
+      "developer": "BJTM Technologies",
+      "category": "Communication",
+      "tagline": "WhatsApp Web on your Linux desktop, done properly.",
+      "description": "An unofficial Linux desktop app for WhatsApp Web: multiple accounts, tray icon, unread badges and app lock. Not affiliated with WhatsApp or Meta.",
+      "icon": "icons/aevora-chat.png",
+      "accent": "#25d366",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/aevora-chat",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "AevoraChat-0.1.1-x86_64.AppImage",
+          "url": "https://github.com/efunnuga-bamidele/aevora-chat/releases/download/v0.1.1/AevoraChat-0.1.1-x86_64.AppImage",
+          "size": 207477240,
+          "versionName": "0.1.1",
+          "releasedAt": "2026-12-09T20:51:07Z",
+          "releaseNotes": "Fixes for starting on newer Linux desktops (found on Fedora 45, KDE Wayland, Intel graphics). Unofficial app for WhatsApp Web, not affiliated with WhatsApp or Meta.\r\n\r\n- **Fixed:** crash on start. The AppImage now carries only Python and Qt; graphics drivers and other system libraries come from your desktop.\r\n- **Fixed:** crash on start when an account was set up (idle lock).\r\n- **Fixed:** update check failed with \"certificate verify failed\" on Fedora.\r\n- Every build is now started on Fedora 45 and Ubuntu 24.04 before release.\r\n\r\n**Coming from v0.1.0:** download `AevoraChat-0.1.1-x86_64.AppImage` once by hand (v0.1.0 cannot update itself). It is added by the build a few minutes after publishing.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-chat/releases/tag/v0.1.1"
+        }
+      },
+      "updatedAt": "2026-12-09T20:51:07Z"
+    },
+    {
+      "id": "aevora-agent",
+      "name": "Aevora Hub Agent",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Let Claude act on your phone, with your approval.",
+      "description": "The Android agent for Aevora Hub. It connects your phone and tablet to Claude and shows an on-device approval card before any risky action.",
+      "icon": "icons/aevora-agent.png",
+      "accent": "#5c6bc0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/aevora-hub",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "aevora-agent-0.1.6.apk",
+          "url": "https://github.com/efunnuga-bamidele/aevora-hub/releases/download/v0.1.6/aevora-agent-0.1.6.apk",
+          "size": 28741290,
+          "versionName": "0.1.6",
+          "releasedAt": "2026-12-08T21:52:12Z",
+          "releaseNotes": "Signed release build of the Aevora Agent for Android. Check the APK's SHA-256 against SHA256SUMS.txt before installing. Every release is signed with the same key, so it installs over the previous release (not over a debug or test build).",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-hub/releases/tag/v0.1.6",
+          "packageName": "org.aevora.agent",
+          "versionCode": 9,
+          "minSdk": 33,
+          "targetSdk": 35,
+          "sha256": "131b716ac525b7adf04e784c93e14e47ecd9e3fc89c8603f84e2b892736ccbb2"
+        }
+      },
+      "updatedAt": "2026-12-08T21:52:12Z"
+    },
+    {
+      "id": "aurora-pos",
+      "name": "Aurora POS",
+      "developer": "BJTM Technologies",
+      "category": "Business",
+      "tagline": "Point of sale for shops, on Windows and Android.",
+      "description": "Aurora POS is a point-of-sale system for shops, with a Windows desktop installer and an Android app.",
+      "icon": null,
+      "accent": "#ff7043",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/aurora-pos-releases",
+      "screenshots": [],
+      "releases": {
+        "windows": {
+          "fileName": "Aurora-POS-Setup-2.5.1.exe",
+          "url": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/download/v2.5.1/Aurora-POS-Setup-2.5.1.exe",
+          "size": 112914534,
+          "versionName": "2.5.1",
+          "releasedAt": "2026-11-23T18:18:25Z",
+          "releaseNotes": "What's new\r\n\r\n- The order list scrolls to each item as you add it, and lights it up for a moment\r\n- The order list gets more of the screen (a button switches between normal, wide and extra wide)\r\n- Slimmer rows show more items at once; long names wrap on phones\r\n- Includes everything from 2.5.0 (automatic backup, notification bell, Android in-app updates)\r\n\r\nFiles: Aurora-POS-Setup-2.5.1.exe (Windows) and Aurora-POS.apk (Android). No database change in this version.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/tag/v2.5.1"
+        },
+        "android": {
+          "fileName": "Aurora-POS.apk",
+          "url": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/download/v2.5.1/Aurora-POS.apk",
+          "size": 1044165,
+          "versionName": "2.5.1",
+          "releasedAt": "2026-11-23T18:18:25Z",
+          "releaseNotes": "What's new\r\n\r\n- The order list scrolls to each item as you add it, and lights it up for a moment\r\n- The order list gets more of the screen (a button switches between normal, wide and extra wide)\r\n- Slimmer rows show more items at once; long names wrap on phones\r\n- Includes everything from 2.5.0 (automatic backup, notification bell, Android in-app updates)\r\n\r\nFiles: Aurora-POS-Setup-2.5.1.exe (Windows) and Aurora-POS.apk (Android). No database change in this version.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/tag/v2.5.1",
+          "packageName": "com.dele.aurorapos",
+          "versionCode": 14,
+          "minSdk": 24,
+          "targetSdk": 34,
+          "sha256": "69208ec9d6145a9fc75e226a989a45b57462cd87c84df1d661525e06644d4d05"
+        }
+      },
+      "updatedAt": "2026-11-23T18:18:25Z"
+    },
+    {
+      "id": "aevora-echo",
+      "name": "Aevora ECHO",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Your private, on-device AI assistant.",
+      "description": "ECHO is the Aevora AI assistant and avatar. It runs an open language model on the device itself, so your questions stay on your phone unless you choose a cloud model.",
+      "icon": "icons/aevora-echo.png",
+      "accent": "#3fa9ff",
+      "featured": true,
+      "iconUrl": null,
+      "repoUrl": null,
+      "screenshots": [],
+      "releases": {},
+      "updatedAt": null
+    },
+    {
+      "id": "drivesync",
+      "name": "DriveSync",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Google Drive backup and sync for Linux.",
+      "description": "Back up and sync folders on your Linux desktop with Google Drive, with a proper app window, a tray icon and syncing that keeps going in the background. Only new or changed files are uploaded.",
+      "icon": "icons/drivesync.png",
+      "accent": "#1e88e5",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/drivesync",
+      "screenshots": [],
+      "releases": {},
+      "updatedAt": null
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Novrin Store",
+  "short_name": "Novrin Store",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0d22",
+  "theme_color": "#0b0d22",
+  "icons": [{ "src": "icons/novrin-store.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}

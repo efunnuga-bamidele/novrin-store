@@ -1,0 +1,192 @@
+{
+  "$comment": "Store listing metadata. Builds come from GitHub Releases (kind=github) or Google Drive (kind=drive). Repos tagged with the GitHub topic 'novrin-store' are added automatically even if not listed here. Run: python3 tools/novrin_store.py build",
+  "store": {
+    "name": "Novrin Store",
+    "owner": "efunnuga-bamidele",
+    "discoveryTopic": "novrin-store",
+    "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
+  },
+  "apps": [
+    {
+      "id": "novrin-store",
+      "name": "Novrin Store",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Every Novrin app, in one place.",
+      "description": "The home of every Novrin app. Browse, install and update apps for Android, Windows, Linux and the web, with one-tap installs and automatic update checks.",
+      "icon": "icons/novrin-store.png",
+      "accent": "#7c5cff",
+      "featured": false,
+      "repo": "novrin-store",
+      "sources": [
+        { "platform": "android", "kind": "github", "repo": "novrin-store", "asset": "^NovrinStore-.*\\.apk$" }
+      ]
+    },
+    {
+      "id": "wildkin",
+      "name": "Wildkin",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Tame, raise and battle wild creatures across a hand-built world.",
+      "description": "Wildkin is a creature-collecting adventure. Explore 36 hand-crafted maps, befriend wild Kin, and take on 72 story battles and more than 400 optional ones, through the credits and into the postgame.",
+      "icon": "icons/wildkin.png",
+      "accent": "#e8663a",
+      "featured": true,
+      "sources": [
+        {
+          "platform": "android",
+          "kind": "drive",
+          "driveId": "1ZCHVo9Akr5xbYXYt73RlyarqC-Rym0Q_",
+          "localPath": "~/Documents/Game Development/build/android/Wildkin.apk"
+        }
+      ]
+    },
+    {
+      "id": "blockwild",
+      "name": "Blockwild",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Build anything in an endless voxel sandbox.",
+      "description": "Blockwild is an original voxel sandbox game for Android and the browser. Dig, build and explore a world made of blocks. Designed by Dad, built for Samuel.",
+      "icon": "icons/blockwild.png",
+      "accent": "#4caf50",
+      "featured": true,
+      "repo": "blockwild",
+      "sources": [
+        { "platform": "android", "kind": "github", "repo": "blockwild", "asset": "\\.apk$" }
+      ]
+    },
+    {
+      "id": "aevora-kids",
+      "name": "Aevora Kids",
+      "developer": "BJTM Technologies",
+      "category": "Education",
+      "tagline": "Learn, earn and grow, with parents in control.",
+      "description": "A family learning system for Nigerian school children: a full curriculum, learn-to-earn rewards, and remote parental controls through the Aevora Parent app.",
+      "icon": null,
+      "accent": "#ffb300",
+      "featured": true,
+      "repo": "aevora-kids",
+      "sources": [
+        { "platform": "android", "kind": "github", "repo": "aevora-kids", "asset": "^AevoraKids-Android-.*\\.apk$" },
+        { "platform": "windows", "kind": "github", "repo": "aevora-kids", "asset": "^AevoraKids-Windows-.*\\.zip$" }
+      ]
+    },
+    {
+      "id": "aevora-parent",
+      "name": "Aevora Parent",
+      "developer": "BJTM Technologies",
+      "category": "Education",
+      "tagline": "Guide your child's learning from your phone.",
+      "description": "The companion app for Aevora Kids. Set learning goals, approve rewards and manage screen time on your child's device, remotely.",
+      "icon": "icons/aevora-parent.png",
+      "accent": "#26a69a",
+      "featured": false,
+      "repo": "aevora-kids",
+      "sources": [
+        { "platform": "android", "kind": "github", "repo": "aevora-kids", "asset": "^AevoraParent-Android-.*\\.apk$" }
+      ]
+    },
+    {
+      "id": "aevora-echo",
+      "name": "Aevora ECHO",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Your private, on-device AI assistant.",
+      "description": "ECHO is the Aevora AI assistant and avatar. It runs an open language model on the device itself, so your questions stay on your phone unless you choose a cloud model.",
+      "icon": "icons/aevora-echo.png",
+      "accent": "#3fa9ff",
+      "featured": true,
+      "sources": [
+        {
+          "platform": "android",
+          "kind": "drive",
+          "driveId": null,
+          "localPath": "~/Downloads/Aevora ECHO.apk"
+        }
+      ]
+    },
+    {
+      "id": "aevora-launcher",
+      "name": "Aevora",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "The Aevora home screen and system layer.",
+      "description": "The Aevora launcher: My Home, Steam Toolkit, side sliders, standby, backup and app updates, built for the Galaxy Tab S9 FE and the POCO X7.",
+      "icon": "icons/aevora-launcher.png",
+      "accent": "#7c5cff",
+      "featured": false,
+      "repo": "aevora-android",
+      "sources": [
+        { "platform": "android", "kind": "github", "repo": "aevora-android", "tagPrefix": "launcher-", "asset": "^Aevora-.*\\.apk$" }
+      ]
+    },
+    {
+      "id": "aevora-agent",
+      "name": "Aevora Hub Agent",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Let Claude act on your phone, with your approval.",
+      "description": "The Android agent for Aevora Hub. It connects your phone and tablet to Claude and shows an on-device approval card before any risky action.",
+      "icon": "icons/aevora-agent.png",
+      "accent": "#5c6bc0",
+      "featured": false,
+      "repo": "aevora-hub",
+      "sources": [
+        { "platform": "android", "kind": "github", "repo": "aevora-hub", "asset": "^aevora-agent-.*\\.apk$" }
+      ]
+    },
+    {
+      "id": "aevora-chat",
+      "name": "Aevora Chat",
+      "developer": "BJTM Technologies",
+      "category": "Communication",
+      "tagline": "WhatsApp Web on your Linux desktop, done properly.",
+      "description": "An unofficial Linux desktop app for WhatsApp Web: multiple accounts, tray icon, unread badges and app lock. Not affiliated with WhatsApp or Meta.",
+      "icon": "icons/aevora-chat.png",
+      "accent": "#25d366",
+      "featured": false,
+      "repo": "aevora-chat",
+      "sources": [
+        { "platform": "linux", "kind": "github", "repo": "aevora-chat", "asset": "\\.AppImage$" }
+      ]
+    },
+    {
+      "id": "drivesync",
+      "name": "DriveSync",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Google Drive backup and sync for Linux.",
+      "description": "Back up and sync folders on your Linux desktop with Google Drive, with a proper app window, a tray icon and syncing that keeps going in the background. Only new or changed files are uploaded.",
+      "icon": "icons/drivesync.png",
+      "accent": "#1e88e5",
+      "featured": false,
+      "repo": "drivesync",
+      "sources": [
+        {
+          "platform": "linux",
+          "kind": "drive",
+          "driveId": null,
+          "localPath": "~/Applications/DriveSync.AppImage",
+          "versionName": "0.1.0"
+        }
+      ]
+    },
+    {
+      "id": "aurora-pos",
+      "name": "Aurora POS",
+      "developer": "BJTM Technologies",
+      "category": "Business",
+      "tagline": "Point of sale for shops, on Windows and Android.",
+      "description": "Aurora POS is a point-of-sale system for shops, with a Windows desktop installer and an Android app.",
+      "icon": null,
+      "accent": "#ff7043",
+      "featured": false,
+      "repo": "aurora-pos-releases",
+      "sources": [
+        { "platform": "windows", "kind": "github", "repo": "aurora-pos-releases", "asset": "\\.exe$" },
+        { "platform": "android", "kind": "github", "repo": "aurora-pos-releases", "asset": "\\.apk$" }
+      ]
+    }
+  ]
+}

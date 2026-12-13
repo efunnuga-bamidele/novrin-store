@@ -1,0 +1,74 @@
+{
+  "drive:1ZCHVo9Akr5xbYXYt73RlyarqC-Rym0Q_": {
+    "packageName": "com.dele.wildkin",
+    "versionCode": 1,
+    "versionName": "0.1.0",
+    "minSdk": 24,
+    "targetSdk": 36,
+    "label": null,
+    "sha256": "819c2e0886321da83179c218419e7d22732efcc47c16d44c84ff402e0bef3fac",
+    "size": 273070968,
+    "fileName": "Wildkin.apk",
+    "releasedAt": "2026-12-12T15:38:05Z"
+  },
+  "gh:871691232:2026-12-12T20:34:13Z": {
+    "packageName": "com.efunnuga.blockwild",
+    "versionCode": 7,
+    "versionName": "1.0.7",
+    "minSdk": 26,
+    "targetSdk": 37,
+    "label": null,
+    "sha256": "30453b2700fae32fd1b43aad1bef58a005b853b919be7fe275f85f2c0082bdd4",
+    "size": 5052397
+  },
+  "gh:874422532:2026-12-13T11:59:38Z": {
+    "packageName": "org.aevora.kids",
+    "versionCode": 2,
+    "versionName": "0.1.1",
+    "minSdk": 29,
+    "targetSdk": 37,
+    "label": null,
+    "sha256": "6388f7d5b11250a008397628a42096a669be0a684cf9de14a648faedd73dcea0",
+    "size": 27015880
+  },
+  "gh:874422534:2026-12-13T11:59:38Z": {
+    "packageName": "org.aevora.parent",
+    "versionCode": 2,
+    "versionName": "0.1.1",
+    "minSdk": 29,
+    "targetSdk": 37,
+    "label": null,
+    "sha256": "fafac0361abbe8ca838013278307a168cbeeadc8445b05ca6c9ef229a1a34ab9",
+    "size": 9787883
+  },
+  "gh:869308034:2026-12-12T08:44:50Z": {
+    "packageName": "org.aevora.home",
+    "versionCode": 497323,
+    "versionName": "1.0.497323",
+    "minSdk": 29,
+    "targetSdk": 35,
+    "label": "Aevora",
+    "sha256": "35ae8a98541000839db3c228abe29b0b9eb25079c3f4d5a03a539955c18a483c",
+    "size": 22489988
+  },
+  "gh:852460119:2026-12-08T21:52:11Z": {
+    "packageName": "org.aevora.agent",
+    "versionCode": 9,
+    "versionName": "0.1.6",
+    "minSdk": 33,
+    "targetSdk": 35,
+    "label": "Aevora Agent",
+    "sha256": "131b716ac525b7adf04e784c93e14e47ecd9e3fc89c8603f84e2b892736ccbb2",
+    "size": 28741290
+  },
+  "gh:784033667:2026-11-23T18:16:13Z": {
+    "packageName": "com.dele.aurorapos",
+    "versionCode": 14,
+    "versionName": "2.5.1",
+    "minSdk": 24,
+    "targetSdk": 34,
+    "label": "Aurora POS",
+    "sha256": "69208ec9d6145a9fc75e226a989a45b57462cd87c84df1d661525e06644d4d05",
+    "size": 1044165
+  }
+}

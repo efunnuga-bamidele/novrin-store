@@ -1,0 +1,10 @@
+{
+  "name": "My New App",
+  "category": "Productivity",
+  "tagline": "One line about what it does.",
+  "description": "A longer description shown on the app page.",
+  "icon": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+  "accent": "#3fa9ff",
+  "featured": false,
+  "webUrl": null
+}

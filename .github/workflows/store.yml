@@ -1,0 +1,46 @@
+# Rebuilds the store catalog from every app's GitHub Releases and publishes the website.
+# Runs on every push, every hour, on demand, and instantly when an app repo sends 'app-released'.
+name: Store
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [app-released]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: store
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build catalog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/novrin_store.py build
+      - name: Commit catalog changes
+        run: |
+          git config user.name "novrin-store-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/catalog.json catalog/build-cache.json
+          if git diff --cached --quiet; then echo "catalog unchanged"; else git commit -m "Update catalog" && git push; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,246 @@
+"use strict";
+
+const PLATFORMS = {
+  android: { label: "Android", ext: "APK", icon: '<path d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1.2 1.2 0 1 1 0-2.5 1.2 1.2 0 0 1 0 2.5zm10 0a1.2 1.2 0 1 1 0-2.5 1.2 1.2 0 0 1 0 2.5z"/>' },
+  windows: { label: "Windows", ext: "Installer", icon: '<path d="M3 5.5l7.4-1v7.1H3zm0 13l7.4 1v-7H3zm8.3 1.1L21 21v-8.4h-9.7zm0-15.2v7.2H21V3z"/>' },
+  linux: { label: "Linux", ext: "AppImage", icon: '<path d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.6.4 2.6-.6 4.2C6.4 13 5 15 5.6 17.4c-1 .4-1.9 1-1.6 2 .4 1.2 2.6.8 3.6 1.6 1.4 1.1 3.4 1.2 4.4.2 1 1 3 .9 4.4-.2 1-.8 3.2-.4 3.6-1.6.3-1-.6-1.6-1.6-2 .6-2.4-.8-4.4-2.2-6.6-1-1.6-.6-2.6-.6-4.2C15.6 3.9 14.2 2 12 2zm-1.5 4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/>' },
+  macos: { label: "macOS", ext: "DMG", icon: '<path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.7.9s-2-.9-3.2-.8A4.8 4.8 0 0 0 4 9.4c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8 2.1-1.2 2.9-2.4a10 10 0 0 0 1.3-2.7 4.2 4.2 0 0 1-2.3-3.9zM14 5.3A4.3 4.3 0 0 0 15 2a4.4 4.4 0 0 0-2.9 1.5 4.1 4.1 0 0 0-1 3.1A3.6 3.6 0 0 0 14 5.3z"/>' },
+  web: { label: "Web", ext: "Open", icon: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.3 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/>' },
+};
+const DL_ICON = '<svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.6-3.6L18 10l-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg>';
+
+const state = { catalog: null, category: "All", query: "" };
+const $ = (s) => document.querySelector(s);
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function safeUrl(u) {
+  try {
+    const url = new URL(u, location.href);
+    return ["https:", "http:"].includes(url.protocol) ? url.href : "#";
+  } catch { return "#"; }
+}
+function safeColor(c) { return /^#[0-9a-f]{3,8}$/i.test(c || "") ? c : "#7c5cff"; }
+function fmtSize(n) {
+  if (!n) return "";
+  const u = ["B", "KB", "MB", "GB"]; let i = 0;
+  while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+  return `${n.toFixed(n >= 100 || i === 0 ? 0 : 1)} ${u[i]}`;
+}
+function fmtDate(iso) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+}
+function userPlatform() {
+  const ua = navigator.userAgent;
+  if (/Android/i.test(ua)) return "android";
+  if (/Windows/i.test(ua)) return "windows";
+  if (/Mac OS X/i.test(ua) && !/iPhone|iPad/i.test(ua)) return "macos";
+  if (/Linux|X11/i.test(ua)) return "linux";
+  return null;
+}
+function platSvg(p) { return `<svg viewBox="0 0 24 24">${PLATFORMS[p].icon}</svg>`; }
+function platChip(p) { return `<span class="plat">${platSvg(p)}${PLATFORMS[p].label}</span>`; }
+
+function iconHtml(app, cls = "") {
+  const src = app.icon || app.iconUrl;
+  const accent = safeColor(app.accent);
+  if (src) return `<img class="icon ${cls}" src="${esc(safeUrl(src))}" alt="" loading="lazy" style="background:${accent}22">`;
+  const letters = esc(app.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2));
+  return `<div class="icon ${cls} mono" style="background:linear-gradient(135deg, ${accent}, #1d2252)">${letters}</div>`;
+}
+function primaryRelease(app) {
+  const mine = userPlatform();
+  if (mine && app.releases[mine]) return [mine, app.releases[mine]];
+  const order = ["android", "windows", "linux", "macos", "web"];
+  for (const p of order) if (app.releases[p]) return [p, app.releases[p]];
+  return [null, null];
+}
+function versionOf(app) {
+  const [, r] = primaryRelease(app);
+  return r?.versionName || "";
+}
+
+/* ---------- views ---------- */
+
+function tabs() {
+  const cats = ["All", ...new Set(state.catalog.apps.map((a) => a.category).filter(Boolean))].sort((a, b) => (a === "All" ? -1 : b === "All" ? 1 : a.localeCompare(b)));
+  $("#tabs").innerHTML = cats.map((c) => `<button class="tab ${c === state.category ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+}
+
+function listing(app) {
+  const plats = Object.keys(app.releases).map(platChip).join("");
+  const [, r] = primaryRelease(app);
+  return `<a class="listing" href="#/app/${encodeURIComponent(app.id)}">
+    ${iconHtml(app, "sm")}
+    <div class="txt">
+      <div class="name">${esc(app.name)}</div>
+      <div class="tag">${esc(app.tagline)}</div>
+      <div class="meta">${plats || '<span class="plat">Coming soon</span>'}${r?.size ? `<span>· ${fmtSize(r.size)}</span>` : ""}</div>
+    </div></a>`;
+}
+function tile(app) {
+  return `<a class="tile" href="#/app/${encodeURIComponent(app.id)}">${iconHtml(app)}
+    <div class="name">${esc(app.name)}</div><div class="meta">${esc(app.category)}${versionOf(app) ? " · " + esc(versionOf(app)) : ""}</div></a>`;
+}
+
+function homeView() {
+  const apps = state.catalog.apps;
+  const q = state.query.trim().toLowerCase();
+  let shown = apps.filter((a) => a.id !== "novrin-store" || state.category === "All");
+  if (state.category !== "All") shown = shown.filter((a) => a.category === state.category);
+  if (q) shown = apps.filter((a) => [a.name, a.tagline, a.description, a.category].join(" ").toLowerCase().includes(q));
+
+  if (q || state.category !== "All") {
+    return `<section class="section"><h2>${q ? `Results for “${esc(state.query)}”` : esc(state.category)}<small>${shown.length} apps</small></h2>
+      ${shown.length ? `<div class="grid">${shown.map(listing).join("")}</div>` : '<div class="empty">Nothing found.</div>'}</section>`;
+  }
+
+  const featured = apps.filter((a) => a.featured);
+  const recent = [...apps].filter((a) => a.updatedAt && a.id !== "novrin-store").sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  const games = apps.filter((a) => a.category === "Games");
+  const isAndroid = userPlatform() === "android";
+  const store = apps.find((a) => a.id === "novrin-store");
+
+  return `
+    <section class="section"><div class="hero">${featured.map((a) => `
+      <a class="feature" href="#/app/${encodeURIComponent(a.id)}" style="--accent:${safeColor(a.accent)}">
+        ${(a.icon || a.iconUrl) ? `<img class="big-icon" src="${esc(safeUrl(a.icon || a.iconUrl))}" alt="">` : ""}
+        <span class="kicker">${esc(a.category)}</span><h3>${esc(a.name)}</h3><p>${esc(a.tagline)}</p>
+      </a>`).join("")}</div></section>
+    ${isAndroid && store ? `<a class="promo" href="#/app/novrin-store">${iconHtml(store)}<div><b>Get the Novrin Store app</b><span>Install once, then install and update every app with one tap.</span></div><span class="btn">Install</span></a>` : ""}
+    <section class="section"><h2>Recently updated</h2><div class="row">${recent.slice(0, 12).map(tile).join("")}</div></section>
+    ${games.length ? `<section class="section"><h2>Games</h2><div class="row">${games.map(tile).join("")}</div></section>` : ""}
+    <section class="section"><h2>All apps<small>${apps.length} apps</small></h2><div class="grid">${apps.map(listing).join("")}</div></section>`;
+}
+
+function downloadRow(app, p, r) {
+  const isWeb = p === "web";
+  const sub = isWeb ? "Runs in your browser" : [r.versionName && `v${r.versionName}`, fmtSize(r.size)].filter(Boolean).map(esc).join(" · ");
+  return `<div class="dl"><div class="pi">${platSvg(p)}</div><div class="t"><b>${PLATFORMS[p].label}${isWeb ? "" : " · " + PLATFORMS[p].ext}</b><span title="${esc(r.fileName || "")}">${sub}</span></div>
+    <a class="btn ghost" href="${esc(safeUrl(r.url))}" ${isWeb ? 'target="_blank" rel="noopener"' : "rel=\"noopener\""}>${isWeb ? "Open" : DL_ICON + "Download"}</a></div>`;
+}
+
+function detailView(id) {
+  const app = state.catalog.apps.find((a) => a.id === id);
+  if (!app) return `<a class="back" href="#/">← Back</a><div class="empty">App not found.</div>`;
+  const [pp, pr] = primaryRelease(app);
+  const plats = Object.keys(app.releases);
+  const store = state.catalog.apps.find((a) => a.id === "novrin-store");
+  const androidViaStore = pp === "android" && app.id !== "novrin-store" && store?.releases?.android;
+
+  let primaryBtn = `<span class="btn disabled">Coming soon</span>`;
+  if (pr) {
+    primaryBtn = pp === "web"
+      ? `<a class="btn" href="${esc(safeUrl(pr.url))}" target="_blank" rel="noopener">Open web app</a>`
+      : `<a class="btn" href="${esc(safeUrl(pr.url))}" rel="noopener">${DL_ICON} Install${plats.length > 1 ? " for " + PLATFORMS[pp].label : ""}</a>`;
+  }
+  const android = app.releases.android;
+  const notes = Object.values(app.releases).find((r) => r.releaseNotes)?.releaseNotes;
+
+  return `
+    <a class="back" href="#/">← Back to store</a>
+    <div class="detail-head">
+      ${iconHtml(app, "lg")}
+      <div>
+        <h1>${esc(app.name)}</h1>
+        <span class="dev">by ${esc(app.developer || "BJTM Technologies")}</span>
+        <div class="stats">
+          <div class="stat"><b>${esc(versionOf(app) || "—")}</b><span>Version</span></div>
+          <div class="stat"><b>${esc(fmtSize(pr?.size) || "—")}</b><span>Size</span></div>
+          <div class="stat"><b>${esc(app.category)}</b><span>Category</span></div>
+          <div class="stat"><b>${esc(fmtDate(app.updatedAt) || "—")}</b><span>Updated</span></div>
+        </div>
+        <div class="actions">${primaryBtn}
+          ${androidViaStore ? `<a class="btn ghost" href="novrin://app/${encodeURIComponent(app.id)}">Open in Novrin Store</a>` : ""}
+          ${app.repoUrl ? `<a class="btn ghost" href="${esc(safeUrl(app.repoUrl))}" target="_blank" rel="noopener">Source</a>` : ""}
+        </div>
+        ${pp === "android" ? `<div class="hint">Tip: install from the Novrin Store app for one-tap installs and automatic updates. <a href="#/help" style="text-decoration:underline">How installing works</a></div>` : ""}
+      </div>
+    </div>
+    ${app.screenshots?.length ? `<div class="section screens">${app.screenshots.map((s) => `<img src="${esc(safeUrl(s))}" alt="" loading="lazy">`).join("")}</div>` : ""}
+    <div class="cols">
+      <div>
+        <div class="panel"><h3>About this app</h3><p>${esc(app.description)}</p><div class="meta" style="display:flex;gap:6px;flex-wrap:wrap">${plats.map(platChip).join("")}</div></div>
+        ${notes ? `<div class="panel" style="margin-top:16px"><h3>What's new</h3><div class="notes">${esc(notes)}</div></div>` : ""}
+      </div>
+      <div>
+        <div class="panel"><h3>Downloads</h3><div class="dl-list">${plats.length ? plats.map((p) => downloadRow(app, p, app.releases[p])).join("") : '<span class="hint">No builds published yet.</span>'}</div></div>
+        ${android ? `<div class="panel" style="margin-top:16px"><h3>App info</h3><dl class="kv">
+          <dt>Package</dt><dd>${esc(android.packageName)}</dd>
+          <dt>Version code</dt><dd>${esc(android.versionCode)}</dd>
+          <dt>Requires</dt><dd>Android ${esc(sdkToAndroid(android.minSdk))} or later</dd>
+          ${android.sha256 ? `<dt>SHA-256</dt><dd>${esc(android.sha256)}</dd>` : ""}
+        </dl></div>` : ""}
+      </div>
+    </div>`;
+}
+
+function sdkToAndroid(sdk) {
+  const m = { 21: "5.0", 22: "5.1", 23: "6", 24: "7", 25: "7.1", 26: "8", 27: "8.1", 28: "9", 29: "10", 30: "11", 31: "12", 32: "12L", 33: "13", 34: "14", 35: "15", 36: "16" };
+  return m[sdk] || (sdk ? `API ${sdk}` : "—");
+}
+
+function helpView() {
+  return `<a class="back" href="#/">← Back to store</a><div class="help">
+    <h1>How installing works</h1>
+    <h3>On Android</h3>
+    <ol>
+      <li>Download the <b>Novrin Store</b> app and open the APK. Android asks once whether your browser may install apps; allow it for this one install.</li>
+      <li>Open Novrin Store. The first time you install an app, Android asks whether <b>Novrin Store</b> may install apps. Allow it once; it is remembered.</li>
+      <li>From then on, tap <b>Install</b> or <b>Update</b>. Android shows its normal confirmation and the app installs. On Android 12 and later, updates to apps that Novrin Store installed can happen in the background without a prompt.</li>
+    </ol>
+    <p>Android always asks the user to allow at least one app to install apps from outside Google Play. Only device-owner or system apps can skip that step entirely. Novrin Store keeps it to a single, one-time approval.</p>
+    <h3>On Windows, Linux and macOS</h3>
+    <p>Download the installer for your system from the app's page. Linux AppImages need to be made executable once (<code>chmod +x</code>, or right-click → Properties → “Allow executing”).</p>
+    <h3>Where files come from</h3>
+    <p>Builds are served from GitHub Releases or Google Drive. Every Android build lists its SHA-256 fingerprint, and the store app checks it before installing.</p>
+  </div>`;
+}
+
+/* ---------- router ---------- */
+
+function render() {
+  const h = location.hash.replace(/^#\/?/, "");
+  const view = $("#view");
+  if (h.startsWith("app/")) {
+    $("#tabs").style.display = "none";
+    view.innerHTML = detailView(decodeURIComponent(h.slice(4)));
+    window.scrollTo(0, 0);
+  } else if (h === "help") {
+    $("#tabs").style.display = "none";
+    view.innerHTML = helpView();
+    window.scrollTo(0, 0);
+  } else {
+    $("#tabs").style.display = "";
+    tabs();
+    view.innerHTML = homeView();
+  }
+}
+
+async function init() {
+  try {
+    const res = await fetch("catalog.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    state.catalog = await res.json();
+  } catch (e) {
+    $("#view").innerHTML = `<div class="empty">Couldn't load the store catalog (${esc(e.message)}). Check your connection and reload.</div>`;
+    return;
+  }
+  $("#genAt").textContent = `Catalog updated ${fmtDate(state.catalog.generatedAt)}`;
+  $("#tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cat]");
+    if (!b) return;
+    state.category = b.dataset.cat;
+    if (location.hash.startsWith("#/app") || location.hash === "#/help") location.hash = "#/";
+    render();
+  });
+  $("#q").addEventListener("input", (e) => {
+    state.query = e.target.value;
+    if (location.hash.startsWith("#/app") || location.hash === "#/help") location.hash = "#/"; else render();
+  });
+  window.addEventListener("hashchange", render);
+  render();
+}
+init();
