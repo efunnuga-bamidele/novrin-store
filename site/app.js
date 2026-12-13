@@ -9,15 +9,18 @@ const PLATFORMS = {
 };
 const DL_ICON = '<svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.6-3.6L18 10l-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg>';
 
-const state = { catalog: null, category: "All", query: "" };
+const state = { catalog: null, category: "All", query: "", installed: {}, busy: {} };
 const $ = (s) => document.querySelector(s);
+// Set by the Novrin Store desktop app (Linux/Windows). On the website it is undefined and nothing below changes.
+const DESKTOP = window.novrin || null;
+const BASE = DESKTOP ? DESKTOP.siteUrl : location.href;
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 function safeUrl(u) {
   try {
-    const url = new URL(u, location.href);
+    const url = new URL(u, BASE);
     return ["https:", "http:"].includes(url.protocol) ? url.href : "#";
   } catch { return "#"; }
 }
@@ -33,6 +36,7 @@ function fmtDate(iso) {
   return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 }
 function userPlatform() {
+  if (DESKTOP) return DESKTOP.platform;
   const ua = navigator.userAgent;
   if (/Android/i.test(ua)) return "android";
   if (/Windows/i.test(ua)) return "windows";
@@ -64,8 +68,14 @@ function versionOf(app) {
 
 /* ---------- views ---------- */
 
+/** Apps this device can use: everything on the website; on the desktop app, what runs on this PC. */
+function shelf() {
+  if (!DESKTOP) return state.catalog.apps;
+  return state.catalog.apps.filter((a) => a.id !== "novrin-store" && (a.releases[DESKTOP.platform] || a.releases.web));
+}
+
 function tabs() {
-  const cats = ["All", ...new Set(state.catalog.apps.map((a) => a.category).filter(Boolean))].sort((a, b) => (a === "All" ? -1 : b === "All" ? 1 : a.localeCompare(b)));
+  const cats = ["All", ...new Set(shelf().map((a) => a.category).filter(Boolean))].sort((a, b) => (a === "All" ? -1 : b === "All" ? 1 : a.localeCompare(b)));
   $("#tabs").innerHTML = cats.map((c) => `<button class="tab ${c === state.category ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 }
 
@@ -86,7 +96,7 @@ function tile(app) {
 }
 
 function homeView() {
-  const apps = state.catalog.apps;
+  const apps = shelf();
   const q = state.query.trim().toLowerCase();
   let shown = apps.filter((a) => a.id !== "novrin-store" || state.category === "All");
   if (state.category !== "All") shown = shown.filter((a) => a.category === state.category);
@@ -103,12 +113,12 @@ function homeView() {
   const isAndroid = userPlatform() === "android";
   const store = apps.find((a) => a.id === "novrin-store");
 
-  return `
-    <section class="section"><div class="hero">${featured.map((a) => `
+  return `${selfUpdateBanner()}
+    ${featured.length ? `<section class="section"><div class="hero">${featured.map((a) => `
       <a class="feature" href="#/app/${encodeURIComponent(a.id)}" style="--accent:${safeColor(a.accent)}">
         ${(a.icon || a.iconUrl) ? `<img class="big-icon" src="${esc(safeUrl(a.icon || a.iconUrl))}" alt="">` : ""}
         <span class="kicker">${esc(a.category)}</span><h3>${esc(a.name)}</h3><p>${esc(a.tagline)}</p>
-      </a>`).join("")}</div></section>
+      </a>`).join("")}</div></section>` : ""}
     ${isAndroid && store ? `<a class="promo" href="#/app/novrin-store">${iconHtml(store)}<div><b>Get the Novrin Store app</b><span>Install once, then install and update every app with one tap.</span></div><span class="btn">Install</span></a>` : ""}
     <section class="section"><h2>Recently updated</h2><div class="row">${recent.slice(0, 12).map(tile).join("")}</div></section>
     ${games.length ? `<section class="section"><h2>Games</h2><div class="row">${games.map(tile).join("")}</div></section>` : ""}
@@ -131,7 +141,9 @@ function detailView(id) {
   const androidViaStore = userPlatform() === "android" && pp === "android" && app.id !== "novrin-store" && store?.releases?.android;
 
   let primaryBtn = `<span class="btn disabled">Coming soon</span>`;
-  if (pr) {
+  if (DESKTOP && pp === DESKTOP.platform) {
+    primaryBtn = desktopActions(app);
+  } else if (pr) {
     primaryBtn = pp === "web"
       ? `<a class="btn" href="${esc(safeUrl(pr.url))}" target="_blank" rel="noopener">Open web app</a>`
       : `<a class="btn" href="${esc(safeUrl(pr.url))}" rel="noopener">${DL_ICON} Install${plats.length > 1 ? " for " + PLATFORMS[pp].label : ""}</a>`;
@@ -177,6 +189,116 @@ function detailView(id) {
     </div>`;
 }
 
+/* ---------- desktop app: install, open, update ---------- */
+
+function isNewer(latest, current) {
+  if (!latest || !current) return Boolean(latest && !current);
+  const a = String(latest).split(/[^0-9]+/).filter(Boolean).map(Number);
+  const b = String(current).split(/[^0-9]+/).filter(Boolean).map(Number);
+  if (!a.length || !b.length) return latest !== current;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0);
+  }
+  return false;
+}
+function updatesAvailable() {
+  return shelf().filter((a) => state.installed[a.id] && isNewer(a.releases[DESKTOP.platform]?.versionName, state.installed[a.id].version));
+}
+function desktopActions(app) {
+  const r = app.releases[DESKTOP.platform];
+  const inst = state.installed[app.id];
+  const busy = state.busy[app.id];
+  const id = esc(app.id);
+  let html;
+  if (busy) html = `<span class="btn disabled">${esc(busy.label)}</span>`;
+  else if (!r) html = `<span class="btn disabled">Not available for ${PLATFORMS[DESKTOP.platform].label}</span>`;
+  else if (!inst) html = `<button class="btn" data-act="install" data-id="${id}">${DL_ICON} Install</button>`;
+  else {
+    const upd = isNewer(r.versionName, inst.version);
+    html = (upd ? `<button class="btn" data-act="install" data-id="${id}">Update to ${esc(r.versionName)}</button>` : "")
+      + (inst.canOpen ? `<button class="btn ${upd ? "ghost" : ""}" data-act="open" data-id="${id}">Open</button>` : (upd ? "" : `<span class="btn disabled">Installed</span>`))
+      + (inst.canUninstall ? `<button class="btn ghost" data-act="uninstall" data-id="${id}">Uninstall</button>` : "");
+  }
+  return `<span class="desk-actions" data-actions-for="${id}">${html}</span>`;
+}
+function selfUpdateBanner() {
+  if (!DESKTOP) return "";
+  const r = state.catalog.apps.find((a) => a.id === "novrin-store")?.releases?.[DESKTOP.platform];
+  if (!r || !isNewer(r.versionName, DESKTOP.version)) return "";
+  const busy = state.busy["novrin-store"];
+  return `<div class="banner"><div><b>Novrin Store ${esc(r.versionName)} is available</b><span>You have ${esc(DESKTOP.version)}.</span></div>
+    ${busy ? `<span class="btn disabled">${esc(busy.label)}</span>` : `<button class="btn" data-act="self-update">Update now</button>`}</div>`;
+}
+function installedView() {
+  const mine = shelf().filter((a) => state.installed[a.id]);
+  const upd = updatesAvailable();
+  const row = (a) => {
+    const inst = state.installed[a.id];
+    const r = a.releases[DESKTOP.platform];
+    return `<div class="inst-row">${iconHtml(a, "sm")}<a class="txt" href="#/app/${encodeURIComponent(a.id)}"><div class="name">${esc(a.name)}</div>
+      <div class="tag">Version ${esc(inst.version)}${r && isNewer(r.versionName, inst.version) ? ` · <b>${esc(r.versionName)} available</b>` : ""}</div></a>
+      ${desktopActions(a)}</div>`;
+  };
+  return `<a class="back" href="#/">← Back to store</a>${selfUpdateBanner()}
+    <section class="section"><h2>Updates<small>${upd.length ? upd.length + " available" : "All up to date"}</small>
+      ${upd.length > 1 ? `<button class="btn" data-act="update-all" style="margin-left:auto">Update all</button>` : ""}</h2>
+      ${upd.length ? `<div class="inst-list">${upd.map(row).join("")}</div>` : ""}</section>
+    <section class="section"><h2>Installed on this PC<small>${mine.length} apps</small></h2>
+      ${mine.length ? `<div class="inst-list">${mine.map(row).join("")}</div>` : '<div class="empty">Nothing installed from Novrin Store yet.</div>'}</section>
+    <section class="section"><h2>Settings</h2><div class="panel settings">
+      <label class="check"><input type="checkbox" data-setting="autoUpdate" ${DESKTOP.settings.autoUpdate ? "checked" : ""}> Install updates automatically when possible</label>
+      <label class="check"><input type="checkbox" data-setting="checkAtLogin" ${DESKTOP.settings.checkAtLogin ? "checked" : ""}> Check for updates when I sign in to this PC</label>
+      <div class="hint">Novrin Store ${esc(DESKTOP.version)} · apps are installed in ${esc(DESKTOP.appsDir)}</div>
+    </div></section>`;
+}
+function refreshDesktopChrome() {
+  const n = updatesAvailable().length;
+  const top = $("#getStoreTop");
+  top.href = "#/installed";
+  top.innerHTML = `Installed${n ? ` <span class="badge">${n}</span>` : ""}`;
+}
+function toast(msg, isError) {
+  const t = document.createElement("div");
+  t.className = `toast ${isError ? "err" : ""}`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), isError ? 9000 : 4000);
+}
+async function desktopAct(act, id) {
+  try {
+    if (act === "open") return await DESKTOP.open(id);
+    if (act === "update-all") { for (const a of updatesAvailable()) await desktopAct("install", a.id); return; }
+    if (act === "uninstall" && !confirm(`Uninstall ${state.catalog.apps.find((a) => a.id === id)?.name}?`)) return;
+    const res = act === "self-update" ? await DESKTOP.selfUpdate() : act === "install" ? await DESKTOP.install(id) : await DESKTOP.uninstall(id);
+    if (res?.message) toast(res.message);
+  } catch (e) {
+    toast(String(e.message || e).replace(/^Error invoking remote method '[^']+': (Error: )?/, ""), true);
+  } finally {
+    state.installed = await DESKTOP.installed();
+    render(true);
+  }
+}
+function initDesktop() {
+  document.documentElement.classList.add("desktop");
+  DESKTOP.onProgress((p) => {
+    if (p.done) delete state.busy[p.id]; else state.busy[p.id] = p;
+    document.querySelectorAll(`[data-actions-for="${CSS.escape(p.id)}"]`).forEach((el) => {
+      const app = state.catalog.apps.find((a) => a.id === p.id);
+      if (app) el.outerHTML = desktopActions(app);
+    });
+    if (p.id === "novrin-store") render(true);
+  });
+  DESKTOP.onInstalledChanged(async () => { state.installed = await DESKTOP.installed(); render(true); });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]");
+    if (b) { e.preventDefault(); desktopAct(b.dataset.act, b.dataset.id); }
+  });
+  document.addEventListener("change", (e) => {
+    const s = e.target.closest("[data-setting]");
+    if (s) DESKTOP.setSetting(s.dataset.setting, s.checked).then((v) => { DESKTOP.settings = v; });
+  });
+}
+
 function sdkToAndroid(sdk) {
   const m = { 21: "5.0", 22: "5.1", 23: "6", 24: "7", 25: "7.1", 26: "8", 27: "8.1", 28: "9", 29: "10", 30: "11", 31: "12", 32: "12L", 33: "13", 34: "14", 35: "15", 36: "16" };
   return m[sdk] || (sdk ? `API ${sdk}` : "—");
@@ -201,10 +323,15 @@ function helpView() {
 
 /* ---------- router ---------- */
 
-function render() {
+function render(keepScroll) {
   const h = location.hash.replace(/^#\/?/, "");
   const view = $("#view");
-  if (h.startsWith("app/")) {
+  const y = window.scrollY;
+  if (DESKTOP) refreshDesktopChrome();
+  if (DESKTOP && h === "installed") {
+    $("#tabs").style.display = "none";
+    view.innerHTML = installedView();
+  } else if (h.startsWith("app/")) {
     $("#tabs").style.display = "none";
     view.innerHTML = detailView(decodeURIComponent(h.slice(4)));
     window.scrollTo(0, 0);
@@ -217,28 +344,33 @@ function render() {
     tabs();
     view.innerHTML = homeView();
   }
+  if (keepScroll) window.scrollTo(0, y);
 }
 
 async function init() {
   try {
-    const res = await fetch("catalog.json", { cache: "no-cache" });
+    const res = await fetch(new URL("catalog.json", BASE), { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.catalog = await res.json();
   } catch (e) {
     $("#view").innerHTML = `<div class="empty">Couldn't load the store catalog (${esc(e.message)}). Check your connection and reload.</div>`;
     return;
   }
+  if (DESKTOP) {
+    state.installed = await DESKTOP.installed();
+    initDesktop();
+  }
   $("#genAt").textContent = `Catalog updated ${fmtDate(state.catalog.generatedAt)}`;
   $("#tabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-cat]");
     if (!b) return;
     state.category = b.dataset.cat;
-    if (location.hash.startsWith("#/app") || location.hash === "#/help") location.hash = "#/";
+    if (location.hash.startsWith("#/app") || location.hash === "#/help" || location.hash === "#/installed") location.hash = "#/";
     render();
   });
   $("#q").addEventListener("input", (e) => {
     state.query = e.target.value;
-    if (location.hash.startsWith("#/app") || location.hash === "#/help") location.hash = "#/"; else render();
+    if (location.hash.startsWith("#/app") || location.hash === "#/help" || location.hash === "#/installed") location.hash = "#/"; else render();
   });
   window.addEventListener("hashchange", render);
   render();

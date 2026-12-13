@@ -110,5 +110,15 @@
     "label": null,
     "sha256": "32c3a82facc01216d03fa4f24aaf93bd7342c6effc9e706d336f4aa04dfefed6",
     "size": 1731997
+  },
+  "gh:874710812:2026-12-13T13:21:58Z": {
+    "packageName": "org.novrin.parent",
+    "versionCode": 200,
+    "versionName": "0.2.0",
+    "minSdk": 29,
+    "targetSdk": 37,
+    "label": null,
+    "sha256": "01bb2b088b1ecd34be182aef5365a9d6de1743803950a9933c5172c48272dba7",
+    "size": 2967266
   }
 }
