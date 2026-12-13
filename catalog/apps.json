@@ -103,7 +103,8 @@
           "platform": "windows",
           "kind": "github",
           "repo": "novrin-kids",
-          "asset": "^NovrinKids\\-Windows\\-.*\\.zip$"
+          "asset": "^NovrinKids\\-Windows\\-.*\\.zip$",
+          "installGuide": true
         }
       ]
     },

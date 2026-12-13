@@ -224,3 +224,4 @@ main { padding: 8px clamp(14px, 4vw, 40px) 40px; max-width: 1280px; margin: 0 au
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: min(640px, 90vw); padding: 12px 18px; border-radius: 12px; background: var(--text); color: var(--bg); font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.2); z-index: 50; }
 .toast.err { background: #b3261e; color: #fff; }
 html.desktop .get-store { display: inline-flex; align-items: center; }
+.dl .t a { color: var(--accent); }

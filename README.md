@@ -157,3 +157,7 @@ git tag desktop-v1.0.1 && git push origin desktop-v1.0.1
 ```
 
 GitHub builds the Linux AppImage and the Windows installer (`.github/workflows/desktop.yml`), attaches them to the release, and refreshes the store. To try it locally: `cd desktop && npm install && npm start`.
+
+### Apps that need setup steps
+
+If a build can't simply be installed (it needs admin rights, a setup code, a script…), add `"installGuide": true` to that platform's source in `catalog/apps.json`. The PC store then shows **How to install**, opening the release page, instead of installing it, and never auto-updates it. The website shows a "read the guide" link. Use a link instead of `true` to point somewhere else. Novrin Kids for Windows uses this.

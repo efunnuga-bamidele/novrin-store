@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld("novrin", {
   install: (id) => ipcRenderer.invoke("novrin:install", String(id)),
   uninstall: (id) => ipcRenderer.invoke("novrin:uninstall", String(id)),
   open: (id) => ipcRenderer.invoke("novrin:open", String(id)),
+  openGuide: (id) => ipcRenderer.invoke("novrin:guide", String(id)),
   selfUpdate: () => ipcRenderer.invoke("novrin:self-update"),
   setSetting: (key, value) => ipcRenderer.invoke("novrin:set-setting", String(key), Boolean(value)),
   onProgress: (fn) => ipcRenderer.on("novrin:progress", (_e, p) => fn(p)),

@@ -128,7 +128,8 @@ function homeView() {
 function downloadRow(app, p, r) {
   const isWeb = p === "web";
   const sub = isWeb ? "Runs in your browser" : [r.versionName && `v${r.versionName}`, fmtSize(r.size)].filter(Boolean).map(esc).join(" · ");
-  return `<div class="dl"><div class="pi">${platSvg(p)}</div><div class="t"><b>${PLATFORMS[p].label}${isWeb ? "" : " · " + PLATFORMS[p].ext}</b><span title="${esc(r.fileName || "")}">${sub}</span></div>
+  const guide = r.installGuide ? `<span>Needs setup: <a href="${esc(safeUrl(r.installGuide))}" target="_blank" rel="noopener">read the guide</a></span>` : "";
+  return `<div class="dl"><div class="pi">${platSvg(p)}</div><div class="t"><b>${PLATFORMS[p].label}${isWeb ? "" : " · " + PLATFORMS[p].ext}</b><span title="${esc(r.fileName || "")}">${sub}</span>${guide}</div>
     <a class="btn ghost" href="${esc(safeUrl(r.url))}" ${isWeb ? 'target="_blank" rel="noopener"' : "rel=\"noopener\""}>${isWeb ? "Open" : DL_ICON + "Download"}</a></div>`;
 }
 
@@ -146,7 +147,9 @@ function detailView(id) {
   } else if (pr) {
     primaryBtn = pp === "web"
       ? `<a class="btn" href="${esc(safeUrl(pr.url))}" target="_blank" rel="noopener">Open web app</a>`
-      : `<a class="btn" href="${esc(safeUrl(pr.url))}" rel="noopener">${DL_ICON} Install${plats.length > 1 ? " for " + PLATFORMS[pp].label : ""}</a>`;
+      : pr.installGuide
+        ? `<a class="btn" href="${esc(safeUrl(pr.installGuide))}" target="_blank" rel="noopener">How to install${plats.length > 1 ? " on " + PLATFORMS[pp].label : ""}</a>`
+        : `<a class="btn" href="${esc(safeUrl(pr.url))}" rel="noopener">${DL_ICON} Install${plats.length > 1 ? " for " + PLATFORMS[pp].label : ""}</a>`;
   }
   const android = app.releases.android;
   const notes = Object.values(app.releases).find((r) => r.releaseNotes)?.releaseNotes;
@@ -212,6 +215,7 @@ function desktopActions(app) {
   let html;
   if (busy) html = `<span class="btn disabled">${esc(busy.label)}</span>`;
   else if (!r) html = `<span class="btn disabled">Not available for ${PLATFORMS[DESKTOP.platform].label}</span>`;
+  else if (r.installGuide) html = `<button class="btn" data-act="guide" data-id="${id}">How to install</button>`;
   else if (!inst) html = `<button class="btn" data-act="install" data-id="${id}">${DL_ICON} Install</button>`;
   else {
     const upd = isNewer(r.versionName, inst.version);
@@ -267,6 +271,7 @@ function toast(msg, isError) {
 async function desktopAct(act, id) {
   try {
     if (act === "open") return await DESKTOP.open(id);
+    if (act === "guide") return await DESKTOP.openGuide(id);
     if (act === "update-all") { for (const a of updatesAvailable()) await desktopAct("install", a.id); return; }
     if (act === "uninstall" && !confirm(`Uninstall ${state.catalog.apps.find((a) => a.id === id)?.name}?`)) return;
     const res = act === "self-update" ? await DESKTOP.selfUpdate() : act === "install" ? await DESKTOP.install(id) : await DESKTOP.uninstall(id);

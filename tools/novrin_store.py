@@ -282,6 +282,10 @@ def build(args=None):
                 problems.append(f"{app['id']}/{src['platform']}: {e}")
                 continue
             if r and src["platform"] not in releases:
+                guide = src.get("installGuide")
+                if guide:
+                    # Needs manual setup (admin rights, codes...): stores show the guide instead of installing.
+                    r["installGuide"] = guide if isinstance(guide, str) and guide.startswith("https://") else r.get("releaseUrl")
                 releases[src["platform"]] = r
         if app.get("webUrl"):
             releases["web"] = {"url": app["webUrl"], "versionName": "", "source": "web"}
@@ -426,6 +430,9 @@ def link_release(args):
         src = {"platform": plat, "kind": "github", "repo": repo, "asset": asset_pattern(a["name"])}
         if prefix:
             src["tagPrefix"] = prefix
+        old = next((s for s in app["sources"] if s["platform"] == plat), {})
+        if old.get("installGuide"):
+            src["installGuide"] = old["installGuide"]
         app["sources"] = [s for s in app["sources"] if s["platform"] != plat] + [src]
         print(f"linked {plat}: {repo} release {rel['tag_name']} / {a['name']}")
     app.setdefault("repo", repo)

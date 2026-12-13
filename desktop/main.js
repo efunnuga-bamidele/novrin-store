@@ -237,6 +237,7 @@ async function install(id, { quiet = false } = {}) {
   let tmp;
   try {
     if (!rel) throw new Error(`${a.name} isn't available for ${PLATFORM === "windows" ? "Windows" : "Linux"}.`);
+    if (rel.installGuide) throw new Error(`${a.name} needs a few setup steps. Use "How to install".`);
     const kind = kindOf(rel.fileName);
     progress(id, "Starting…");
     tmp = tempPath(rel.fileName);
@@ -263,6 +264,13 @@ async function install(id, { quiet = false } = {}) {
     progress(id, "", { done: true });
     if (tmp) fsp.rm(path.dirname(tmp), { recursive: true, force: true }).catch(() => {});
   }
+}
+
+async function openGuide(id) {
+  const rel = findApp(id).releases[PLATFORM];
+  const url = rel?.installGuide;
+  if (!url || !url.startsWith("https://")) throw new Error("This app has no setup guide.");
+  await shell.openExternal(url);
 }
 
 async function uninstall(id) {
@@ -332,7 +340,7 @@ async function checkUpdates() {
   for (const [id, rec] of Object.entries(db)) {
     const a = catalog.apps.find((x) => x.id === id);
     const rel = a?.releases[PLATFORM];
-    if (rel && newer(rel.versionName, rec.version)) pending.push({ a, rec, rel });
+    if (rel && !rel.installGuide && newer(rel.versionName, rec.version)) pending.push({ a, rec, rel });
   }
   const auto = settingsDb.get().autoUpdate;
   const manual = [];
@@ -440,6 +448,7 @@ function registerIpc() {
   handle("novrin:install", (id) => install(String(id)));
   handle("novrin:uninstall", (id) => uninstall(String(id)));
   handle("novrin:open", (id) => openApp(String(id)));
+  handle("novrin:guide", (id) => openGuide(String(id)));
   handle("novrin:self-update", () => selfUpdate());
   handle("novrin:set-setting", (key, value) => {
     if (!["autoUpdate", "checkAtLogin"].includes(key)) throw new Error("unknown setting");
