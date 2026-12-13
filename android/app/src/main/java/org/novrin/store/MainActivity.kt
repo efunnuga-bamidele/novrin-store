@@ -89,6 +89,8 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         // Re-read installed versions (the user may have installed/uninstalled elsewhere).
         Installer.installedChanged.value += 1
+        // Coming back to the store: pick up apps, versions and icons published meanwhile.
+        vm.refreshIfStale()
     }
 
     private fun handle(i: Intent?) {

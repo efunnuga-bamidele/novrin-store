@@ -83,7 +83,10 @@ class CatalogRepository(private val context: Context) {
     fun cached(): Catalog? = runCatching { json.decodeFromString<Catalog>(cacheFile.readText()) }.getOrNull()
 
     suspend fun refresh(): Catalog = withContext(Dispatchers.IO) {
-        val req = Request.Builder().url(BuildConfig.CATALOG_URL).header("Cache-Control", "no-cache").build()
+        // GitHub's CDN keeps catalog.json for up to 10 minutes and ignores no-cache; a new query string
+        // always reaches the latest copy, so new apps, versions and icons show up on the next check.
+        val req = Request.Builder().url(freshUrl(BuildConfig.CATALOG_URL, System.currentTimeMillis()))
+            .header("Cache-Control", "no-cache").build()
         http.newCall(req).execute().use { res ->
             if (!res.isSuccessful) throw IOException("Store catalog returned HTTP ${res.code}")
             val body = res.body?.string() ?: throw IOException("Store catalog was empty")
@@ -94,6 +97,9 @@ class CatalogRepository(private val context: Context) {
     }
 
     companion object {
+        /** The catalog URL with a cache-busting `t` parameter. */
+        fun freshUrl(url: String, now: Long): String = url + (if ('?' in url) "&" else "?") + "t=" + now
+
         val http: OkHttpClient = OkHttpClient.Builder()
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)

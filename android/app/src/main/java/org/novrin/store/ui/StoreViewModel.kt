@@ -3,9 +3,11 @@ package org.novrin.store.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import org.novrin.store.NovrinStoreApplication
 import org.novrin.store.data.Catalog
 import org.novrin.store.data.CatalogRepository
 import org.novrin.store.data.StoreApp
@@ -23,9 +25,26 @@ class StoreViewModel(app: Application) : AndroidViewModel(app) {
     private val _ui = MutableStateFlow(UiState(catalog = repo.cached(), loading = true))
     val ui: StateFlow<UiState> = _ui
 
-    init { refresh() }
+    private var lastRefresh = 0L
+
+    init {
+        refresh()
+        // While the store is on screen, look for new apps, versions and icons every 5 minutes.
+        viewModelScope.launch {
+            while (true) {
+                delay(5 * 60_000L)
+                if (NovrinStoreApplication.inForeground) refreshIfStale()
+            }
+        }
+    }
+
+    /** Re-checks the store unless it was checked in the last 30 seconds (for returning to the app). */
+    fun refreshIfStale() {
+        if (System.currentTimeMillis() - lastRefresh >= 30_000L && !_ui.value.loading) refresh()
+    }
 
     fun refresh() {
+        lastRefresh = System.currentTimeMillis()
         _ui.value = _ui.value.copy(loading = true, error = null)
         viewModelScope.launch {
             _ui.value = try {
