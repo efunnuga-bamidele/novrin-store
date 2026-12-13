@@ -35,6 +35,7 @@ jobs:
           cache: npm
           cache-dependency-path: desktop/package-lock.json
       - run: npm ci
+      - run: npm test
       - name: Check the tag matches package.json
         run: |
           v="desktop-v$(node -p 'require("./package.json").version')"

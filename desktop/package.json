@@ -1,7 +1,7 @@
 {
   "name": "novrin-store-desktop",
   "productName": "Novrin Store",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Install and update Novrin apps on Linux and Windows",
   "author": "BJTM Technologies",
   "homepage": "https://efunnuga-bamidele.github.io/novrin-store/",
@@ -12,7 +12,8 @@
     "web": "node scripts/copy-site.mjs",
     "start": "npm run web && electron .",
     "dist:linux": "npm run web && electron-builder --linux AppImage --publish never",
-    "dist:win": "npm run web && electron-builder --win nsis --x64 --publish never"
+    "dist:win": "npm run web && electron-builder --win nsis --x64 --publish never",
+    "test": "node --test test/*.test.js"
   },
   "build": {
     "appId": "org.novrin.store.desktop",
@@ -21,6 +22,7 @@
     "files": [
       "main.js",
       "preload.js",
+      "download.js",
       "web/**",
       "build/icon.png",
       "package.json"

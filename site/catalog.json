@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T15:12:53Z",
+  "generatedAt": "2026-12-13T15:16:52Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -29,11 +29,11 @@
           "releaseNotes": "Cleaner, more professional look: neutral colors with one brand accent, and light and dark modes that follow your phone's setting.",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/v1.0.1",
+          "sha256": "32c3a82facc01216d03fa4f24aaf93bd7342c6effc9e706d336f4aa04dfefed6",
           "packageName": "org.novrin.store",
           "versionCode": 2,
           "minSdk": 26,
-          "targetSdk": 35,
-          "sha256": "32c3a82facc01216d03fa4f24aaf93bd7342c6effc9e706d336f4aa04dfefed6"
+          "targetSdk": 35
         },
         "linux": {
           "fileName": "NovrinStore-1.0.3-linux-x86_64.AppImage",
@@ -43,7 +43,8 @@
           "releasedAt": "2026-12-13T15:02:41Z",
           "releaseNotes": "Novrin Store for Linux and Windows. Install it once; it installs and updates Novrin apps on your PC.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.0.3"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.0.3",
+          "sha256": "5374749b008cce9be4f0502a2542db1924707dc6bd8f18d348a55803baaac4d2"
         },
         "windows": {
           "fileName": "NovrinStore-1.0.3-win-x64.exe",
@@ -53,7 +54,8 @@
           "releasedAt": "2026-12-13T15:02:41Z",
           "releaseNotes": "Novrin Store for Linux and Windows. Install it once; it installs and updates Novrin apps on your PC.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.0.3"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.0.3",
+          "sha256": "9347dd0e4986d98cd02e07c95914919005446e20f8565d12401bcc9070b29bfd"
         }
       },
       "updatedAt": "2026-12-13T15:02:41Z"
@@ -81,11 +83,11 @@
           "releaseNotes": "Novrin Kids for Windows v0.2.1\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.2.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.2.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nNovrin Kids Android v0.2.1. For QR setup use provisioning-v0.2.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). NovrinParent-Android-v0.2.1.apk is Novrin Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.2.1",
+          "sha256": "356526830c019d2b0d363d9056649445616d183df68a7fa98ecd18f4f7dd6a08",
           "packageName": "org.novrin.kids",
           "versionCode": 201,
           "minSdk": 29,
-          "targetSdk": 37,
-          "sha256": "356526830c019d2b0d363d9056649445616d183df68a7fa98ecd18f4f7dd6a08"
+          "targetSdk": 37
         },
         "windows": {
           "fileName": "NovrinKids-Windows-v0.2.1.zip",
@@ -96,6 +98,7 @@
           "releaseNotes": "Novrin Kids for Windows v0.2.1\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.2.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.2.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nNovrin Kids Android v0.2.1. For QR setup use provisioning-v0.2.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). NovrinParent-Android-v0.2.1.apk is Novrin Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.2.1",
+          "sha256": "83aedec536de2225237f6e072cdd8b76818bfa74e53ff81f51f23d2ea92a6172",
           "installGuide": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.2.1"
         }
       },
@@ -124,11 +127,11 @@
           "releaseNotes": "Novrin Kids for Windows v0.2.1\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.2.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.2.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n\nNovrin Kids Android v0.2.1. For QR setup use provisioning-v0.2.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). NovrinParent-Android-v0.2.1.apk is Novrin Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.2.1",
+          "sha256": "53e101dc6aa084f2407174d23d87ce73d8909bc4c1a24d583cd8e7c129ad6d05",
           "packageName": "org.novrin.parent",
           "versionCode": 201,
           "minSdk": 29,
-          "targetSdk": 37,
-          "sha256": "53e101dc6aa084f2407174d23d87ce73d8909bc4c1a24d583cd8e7c129ad6d05"
+          "targetSdk": 37
         }
       },
       "updatedAt": "2026-12-13T14:57:43Z"
@@ -156,11 +159,11 @@
           "releaseNotes": "Aevora ECHO, your private, on-device AI assistant.",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/echo-v2026.12.05-2038",
+          "sha256": "7724994d9363d49d13b2b876c511f5e733d558649d7d57f18fff6b5db2f792eb",
           "packageName": "org.aevora.pocket",
           "versionCode": 487958,
           "minSdk": 31,
-          "targetSdk": 35,
-          "sha256": "7724994d9363d49d13b2b876c511f5e733d558649d7d57f18fff6b5db2f792eb"
+          "targetSdk": 35
         }
       },
       "updatedAt": "2026-12-13T14:51:06Z"
@@ -187,7 +190,8 @@
           "releasedAt": "2026-12-13T14:50:45Z",
           "releaseNotes": "DriveSync 0.1.2: Google Drive backup and sync for Linux.\n\n- Fixed: the dock showed a question-mark icon.\n- Failed syncs now show rclone's own error message.\n- No more font warnings on newer Linux setups.\n- DriveSync adds itself to your app menu on first launch.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/drivesync/releases/tag/v0.1.2"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/drivesync/releases/tag/v0.1.2",
+          "sha256": "b64fab6b91cfdf9fae9384da3182a0724a2f7f30567fb506d58a65427b8c3066"
         }
       },
       "updatedAt": "2026-12-13T14:50:45Z"
@@ -215,11 +219,11 @@
           "releaseNotes": "Wildkin 0.1.0: 36 hand-crafted maps, 72 story battles and 400+ optional battles through the credits and into the postgame.",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/wildkin/releases/tag/v0.1.0",
+          "sha256": "819c2e0886321da83179c218419e7d22732efcc47c16d44c84ff402e0bef3fac",
           "packageName": "com.dele.wildkin",
           "versionCode": 1,
           "minSdk": 24,
-          "targetSdk": 36,
-          "sha256": "819c2e0886321da83179c218419e7d22732efcc47c16d44c84ff402e0bef3fac"
+          "targetSdk": 36
         }
       },
       "updatedAt": "2026-12-13T13:26:19Z"
@@ -247,11 +251,11 @@
           "releaseNotes": "Android APK built from 4ddfd38. Install it on your phone by opening the file (allow installing from this source when asked).",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/blockwild/releases/tag/build-7",
+          "sha256": "30453b2700fae32fd1b43aad1bef58a005b853b919be7fe275f85f2c0082bdd4",
           "packageName": "com.efunnuga.blockwild",
           "versionCode": 7,
           "minSdk": 26,
-          "targetSdk": 37,
-          "sha256": "30453b2700fae32fd1b43aad1bef58a005b853b919be7fe275f85f2c0082bdd4"
+          "targetSdk": 37
         }
       },
       "updatedAt": "2026-12-12T20:34:13Z"
@@ -279,11 +283,11 @@
           "releaseNotes": "Built from f22fd09. Install on the tablet or phone; the in-app updater compares the build number.",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-android/releases/tag/launcher-1.0.497323",
+          "sha256": "35ae8a98541000839db3c228abe29b0b9eb25079c3f4d5a03a539955c18a483c",
           "packageName": "org.aevora.home",
           "versionCode": 497323,
           "minSdk": 29,
-          "targetSdk": 35,
-          "sha256": "35ae8a98541000839db3c228abe29b0b9eb25079c3f4d5a03a539955c18a483c"
+          "targetSdk": 35
         }
       },
       "updatedAt": "2026-12-12T08:44:51Z"
@@ -310,7 +314,8 @@
           "releasedAt": "2026-12-09T20:51:07Z",
           "releaseNotes": "Fixes for starting on newer Linux desktops (found on Fedora 45, KDE Wayland, Intel graphics). Unofficial app for WhatsApp Web, not affiliated with WhatsApp or Meta.\r\n\r\n- **Fixed:** crash on start. The AppImage now carries only Python and Qt; graphics drivers and other system libraries come from your desktop.\r\n- **Fixed:** crash on start when an account was set up (idle lock).\r\n- **Fixed:** update check failed with \"certificate verify failed\" on Fedora.\r\n- Every build is now started on Fedora 45 and Ubuntu 24.04 before release.\r\n\r\n**Coming from v0.1.0:** download `AevoraChat-0.1.1-x86_64.AppImage` once by hand (v0.1.0 cannot update itself). It is added by the build a few minutes after publishing.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-chat/releases/tag/v0.1.1"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-chat/releases/tag/v0.1.1",
+          "sha256": "89496cae850657229e61620b5d0283f459fd8356b6bf82c1427c34064a856899"
         }
       },
       "updatedAt": "2026-12-09T20:51:07Z"
@@ -338,11 +343,11 @@
           "releaseNotes": "Signed release build of the Aevora Agent for Android. Check the APK's SHA-256 against SHA256SUMS.txt before installing. Every release is signed with the same key, so it installs over the previous release (not over a debug or test build).",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/aevora-hub/releases/tag/v0.1.6",
+          "sha256": "131b716ac525b7adf04e784c93e14e47ecd9e3fc89c8603f84e2b892736ccbb2",
           "packageName": "org.aevora.agent",
           "versionCode": 9,
           "minSdk": 33,
-          "targetSdk": 35,
-          "sha256": "131b716ac525b7adf04e784c93e14e47ecd9e3fc89c8603f84e2b892736ccbb2"
+          "targetSdk": 35
         }
       },
       "updatedAt": "2026-12-08T21:52:12Z"
@@ -369,7 +374,8 @@
           "releasedAt": "2026-11-23T18:18:25Z",
           "releaseNotes": "What's new\r\n\r\n- The order list scrolls to each item as you add it, and lights it up for a moment\r\n- The order list gets more of the screen (a button switches between normal, wide and extra wide)\r\n- Slimmer rows show more items at once; long names wrap on phones\r\n- Includes everything from 2.5.0 (automatic backup, notification bell, Android in-app updates)\r\n\r\nFiles: Aurora-POS-Setup-2.5.1.exe (Windows) and Aurora-POS.apk (Android). No database change in this version.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/tag/v2.5.1"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/tag/v2.5.1",
+          "sha256": "86f1005431b0f7931c319a87fda8f313d8e97a64949b20a0f83c835e6cc05325"
         },
         "android": {
           "fileName": "Aurora-POS.apk",
@@ -380,11 +386,11 @@
           "releaseNotes": "What's new\r\n\r\n- The order list scrolls to each item as you add it, and lights it up for a moment\r\n- The order list gets more of the screen (a button switches between normal, wide and extra wide)\r\n- Slimmer rows show more items at once; long names wrap on phones\r\n- Includes everything from 2.5.0 (automatic backup, notification bell, Android in-app updates)\r\n\r\nFiles: Aurora-POS-Setup-2.5.1.exe (Windows) and Aurora-POS.apk (Android). No database change in this version.",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/tag/v2.5.1",
+          "sha256": "69208ec9d6145a9fc75e226a989a45b57462cd87c84df1d661525e06644d4d05",
           "packageName": "com.dele.aurorapos",
           "versionCode": 14,
           "minSdk": 24,
-          "targetSdk": 34,
-          "sha256": "69208ec9d6145a9fc75e226a989a45b57462cd87c84df1d661525e06644d4d05"
+          "targetSdk": 34
         }
       },
       "updatedAt": "2026-11-23T18:18:25Z"

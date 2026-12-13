@@ -10,7 +10,7 @@ const fs = require("node:fs");
 const fsp = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
-const { Readable } = require("node:stream");
+const { downloadVerified, verifyFile } = require("./download");
 const { pipeline } = require("node:stream/promises");
 
 const SITE_URL = process.env.NOVRIN_SITE_URL || "https://efunnuga-bamidele.github.io/novrin-store/";
@@ -91,25 +91,8 @@ function progress(id, label, extra = {}) {
   win?.webContents.send("novrin:progress", { id, label, ...extra });
 }
 
-async function download(id, rel, dest) {
-  const res = await fetch(rel.url, { redirect: "follow" });
-  if (!res.ok || !res.body) throw new Error(`Download failed (HTTP ${res.status}).`);
-  const total = Number(res.headers.get("content-length")) || rel.size || 0;
-  const hash = crypto.createHash("sha256");
-  let got = 0, lastPct = -1;
-  const body = Readable.fromWeb(res.body);
-  body.on("data", (chunk) => {
-    hash.update(chunk);
-    got += chunk.length;
-    const pct = total ? Math.floor((got / total) * 100) : null;
-    if (pct !== lastPct) { lastPct = pct; progress(id, pct == null ? "Downloading…" : `Downloading ${pct}%`); }
-  });
-  await fsp.mkdir(path.dirname(dest), { recursive: true });
-  await pipeline(body, fs.createWriteStream(dest, { mode: 0o644 }));
-  if (rel.size && got !== rel.size) throw new Error(`The download was incomplete (${got} of ${rel.size} bytes). Try again.`);
-  const sha = hash.digest("hex");
-  if (rel.sha256 && sha !== rel.sha256.toLowerCase()) throw new Error("The downloaded file didn't match the store's checksum, so it was not installed.");
-  return sha;
+function download(id, rel, dest) {
+  return downloadVerified(rel, dest, (pct) => progress(id, pct == null ? "Downloading…" : `Downloading ${pct}%`));
 }
 
 function tempPath(fileName) {
@@ -311,6 +294,7 @@ async function selfUpdate() {
   if (PLATFORM === "linux" && process.env.APPIMAGE) {
     const me = process.env.APPIMAGE;
     await fsp.copyFile(tmp, `${me}.new`);
+    await verifyFile(`${me}.new`, rel);
     await fsp.chmod(`${me}.new`, 0o755);
     await fsp.rename(`${me}.new`, me);
     app.relaunch({ execPath: me, args: [] });

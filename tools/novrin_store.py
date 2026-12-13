@@ -173,6 +173,8 @@ def resolve_github_source(src, owner, token, cache, release_cache):
                 "source": "github",
                 "releaseUrl": rel.get("html_url"),
             }
+            if str(a.get("digest") or "").startswith("sha256:"):
+                out["sha256"] = a["digest"].split(":", 1)[1]  # GitHub's own fingerprint; PC store checks it
             if src["platform"] == "android":
                 ck = f"gh:{a['id']}:{a['updated_at']}"
                 if ck not in cache:
