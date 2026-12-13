@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T15:59:22Z",
+  "generatedAt": "2026-12-13T16:02:59Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -271,7 +271,7 @@
       "accent": "#7c5cff",
       "featured": false,
       "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/aevora-android",
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-android",
       "screenshots": [],
       "releases": {
         "android": {
@@ -303,7 +303,7 @@
       "accent": "#25d366",
       "featured": false,
       "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/aevora-chat",
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-chat",
       "screenshots": [],
       "releases": {
         "linux": {
@@ -331,7 +331,7 @@
       "accent": "#5c6bc0",
       "featured": false,
       "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/aevora-hub",
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-hub",
       "screenshots": [],
       "releases": {
         "android": {

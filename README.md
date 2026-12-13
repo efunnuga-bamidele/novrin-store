@@ -60,12 +60,20 @@ python3 tools/novrin_store.py add-app --id my-app --name "My App" --repo my-app 
 3. **Publish the renamed build as usual.** If the file name changed (`Aevora-2.0.apk` to `Novrin-2.0.apk`),
    the listing starts accepting the new name. If the store would still show the old file, publishing
    stops with an error instead of silently doing nothing.
-4. **Renamed the GitHub repo too?** Put the new name in the listing's "GitHub repo" field.
+4. **Renamed the GitHub repo too?** Put the new name or link in the listing's "GitHub repo" field.
+
+## Automatic updates from a repo
+
+Each listing follows its GitHub repo. Save the repo once (the "GitHub repo" field in **Edit listing**, or paste
+the repo link once under **GitHub release link**). From then on the store checks every 15 minutes and puts
+the newest release live by itself: no link to paste per release. In a repo with only one app, a renamed file
+is still picked up. In a repo shared by several apps (novrin-store, novrin-kids), files go by name, so a
+renamed file there needs its release linked once.
 
 ## Making sure every future app lands in the store
 
 Option A (zero config): in the app's GitHub repo, add the topic **`novrin-store`** and attach the
-build to a GitHub Release. The hourly store job finds the repo, reads an optional
+build to a GitHub Release. The store job (every 15 minutes) finds the repo, reads an optional
 `novrin-store.json` from its root (see `docs/novrin-store.example.json`) for name, category and
 icon, and lists every `.apk`, `.exe`, `.msi`, `.AppImage`, `.deb`, `.rpm` and `.dmg` it finds.
 

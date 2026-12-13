@@ -97,7 +97,7 @@ function showApp(id) {
 
   slot("icon").innerHTML = iconHtml(app, "lg");
   slot("name").textContent = app.name;
-  slot("sub").textContent = `${app.category}${app.repo ? " · github.com/" + state.data.store.owner + "/" + app.repo : " · no GitHub repo (files go to Google Drive)"}`;
+  slot("sub").textContent = `${app.category}${app.repo ? " · updates automatically from github.com/" + state.data.store.owner + "/" + app.repo : " · no GitHub repo (files go to Google Drive)"}`;
   slot("versions").innerHTML = Object.entries(app.releases).map(([p, r]) =>
     `<span class="chip">${esc(PLAT[p] || p)} <b>${esc(r.versionName || "")}</b>${r.versionCode != null ? ` (code ${esc(r.versionCode)})` : ""}</span>`).join("")
     || '<span class="chip">No builds published yet</span>';
@@ -159,7 +159,7 @@ function showApp(id) {
           body: JSON.stringify({ app: app.id, uploadId: up.uploadId, notes, version: slot("version").value.trim(), via: slot("via").value, deploy, force }) });
       } else {
         const url = slot("url").value.trim();
-        if (!url) return finish(false, "Paste a GitHub release link first.");
+        if (!url) return finish(false, "Paste a GitHub repo or release link first.");
         go.disabled = true;
         setProgress(null, "Linking release…");
         res = await api("/api/link", { method: "POST", headers: { "Content-Type": "application/json" },

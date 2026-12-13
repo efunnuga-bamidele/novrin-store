@@ -1,12 +1,12 @@
 # Rebuilds the store catalog from every app's GitHub Releases and publishes the website.
-# Runs on every push, every hour, on demand, and instantly when an app repo sends 'app-released'.
+# Runs on every push, every 15 minutes, on demand, and instantly when an app repo sends 'app-released'.
 name: Store
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 * * * *"
+    - cron: "2,17,32,47 * * * *"  # every 15 minutes: new releases in followed repos go live by themselves
   workflow_dispatch:
   repository_dispatch:
     types: [app-released]

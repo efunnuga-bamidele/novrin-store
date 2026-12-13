@@ -152,44 +152,64 @@ def describe_apk(path):
     return info
 
 
-def resolve_github_source(src, owner, token, cache, release_cache):
+def pick_asset(rel, src, shared):
+    """The file in this release for the listing's platform, or None if the release has none for it.
+    A repo with one app follows renames: when the release has a single file for the platform, it is used
+    even if its name changed (Aevora-2.0.apk -> Novrin-2.0.apk). A repo shared by several apps goes by
+    file name only, so one app never picks up another's file."""
+    cands = [a for a in rel.get("assets", []) if platform_of(a["name"]) == src["platform"]]
+    rx = re.compile(src.get("asset", "."), re.I)
+    named = [a for a in cands if rx.search(a["name"])]
+    if named:
+        return named[0]
+    if shared or not cands:
+        return None
+    if len(cands) == 1:
+        return cands[0]
+    # Can't tell which is the app: keep showing the previous version, and say so.
+    print(f"warning: {src['repo']} release {rel['tag_name']} has {len(cands)} {src['platform']} files and none is "
+          f"named like {src.get('asset')} ({', '.join(a['name'] for a in cands)}); link the right one in the "
+          f"Publisher. Showing an older release meanwhile.", file=sys.stderr)
+    return None
+
+
+def resolve_github_source(src, owner, token, cache, release_cache, shared=False):
     repo = src["repo"]
     key = f"{owner}/{repo}"
     if key not in release_cache:
         release_cache[key] = gh_api(f"repos/{owner}/{repo}/releases?per_page=30", token) or []
-    asset_rx = re.compile(src.get("asset", "."), re.I)
     prefix = src.get("tagPrefix", "")
-    for rel in release_cache[key]:
+    for rel in release_cache[key]:  # newest first
         if rel.get("draft") or not rel["tag_name"].startswith(prefix):
             continue
-        for a in rel.get("assets", []):
-            if not asset_rx.search(a["name"]) or platform_of(a["name"]) != src["platform"]:
-                continue
-            out = {
-                "fileName": a["name"],
-                "url": a["browser_download_url"],
-                "size": a["size"],
-                "versionName": version_from_tag(rel["tag_name"], prefix),
-                "releasedAt": rel.get("published_at") or a.get("updated_at"),
-                "releaseNotes": (rel.get("body") or "").strip()[:2000],
-                "source": "github",
-                "releaseUrl": rel.get("html_url"),
-            }
-            if str(a.get("digest") or "").startswith("sha256:"):
-                out["sha256"] = a["digest"].split(":", 1)[1]  # GitHub's own fingerprint; PC store checks it
-            if src["platform"] == "android":
-                ck = f"gh:{a['id']}:{a['updated_at']}"
-                if ck not in cache:
-                    with tempfile.TemporaryDirectory() as td:
-                        p = Path(td) / "a.apk"
-                        print(f"  reading {repo}/{a['name']} ...", file=sys.stderr)
-                        download(a["browser_download_url"], p, token)
-                        cache[ck] = describe_apk(p)
-                meta = cache[ck]
-                out.update({k: meta[k] for k in ("packageName", "versionCode", "minSdk", "targetSdk", "sha256")})
-                if meta.get("versionName"):
-                    out["versionName"] = meta["versionName"]
-            return out
+        a = pick_asset(rel, src, shared)
+        if a is None:
+            continue
+        out = {
+            "fileName": a["name"],
+            "url": a["browser_download_url"],
+            "size": a["size"],
+            "versionName": version_from_tag(rel["tag_name"], prefix),
+            "releasedAt": rel.get("published_at") or a.get("updated_at"),
+            "releaseNotes": (rel.get("body") or "").strip()[:2000],
+            "source": "github",
+            "releaseUrl": rel.get("html_url"),
+        }
+        if str(a.get("digest") or "").startswith("sha256:"):
+            out["sha256"] = a["digest"].split(":", 1)[1]  # GitHub's own fingerprint; PC store checks it
+        if src["platform"] == "android":
+            ck = f"gh:{a['id']}:{a['updated_at']}"
+            if ck not in cache:
+                with tempfile.TemporaryDirectory() as td:
+                    p = Path(td) / "a.apk"
+                    print(f"  reading {repo}/{a['name']} ...", file=sys.stderr)
+                    download(a["browser_download_url"], p, token)
+                    cache[ck] = describe_apk(p)
+            meta = cache[ck]
+            out.update({k: meta[k] for k in ("packageName", "versionCode", "minSdk", "targetSdk", "sha256")})
+            if meta.get("versionName"):
+                out["versionName"] = meta["versionName"]
+        return out
     return None
 
 
@@ -276,11 +296,19 @@ def build(args=None):
 
     release_cache = {}
     out_apps, problems = [], []
+    # Repos that more than one listing takes files from: those match by file name only.
+    users = {}
+    for a in apps:
+        for s in a["sources"]:
+            if s.get("repo"):
+                users.setdefault(s["repo"].lower(), set()).add(a["id"])
+    shared = {r for r, ids in users.items() if len(ids) > 1}
     for app in apps:
         releases = {}
         for src in app["sources"]:
             try:
-                r = (resolve_github_source(src, owner, token, cache, release_cache) if src["kind"] == "github"
+                r = (resolve_github_source(src, owner, token, cache, release_cache, src["repo"].lower() in shared)
+                     if src["kind"] == "github"
                      else resolve_drive_source(src, cache) if src["kind"] == "drive" else None)
             except StoreError as e:
                 problems.append(f"{app['id']}/{src['platform']}: {e}")
@@ -356,7 +384,7 @@ def check_newer(app_id, meta):
 
 
 RELEASE_URL = re.compile(
-    r"^https://github\.com/([\w.-]+)/([\w.-]+)/releases(?:/(?:tag/([^/?#]+)|download/([^/?#]+)/([^/?#]+)|latest))?/?(?:[?#].*)?$")
+    r"^https://github\.com/([\w.-]+)/([\w.-]+?)(?:\.git)?(?:/releases(?:/(?:tag/([^/?#]+)|download/([^/?#]+)/([^/?#]+)|latest))?)?/?(?:[?#].*)?$")
 
 
 def asset_pattern(name):
@@ -373,8 +401,8 @@ def link_release(args):
     Other repos: download the asset and publish it like an uploaded file."""
     m = RELEASE_URL.match(args.url.strip())
     if not m:
-        raise StoreError("That isn't a GitHub release link. Use https://github.com/OWNER/REPO/releases/tag/TAG "
-                         "or a direct .../releases/download/TAG/FILE link.")
+        raise StoreError("That isn't a GitHub link. Use the repo (https://github.com/OWNER/REPO), a release "
+                         "(.../releases/tag/TAG) or a direct .../releases/download/TAG/FILE link.")
     r_owner, repo, tag, dl_tag, dl_asset = m.groups()
     tag = tag or dl_tag
     cfg = load_json(APPS_FILE)
@@ -439,9 +467,11 @@ def link_release(args):
             src["installGuide"] = old["installGuide"]
         app["sources"] = [s for s in app["sources"] if s["platform"] != plat] + [src]
         print(f"linked {plat}: {repo} release {rel['tag_name']} / {a['name']}")
-    app.setdefault("repo", repo)
+    if not any(s.get("repo") == app.get("repo") for s in app["sources"]):
+        app["repo"] = repo  # the old repo no longer provides anything: this is the app's repo now
     save_json(APPS_FILE, cfg)
     build()
+    print(f"following github.com/{owner}/{repo}: its new releases go live by themselves, no need to link them")
     if args.deploy:
         deploy(argparse.Namespace(message=f"Link {app['name']} {rel['tag_name']} ({', '.join(by_plat)})"))
 
@@ -564,6 +594,12 @@ def edit_app(args):
         shutil.copyfile(src, SITE / rel)
         app["icon"] = f"{rel}?v={int(dt.datetime.now().timestamp())}"  # new URL, so no one sees a cached old icon
         changes.append(f"icon: {src.name}")
+    if args.repo:
+        # A pasted link works too: https://github.com/OWNER/REPO[/releases/...] -> REPO
+        m = RELEASE_URL.match(args.repo.strip())
+        args.repo = m.group(2) if m else args.repo.strip().strip("/")
+        if not re.fullmatch(r"[\w.-]+", args.repo):
+            raise StoreError(f"'{args.repo}' isn't a GitHub repo name or link")
     if args.repo and args.repo != app.get("repo"):
         old = app.get("repo")
         for s in app["sources"]:

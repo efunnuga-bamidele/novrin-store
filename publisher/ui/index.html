@@ -65,9 +65,9 @@
 
       <div data-pane="link" hidden>
         <div class="field">
-          <label>Release link</label>
-          <input data-slot="url" placeholder="https://github.com/efunnuga-bamidele/my-app/releases/tag/v1.2.0">
-          <div class="hint">Releases in your own repos are linked directly, with no re-upload. A direct file link from anywhere else is downloaded and re-published.</div>
+          <label>Repo or release link</label>
+          <input data-slot="url" placeholder="https://github.com/efunnuga-bamidele/my-app">
+          <div class="hint">You only need this once per app. The store then follows the repo: every new release in it goes live by itself within about 15 minutes. Paste the repo link to use its latest release, or a release link for a specific one. A direct file link from someone else's repo is downloaded and re-published instead.</div>
         </div>
       </div>
 
@@ -103,7 +103,7 @@
             <option>Communication</option><option>Business</option><option>System</option><option>Entertainment</option>
           </select>
         </div>
-        <div class="field"><label>GitHub repo <span class="hint">optional</span></label><input data-slot="repo" placeholder="my-app"></div>
+        <div class="field"><label>GitHub repo <span class="hint">name or link; new releases go live by themselves</span></label><input data-slot="repo" placeholder="my-app"></div>
       </div>
       <div class="field"><label>Tagline</label><input data-slot="tagline" placeholder="One line about what it does"></div>
       <div class="field"><label>Description</label><textarea data-slot="description" rows="4"></textarea></div>

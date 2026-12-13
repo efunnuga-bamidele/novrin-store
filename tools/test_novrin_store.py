@@ -63,5 +63,35 @@ class StoreTest(unittest.TestCase):
         self.assertEqual(app["sources"][0]["repo"], "novrin-chat")
 
 
+def rel(tag, *names):
+    return {"tag_name": tag, "draft": False, "published_at": "2026-12-13T00:00:00Z", "html_url": f"https://x/{tag}",
+            "body": "", "assets": [{"id": i, "name": n, "browser_download_url": f"https://x/{tag}/{n}", "size": 1,
+                                    "updated_at": "t"} for i, n in enumerate(names)]}
+
+
+class FollowRepoTest(unittest.TestCase):
+    """A saved repo is followed: its newest release goes live without pasting a link."""
+    SRC = {"platform": "linux", "kind": "github", "repo": "novrin-chat", "asset": "^AevoraChat-.*\\.AppImage$"}
+
+    def newest(self, releases, shared=False):
+        r = ns.resolve_github_source(dict(self.SRC), "me", None, {}, {"me/novrin-chat": releases}, shared)
+        return r and r["fileName"]
+
+    def test_renamed_file_in_newest_release_is_followed(self):
+        releases = [rel("v0.2.0", "NovrinChat-0.2.0-x86_64.AppImage", "SHA256SUMS"), rel("v0.1.1", "AevoraChat-0.1.1-x86_64.AppImage")]
+        self.assertEqual(self.newest(releases), "NovrinChat-0.2.0-x86_64.AppImage")
+
+    def test_shared_repo_goes_by_file_name_only(self):
+        releases = [rel("v0.2.0", "OtherApp-0.2.0-x86_64.AppImage"), rel("v0.1.1", "AevoraChat-0.1.1-x86_64.AppImage")]
+        self.assertEqual(self.newest(releases, shared=True), "AevoraChat-0.1.1-x86_64.AppImage")
+
+    def test_several_unmatched_files_keep_the_previous_version(self):
+        releases = [rel("v0.2.0", "A-0.2.0.AppImage", "B-0.2.0.AppImage"), rel("v0.1.1", "AevoraChat-0.1.1-x86_64.AppImage")]
+        self.assertEqual(self.newest(releases), "AevoraChat-0.1.1-x86_64.AppImage")
+
+    def test_a_plain_repo_link_is_accepted(self):
+        self.assertEqual(ns.RELEASE_URL.match("https://github.com/me/novrin-chat").groups()[:3], ("me", "novrin-chat", None))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -158,12 +158,12 @@
       "icon": "icons/aevora-launcher.png",
       "accent": "#7c5cff",
       "featured": false,
-      "repo": "aevora-android",
+      "repo": "novrin-android",
       "sources": [
         {
           "platform": "android",
           "kind": "github",
-          "repo": "aevora-android",
+          "repo": "novrin-android",
           "tagPrefix": "launcher-",
           "asset": "^Aevora-.*\\.apk$"
         }
@@ -179,12 +179,12 @@
       "icon": "icons/aevora-agent.png",
       "accent": "#5c6bc0",
       "featured": false,
-      "repo": "aevora-hub",
+      "repo": "novrin-hub",
       "sources": [
         {
           "platform": "android",
           "kind": "github",
-          "repo": "aevora-hub",
+          "repo": "novrin-hub",
           "asset": "^aevora-agent-.*\\.apk$"
         }
       ]
@@ -199,13 +199,13 @@
       "icon": "icons/aevora-chat.png",
       "accent": "#25d366",
       "featured": false,
-      "repo": "aevora-chat",
+      "repo": "novrin-chat",
       "sources": [
         {
           "platform": "linux",
           "kind": "github",
-          "repo": "aevora-chat",
-          "asset": "\\.AppImage$"
+          "repo": "novrin-chat",
+          "asset": "^AevoraChat\\-.*\\.AppImage$"
         }
       ]
     },
