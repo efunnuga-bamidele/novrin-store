@@ -107,7 +107,7 @@ Tools: `list_apps`, `get_app`, `publish_build`, `add_app`, `refresh_catalog`.
 Claude Code / Claude Desktop (local, stdio):
 
 ```bash
-claude mcp add novrin-store -- node "/var/home/ebamidele/Documents/App Store/mcp/server.mjs"
+claude mcp add novrin-store -- node "/var/home/ebamidele/Documents/Novrin Store/mcp/server.mjs"
 ```
 
 claude.ai and ChatGPT (remote, needs a public HTTPS address):
@@ -127,7 +127,7 @@ The token is part of the URL, so treat that URL like a password.
 ## Going live (one time)
 
 ```bash
-cd "/var/home/ebamidele/Documents/App Store"
+cd "/var/home/ebamidele/Documents/Novrin Store"
 git init -b main && git add -A && git commit -m "Novrin Store"
 gh repo create efunnuga-bamidele/novrin-store --public --source . --push
 gh api -X POST repos/efunnuga-bamidele/novrin-store/pages -f build_type=workflow
