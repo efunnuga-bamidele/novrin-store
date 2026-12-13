@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T15:33:39Z",
+  "generatedAt": "2026-12-13T15:33:43Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -21,17 +21,17 @@
       "screenshots": [],
       "releases": {
         "android": {
-          "fileName": "NovrinStore-1.0.1-release.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/v1.0.1/NovrinStore-1.0.1-release.apk",
-          "size": 1731997,
-          "versionName": "1.0.1",
-          "releasedAt": "2026-12-13T13:38:26Z",
-          "releaseNotes": "Cleaner, more professional look: neutral colors with one brand accent, and light and dark modes that follow your phone's setting.",
+          "fileName": "NovrinStore-1.0.2-release.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/v1.0.2/NovrinStore-1.0.2-release.apk",
+          "size": 1732001,
+          "versionName": "1.0.2",
+          "releasedAt": "2026-12-13T15:33:36Z",
+          "releaseNotes": "Every app now shows its version for each platform (Android, Linux, Windows). Apps that need setup steps open their guide. New Check now button on Updates, and Settings shows whether Novrin Store itself is up to date.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/v1.0.1",
-          "sha256": "32c3a82facc01216d03fa4f24aaf93bd7342c6effc9e706d336f4aa04dfefed6",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/v1.0.2",
+          "sha256": "29306849acc6e36034a6d02306840869028d270b025f538ab30e0861ca0c6f9e",
           "packageName": "org.novrin.store",
-          "versionCode": 2,
+          "versionCode": 3,
           "minSdk": 26,
           "targetSdk": 35
         },
@@ -58,7 +58,7 @@
           "sha256": "723f3079c1109e4d074eda88d85a53fa117cf979905316ac408cb8c5db6b9f49"
         }
       },
-      "updatedAt": "2026-12-13T15:22:37Z"
+      "updatedAt": "2026-12-13T15:33:36Z"
     },
     {
       "id": "aevora-kids",
