@@ -125,6 +125,12 @@
           "kind": "github",
           "repo": "novrin-kids",
           "asset": "^NovrinParent\\-Android\\-.*\\.apk$"
+        },
+        {
+          "platform": "windows",
+          "kind": "github",
+          "repo": "novrin-kids",
+          "asset": "^NovrinKids\\-Windows\\-.*\\.zip$"
         }
       ]
     },
