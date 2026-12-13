@@ -46,9 +46,9 @@ function platChip(p) { return `<span class="plat">${platSvg(p)}${PLATFORMS[p].la
 function iconHtml(app, cls = "") {
   const src = app.icon || app.iconUrl;
   const accent = safeColor(app.accent);
-  if (src) return `<img class="icon ${cls}" src="${esc(safeUrl(src))}" alt="" loading="lazy" style="background:${accent}22">`;
+  if (src) return `<img class="icon ${cls}" src="${esc(safeUrl(src))}" alt="" loading="lazy" style="--accent:${accent}">`;
   const letters = esc(app.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2));
-  return `<div class="icon ${cls} mono" style="background:linear-gradient(135deg, ${accent}, #1d2252)">${letters}</div>`;
+  return `<div class="icon ${cls} mono" style="background:${accent}">${letters}</div>`;
 }
 function primaryRelease(app) {
   const mine = userPlatform();
@@ -128,7 +128,7 @@ function detailView(id) {
   const [pp, pr] = primaryRelease(app);
   const plats = Object.keys(app.releases);
   const store = state.catalog.apps.find((a) => a.id === "novrin-store");
-  const androidViaStore = pp === "android" && app.id !== "novrin-store" && store?.releases?.android;
+  const androidViaStore = userPlatform() === "android" && pp === "android" && app.id !== "novrin-store" && store?.releases?.android;
 
   let primaryBtn = `<span class="btn disabled">Coming soon</span>`;
   if (pr) {

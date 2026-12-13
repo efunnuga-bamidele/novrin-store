@@ -129,7 +129,7 @@ private fun StoreRoot(vm: StoreViewModel, pending: String?, consumed: () -> Unit
                         Spacer(Modifier.width(10.dp))
                         Text(buildAnnotatedString {
                             append("Novrin ")
-                            withStyle(SpanStyle(color = Novrin.Teal, fontWeight = FontWeight.Bold)) { append("Store") }
+                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Store") }
                         })
                     }
                 },
@@ -138,7 +138,7 @@ private fun StoreRoot(vm: StoreViewModel, pending: String?, consumed: () -> Unit
             )
         },
         bottomBar = {
-            if (topLevel) NavigationBar(containerColor = Novrin.Surface) {
+            if (topLevel) NavigationBar(containerColor = Novrin.Surface, tonalElevation = 0.dp) {
                 Tab(nav, route, "apps", "Apps") { Icon(Icons.Default.Apps, null) }
                 Tab(nav, route, "games", "Games") { Icon(Icons.Default.SportsEsports, null) }
                 Tab(nav, route, "updates", "Updates") {
@@ -164,5 +164,5 @@ private fun androidx.compose.foundation.layout.RowScope.Tab(
     selected = current == route,
     onClick = { if (current != route) nav.navigate(route) { popUpTo("apps"); launchSingleTop = true } },
     icon = icon, label = { Text(label) },
-    colors = NavigationBarItemDefaults.colors(indicatorColor = Novrin.Violet.copy(alpha = 0.3f)),
+    colors = NavigationBarItemDefaults.colors(indicatorColor = Novrin.AccentSoft, selectedIconColor = Novrin.Accent, selectedTextColor = Novrin.Accent),
 )

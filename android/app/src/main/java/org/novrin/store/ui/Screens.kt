@@ -92,7 +92,7 @@ fun HomeScreen(vm: StoreViewModel, gamesOnly: Boolean, open: (String) -> Unit) {
                 Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     categories.forEach { c ->
                         FilterChip(selected = c == category, onClick = { category = c }, label = { Text(c) },
-                            colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Novrin.Violet.copy(alpha = 0.25f)))
+                            colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Novrin.AccentSoft, selectedLabelColor = Novrin.Accent))
                     }
                 }
             }
@@ -146,7 +146,7 @@ private fun SectionTitle(t: String) =
 @Composable
 private fun StatusBox(msg: String, loading: Boolean, retry: (() -> Unit)?) {
     Column(Modifier.fillMaxWidth().padding(48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (loading) androidx.compose.material3.CircularProgressIndicator(color = Novrin.Violet)
+        if (loading) androidx.compose.material3.CircularProgressIndicator(color = Novrin.Accent)
         Spacer(Modifier.height(12.dp))
         Text(msg, color = Novrin.Muted)
         if (retry != null && !loading) OutlinedButton(onClick = retry, modifier = Modifier.padding(top = 12.dp)) { Text("Try again") }
@@ -158,15 +158,15 @@ private fun FeatureCard(app: StoreApp, vm: StoreViewModel, onClick: () -> Unit) 
     val accent = parseAccent(app.accent)
     Box(
         Modifier.width(300.dp).height(180.dp).clip(RoundedCornerShape(22.dp))
-            .background(Brush.radialGradient(listOf(accent.copy(alpha = 0.85f), Novrin.Surface), radius = 700f))
-            .border(1.dp, Color(0x14FFFFFF), RoundedCornerShape(22.dp))
+            .background(Novrin.Bg).background(accent.copy(alpha = 0.12f))
+            .border(1.dp, accent.copy(alpha = 0.22f), RoundedCornerShape(22.dp))
             .clickable(onClick = onClick).padding(18.dp),
     ) {
         Box(Modifier.align(Alignment.TopEnd)) { AppIcon(app, vm.repo, 72.dp) }
         Column(Modifier.align(Alignment.BottomStart).fillMaxWidth(0.8f)) {
-            Text(app.category.uppercase(), style = MaterialTheme.typography.labelSmall, color = Color(0xCCFFFFFF))
+            Text(app.category.uppercase(), style = MaterialTheme.typography.labelSmall, color = accent, fontWeight = FontWeight.SemiBold)
             Text(app.name, style = MaterialTheme.typography.titleLarge)
-            Text(app.tagline, style = MaterialTheme.typography.bodyMedium, color = Color(0xDDFFFFFF), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(app.tagline, style = MaterialTheme.typography.bodyMedium, color = Novrin.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -201,7 +201,7 @@ fun DetailScreen(id: String, vm: StoreViewModel, back: () -> Unit) {
             AppIcon(app, vm.repo, 96.dp)
             Column(Modifier.padding(start = 18.dp)) {
                 Text(app.name, style = MaterialTheme.typography.headlineMedium)
-                Text("by " + (app.developer ?: "BJTM Technologies"), color = Novrin.Teal, fontWeight = FontWeight.SemiBold)
+                Text("by " + (app.developer ?: "BJTM Technologies"), color = Novrin.Accent, fontWeight = FontWeight.SemiBold)
                 Text(app.category, color = Novrin.Muted, style = MaterialTheme.typography.labelSmall)
             }
         }
@@ -221,7 +221,7 @@ fun DetailScreen(id: String, vm: StoreViewModel, back: () -> Unit) {
         }
         Panel("About this app") { Text(app.description, style = MaterialTheme.typography.bodyMedium) }
         val notes = app.releases.values.firstOrNull { it.releaseNotes.isNotBlank() }?.releaseNotes
-        if (notes != null) Panel("What's new") { Text(notes.take(1500), style = MaterialTheme.typography.bodyMedium, color = Color(0xFFD3D6F5)) }
+        if (notes != null) Panel("What's new") { Text(notes.take(1500), style = MaterialTheme.typography.bodyMedium, color = Novrin.Muted) }
         if (rel != null) Panel("App info") {
             Info("Package", rel.packageName ?: "—")
             Info("Version code", rel.versionCode?.toString() ?: "—")
@@ -274,7 +274,7 @@ fun UpdatesScreen(vm: StoreViewModel, open: (String) -> Unit) {
         }
         items(updates, key = { "u-" + it.id }) { AppRow(it, vm) { open(it.id) } }
         if (installed.isNotEmpty()) {
-            item { HorizontalDivider(Modifier.padding(vertical = 12.dp), color = Color(0x14FFFFFF)) }
+            item { HorizontalDivider(Modifier.padding(vertical = 12.dp), color = Novrin.Line) }
             item { SectionTitle("Installed") }
             items(installed, key = { "i-" + it.id }) { AppRow(it, vm) { open(it.id) } }
         }

@@ -52,7 +52,7 @@ fun AppIcon(app: StoreApp, repo: CatalogRepository, size: Dp) {
     val url = repo.iconUrl(app)
     val fallback = @Composable {
         Box(
-            Modifier.size(size).clip(shape).background(Brush.linearGradient(listOf(accent, Novrin.Surface2))),
+            Modifier.size(size).clip(shape).background(accent),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -63,7 +63,7 @@ fun AppIcon(app: StoreApp, repo: CatalogRepository, size: Dp) {
     }
     if (url == null) fallback() else SubcomposeAsyncImage(
         model = url, contentDescription = null, contentScale = ContentScale.Crop,
-        modifier = Modifier.size(size).clip(shape).background(accent.copy(alpha = 0.15f)),
+        modifier = Modifier.size(size).clip(shape).background(Novrin.Surface),
         error = { fallback() },
     )
 }
@@ -104,7 +104,7 @@ fun InstallButton(app: StoreApp, vm: StoreViewModel, modifier: Modifier = Modifi
         InstallState.WaitingForUser -> ProgressPill("Confirm…", null, modifier, compact)
         is InstallState.Failed -> {
             GradientButton("Retry", modifier, compact) { error = null; start() }
-            if (!compact) Text(state.message, color = Color(0xFFFF8A80), style = MaterialTheme.typography.labelSmall,
+            if (!compact) Text(state.message, color = Novrin.Error, style = MaterialTheme.typography.labelSmall,
                 modifier = Modifier.padding(top = 6.dp))
         }
         InstallState.Idle -> when (status) {
@@ -137,15 +137,15 @@ fun GradientButton(label: String, modifier: Modifier = Modifier, compact: Boolea
     Button(
         onClick = onClick,
         modifier = modifier.height(if (compact) 36.dp else 44.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Novrin.Bg),
+        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onPrimary),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(),
         shape = RoundedCornerShape(50),
     ) {
         Box(
-            Modifier.background(Novrin.Gradient, RoundedCornerShape(50))
+            Modifier.background(Novrin.AccentBrush, RoundedCornerShape(50))
                 .padding(horizontal = if (compact) 18.dp else 28.dp, vertical = if (compact) 8.dp else 11.dp),
             contentAlignment = Alignment.Center,
-        ) { Text(label, fontWeight = FontWeight.Bold) }
+        ) { Text(label, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onPrimary) }
     }
 }
 
@@ -153,15 +153,15 @@ fun GradientButton(label: String, modifier: Modifier = Modifier, compact: Boolea
 private fun ProgressPill(label: String, progress: Float?, modifier: Modifier, compact: Boolean) {
     if (compact) {
         Box(modifier.size(36.dp), contentAlignment = Alignment.Center) {
-            if (progress != null) CircularProgressIndicator(progress = { progress }, strokeWidth = 3.dp, color = Novrin.Teal)
-            else CircularProgressIndicator(strokeWidth = 3.dp, color = Novrin.Teal)
+            if (progress != null) CircularProgressIndicator(progress = { progress }, strokeWidth = 3.dp, color = Novrin.Accent)
+            else CircularProgressIndicator(strokeWidth = 3.dp, color = Novrin.Accent)
         }
         return
     }
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(Modifier.weight(1f)) {
-            if (progress != null) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)), color = Novrin.Teal, trackColor = Novrin.Surface2)
-            else LinearProgressIndicator(modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)), color = Novrin.Teal, trackColor = Novrin.Surface2)
+            if (progress != null) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)), color = Novrin.Accent, trackColor = Novrin.Surface2)
+            else LinearProgressIndicator(modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)), color = Novrin.Accent, trackColor = Novrin.Surface2)
         }
         Text(label, color = Novrin.Muted, style = MaterialTheme.typography.labelSmall)
         Spacer(Modifier.width(4.dp))
