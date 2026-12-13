@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T13:30:43Z",
+  "generatedAt": "2026-12-13T13:38:30Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -21,22 +21,22 @@
       "screenshots": [],
       "releases": {
         "android": {
-          "fileName": "NovrinStore-1.0.0-release.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/v1.0.0/NovrinStore-1.0.0-release.apk",
-          "size": 1731673,
-          "versionName": "1.0.0",
-          "releasedAt": "2026-12-13T13:11:59Z",
-          "releaseNotes": "First release of Novrin Store: browse, install and update Novrin apps, with background updates on Android 12+.",
+          "fileName": "NovrinStore-1.0.1-release.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/v1.0.1/NovrinStore-1.0.1-release.apk",
+          "size": 1731997,
+          "versionName": "1.0.1",
+          "releasedAt": "2026-12-13T13:38:26Z",
+          "releaseNotes": "Cleaner, more professional look: neutral colors with one brand accent, and light and dark modes that follow your phone's setting.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/v1.0.0",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/v1.0.1",
           "packageName": "org.novrin.store",
-          "versionCode": 1,
+          "versionCode": 2,
           "minSdk": 26,
           "targetSdk": 35,
-          "sha256": "7c034876f6faa9471a110cea1fab354302ff6ff6ee36b48793c398c479ae9515"
+          "sha256": "32c3a82facc01216d03fa4f24aaf93bd7342c6effc9e706d336f4aa04dfefed6"
         }
       },
-      "updatedAt": "2026-12-13T13:11:59Z"
+      "updatedAt": "2026-12-13T13:38:26Z"
     },
     {
       "id": "wildkin",

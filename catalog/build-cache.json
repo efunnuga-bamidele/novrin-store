@@ -100,5 +100,15 @@
     "label": null,
     "sha256": "819c2e0886321da83179c218419e7d22732efcc47c16d44c84ff402e0bef3fac",
     "size": 273070968
+  },
+  "gh:874770839:2026-12-13T13:38:25Z": {
+    "packageName": "org.novrin.store",
+    "versionCode": 2,
+    "versionName": "1.0.1",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "label": null,
+    "sha256": "32c3a82facc01216d03fa4f24aaf93bd7342c6effc9e706d336f4aa04dfefed6",
+    "size": 1731997
   }
 }
