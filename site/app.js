@@ -68,14 +68,18 @@ function versionOf(app) {
 
 /* ---------- views ---------- */
 
-/** Apps this device can use: everything on the website; on the desktop app, what runs on this PC. */
+const ON_THIS_PC = "On this PC";
+/** Every app; the desktop app hides only its own listing. */
 function shelf() {
   if (!DESKTOP) return state.catalog.apps;
-  return state.catalog.apps.filter((a) => a.id !== "novrin-store" && (a.releases[DESKTOP.platform] || a.releases.web));
+  return state.catalog.apps.filter((a) => a.id !== "novrin-store");
 }
+/** On the desktop app: apps that can be installed or opened on this PC. */
+function runsHere(a) { return Boolean(a.releases[DESKTOP.platform] || a.releases.web); }
 
 function tabs() {
   const cats = ["All", ...new Set(shelf().map((a) => a.category).filter(Boolean))].sort((a, b) => (a === "All" ? -1 : b === "All" ? 1 : a.localeCompare(b)));
+  if (DESKTOP) cats.splice(1, 0, ON_THIS_PC);
   $("#tabs").innerHTML = cats.map((c) => `<button class="tab ${c === state.category ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 }
 
@@ -99,7 +103,8 @@ function homeView() {
   const apps = shelf();
   const q = state.query.trim().toLowerCase();
   let shown = apps.filter((a) => a.id !== "novrin-store" || state.category === "All");
-  if (state.category !== "All") shown = shown.filter((a) => a.category === state.category);
+  if (state.category === ON_THIS_PC) shown = shown.filter(runsHere);
+  else if (state.category !== "All") shown = shown.filter((a) => a.category === state.category);
   if (q) shown = apps.filter((a) => [a.name, a.tagline, a.description, a.category].join(" ").toLowerCase().includes(q));
 
   if (q || state.category !== "All") {
@@ -142,7 +147,7 @@ function detailView(id) {
   const androidViaStore = userPlatform() === "android" && pp === "android" && app.id !== "novrin-store" && store?.releases?.android;
 
   let primaryBtn = `<span class="btn disabled">Coming soon</span>`;
-  if (DESKTOP && pp === DESKTOP.platform) {
+  if (DESKTOP && pp !== "web") {
     primaryBtn = desktopActions(app);
   } else if (pr) {
     primaryBtn = pp === "web"
@@ -171,7 +176,8 @@ function detailView(id) {
           ${androidViaStore ? `<a class="btn ghost" href="novrin://app/${encodeURIComponent(app.id)}">Open in Novrin Store</a>` : ""}
           ${app.repoUrl ? `<a class="btn ghost" href="${esc(safeUrl(app.repoUrl))}" target="_blank" rel="noopener">Source</a>` : ""}
         </div>
-        ${pp === "android" ? `<div class="hint">Tip: install from the Novrin Store app for one-tap installs and automatic updates. <a href="#/help" style="text-decoration:underline">How installing works</a></div>` : ""}
+        ${DESKTOP && pr && !app.releases[DESKTOP.platform] ? `<div class="hint">This app doesn't run on ${PLATFORMS[DESKTOP.platform].label}. You can still download its files below, for example to copy to your phone.</div>` : ""}
+        ${!DESKTOP && pp === "android" ? `<div class="hint">Tip: install from the Novrin Store app for one-tap installs and automatic updates. <a href="#/help" style="text-decoration:underline">How installing works</a></div>` : ""}
       </div>
     </div>
     ${app.screenshots?.length ? `<div class="section screens">${app.screenshots.map((s) => `<img src="${esc(safeUrl(s))}" alt="" loading="lazy">`).join("")}</div>` : ""}
@@ -214,7 +220,10 @@ function desktopActions(app) {
   const id = esc(app.id);
   let html;
   if (busy) html = `<span class="btn disabled">${esc(busy.label)}</span>`;
-  else if (!r) html = `<span class="btn disabled">Not available for ${PLATFORMS[DESKTOP.platform].label}</span>`;
+  else if (!r) {
+    const where = Object.keys(app.releases).map((p) => PLATFORMS[p]?.label).filter(Boolean).join(", ");
+    html = `<span class="btn disabled">${where ? `For ${esc(where)}` : "Coming soon"}</span>`;
+  }
   else if (r.installGuide) html = `<button class="btn" data-act="guide" data-id="${id}">How to install</button>`;
   else if (!inst) html = `<button class="btn" data-act="install" data-id="${id}">${DL_ICON} Install</button>`;
   else {
