@@ -528,7 +528,7 @@ def deploy(args):
     if subprocess.run(["git", "-C", str(ROOT), "push", "-q"]).returncode != 0:
         print("the live store changed meanwhile; merging and retrying ...")
         # Only generated files can conflict; ours wins and the store rebuilds the catalog after the push anyway.
-        run(["git", "-C", str(ROOT), "pull", "-q", "--rebase", "-X", "theirs"])
+        run(["git", "-C", str(ROOT), "pull", "-q", "--rebase", "--autostash", "-X", "theirs"])
         run(["git", "-C", str(ROOT), "push", "-q"])
     print("pushed; the live store updates in about a minute")
 
