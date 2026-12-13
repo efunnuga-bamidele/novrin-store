@@ -240,5 +240,15 @@
     "label": "Novrin",
     "sha256": "61a79a6a6d6fdd02004e603467e3853a579a5d8e8a83fa0cd23132d7a2cca9f3",
     "size": 22490876
+  },
+  "gh:876112576:2026-12-13T19:44:04Z": {
+    "packageName": "org.aevora.agent",
+    "versionCode": 10,
+    "versionName": "0.1.7",
+    "minSdk": 33,
+    "targetSdk": 35,
+    "label": "Novrin Agent",
+    "sha256": "b03c823acbdf27faf36873c972731fa489656037a5be5f4bc708eeee87c47e06",
+    "size": 28742138
   }
 }

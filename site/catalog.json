@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T19:43:11Z",
+  "generatedAt": "2026-12-13T19:51:02Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -59,6 +59,38 @@
         }
       },
       "updatedAt": "2026-12-13T19:22:02Z"
+    },
+    {
+      "id": "aevora-agent",
+      "name": "Novrin Hub Agent",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Let Claude act on your phone, with your approval.",
+      "description": "The Android agent for Novrin Hub. It connects your phone and tablet to Claude and shows an on-device approval card before any risky action.",
+      "icon": "icons/aevora-agent.png",
+      "accent": "#5c6bc0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-hub",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "novrin-agent-0.1.7.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-hub/releases/download/v0.1.7/novrin-agent-0.1.7.apk",
+          "size": 28742138,
+          "versionName": "0.1.7",
+          "releasedAt": "2026-12-13T19:44:05Z",
+          "releaseNotes": "Signed release build of the Novrin Agent for Android. Check the APK's SHA-256 against SHA256SUMS.txt before installing. Every release is signed with the same key, so it installs over the previous release (not over a debug or test build).",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-hub/releases/tag/v0.1.7",
+          "sha256": "b03c823acbdf27faf36873c972731fa489656037a5be5f4bc708eeee87c47e06",
+          "packageName": "org.aevora.agent",
+          "versionCode": 10,
+          "minSdk": 33,
+          "targetSdk": 35
+        }
+      },
+      "updatedAt": "2026-12-13T19:44:05Z"
     },
     {
       "id": "aevora-launcher",
@@ -375,38 +407,6 @@
         }
       },
       "updatedAt": "2026-12-09T20:51:07Z"
-    },
-    {
-      "id": "aevora-agent",
-      "name": "Novrin Hub Agent",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Let Claude act on your phone, with your approval.",
-      "description": "The Android agent for Novrin Hub. It connects your phone and tablet to Claude and shows an on-device approval card before any risky action.",
-      "icon": "icons/aevora-agent.png",
-      "accent": "#5c6bc0",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-hub",
-      "screenshots": [],
-      "releases": {
-        "android": {
-          "fileName": "aevora-agent-0.1.6.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-hub/releases/download/v0.1.6/aevora-agent-0.1.6.apk",
-          "size": 28741290,
-          "versionName": "0.1.6",
-          "releasedAt": "2026-12-08T21:52:12Z",
-          "releaseNotes": "Signed release build of the Aevora Agent for Android. Check the APK's SHA-256 against SHA256SUMS.txt before installing. Every release is signed with the same key, so it installs over the previous release (not over a debug or test build).",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-hub/releases/tag/v0.1.6",
-          "sha256": "131b716ac525b7adf04e784c93e14e47ecd9e3fc89c8603f84e2b892736ccbb2",
-          "packageName": "org.aevora.agent",
-          "versionCode": 9,
-          "minSdk": 33,
-          "targetSdk": 35
-        }
-      },
-      "updatedAt": "2026-12-08T21:52:12Z"
     },
     {
       "id": "aurora-pos",
