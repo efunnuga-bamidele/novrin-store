@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-13T13:07:54Z",
+  "generatedAt": "2026-12-13T13:12:03Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -19,8 +19,24 @@
       "iconUrl": null,
       "repoUrl": "https://github.com/efunnuga-bamidele/novrin-store",
       "screenshots": [],
-      "releases": {},
-      "updatedAt": null
+      "releases": {
+        "android": {
+          "fileName": "NovrinStore-1.0.0-release.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/v1.0.0/NovrinStore-1.0.0-release.apk",
+          "size": 1731673,
+          "versionName": "1.0.0",
+          "releasedAt": "2026-12-13T13:11:59Z",
+          "releaseNotes": "First release of Novrin Store: browse, install and update Novrin apps, with background updates on Android 12+.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/v1.0.0",
+          "packageName": "org.novrin.store",
+          "versionCode": 1,
+          "minSdk": 26,
+          "targetSdk": 35,
+          "sha256": "7c034876f6faa9471a110cea1fab354302ff6ff6ee36b48793c398c479ae9515"
+        }
+      },
+      "updatedAt": "2026-12-13T13:11:59Z"
     },
     {
       "id": "aevora-kids",

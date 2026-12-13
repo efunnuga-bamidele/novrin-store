@@ -70,5 +70,15 @@
     "label": "Aurora POS",
     "sha256": "69208ec9d6145a9fc75e226a989a45b57462cd87c84df1d661525e06644d4d05",
     "size": 1044165
+  },
+  "gh:874676863:2026-12-13T13:11:58Z": {
+    "packageName": "org.novrin.store",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "minSdk": 26,
+    "targetSdk": 35,
+    "label": null,
+    "sha256": "7c034876f6faa9471a110cea1fab354302ff6ff6ee36b48793c398c479ae9515",
+    "size": 1731673
   }
 }
