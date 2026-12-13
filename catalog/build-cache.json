@@ -90,5 +90,15 @@
     "label": null,
     "sha256": "819c2e0886321da83179c218419e7d22732efcc47c16d44c84ff402e0bef3fac",
     "size": 273070968
+  },
+  "gh:874736533:2026-12-13T13:29:19Z": {
+    "packageName": "com.dele.wildkin",
+    "versionCode": 1,
+    "versionName": "0.1.0",
+    "minSdk": 24,
+    "targetSdk": 36,
+    "label": null,
+    "sha256": "819c2e0886321da83179c218419e7d22732efcc47c16d44c84ff402e0bef3fac",
+    "size": 273070968
   }
 }
