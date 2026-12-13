@@ -1,0 +1,61 @@
+# Builds Novrin Store for desktop (Linux AppImage + Windows installer) and attaches both to a
+# 'desktop-vX.Y.Z' release. The version comes from desktop/package.json; tag to match it:
+#   git tag desktop-v1.0.0 && git push origin desktop-v1.0.0
+name: Desktop store
+
+on:
+  push:
+    tags: ["desktop-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            script: dist:linux
+            file: "*.AppImage"
+          - os: windows-latest
+            script: dist:win
+            file: "*.exe"
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - name: Check the tag matches package.json
+        run: |
+          v="desktop-v$(node -p 'require("./package.json").version')"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$v" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match package.json ($v)"; exit 1
+          fi
+          echo "TAG=$v" >> "$GITHUB_ENV"
+      - run: npm run ${{ matrix.script }}
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Novrin Store for desktop ${TAG#desktop-v}" \
+            --notes "Novrin Store for Linux and Windows. Install it once; it installs and updates Novrin apps on your PC." || true
+          gh release upload "$TAG" dist/${{ matrix.file }} --clobber
+
+  refresh-store:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild the store catalog now
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/${{ github.repository }}/dispatches" -f event_type=app-released

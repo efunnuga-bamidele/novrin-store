@@ -140,3 +140,20 @@ The same release-link import is available on the command line:
 ```bash
 python3 tools/novrin_store.py link-release https://github.com/OWNER/REPO/releases/tag/v1.2.0 --app my-app --notes "What changed" --deploy
 ```
+
+## Novrin Store for PC (Linux and Windows)
+
+`desktop/` is the store app for computers. It shows the same store as the website, but **Install**, **Open**, **Update** and **Uninstall** work directly:
+
+- **Linux:** AppImages go to `~/Applications/Novrin/` with an app-menu entry and icon. `.deb`/`.rpm` files open in your software installer.
+- **Windows:** `.zip` apps are unpacked to `%LOCALAPPDATA%\Programs\Novrin\` with a Start-menu shortcut. `.exe`/`.msi` installers are downloaded and opened.
+- Every download is checked against the catalog's size (and SHA-256 when listed) before installing.
+- It checks for updates at sign-in and every 6 hours. Updates that need no clicks (AppImage, zip) install automatically; others show a notification. It updates itself the same way.
+
+**Releasing a new version:** raise `version` in `desktop/package.json`, commit, then tag it:
+
+```bash
+git tag desktop-v1.0.1 && git push origin desktop-v1.0.1
+```
+
+GitHub builds the Linux AppImage and the Windows installer (`.github/workflows/desktop.yml`), attaches them to the release, and refreshes the store. To try it locally: `cd desktop && npm install && npm start`.

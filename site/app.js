@@ -119,7 +119,7 @@ function homeView() {
         ${(a.icon || a.iconUrl) ? `<img class="big-icon" src="${esc(safeUrl(a.icon || a.iconUrl))}" alt="">` : ""}
         <span class="kicker">${esc(a.category)}</span><h3>${esc(a.name)}</h3><p>${esc(a.tagline)}</p>
       </a>`).join("")}</div></section>` : ""}
-    ${isAndroid && store ? `<a class="promo" href="#/app/novrin-store">${iconHtml(store)}<div><b>Get the Novrin Store app</b><span>Install once, then install and update every app with one tap.</span></div><span class="btn">Install</span></a>` : ""}
+    ${!DESKTOP && store?.releases?.[userPlatform()] ? `<a class="promo" href="#/app/novrin-store">${iconHtml(store)}<div><b>Get the Novrin Store app${isAndroid ? "" : " for your PC"}</b><span>${isAndroid ? "Install once, then install and update every app with one tap." : "Install apps in one click and get updates automatically."}</span></div><span class="btn">Install</span></a>` : ""}
     <section class="section"><h2>Recently updated</h2><div class="row">${recent.slice(0, 12).map(tile).join("")}</div></section>
     ${games.length ? `<section class="section"><h2>Games</h2><div class="row">${games.map(tile).join("")}</div></section>` : ""}
     <section class="section"><h2>All apps<small>${apps.length} apps</small></h2><div class="grid">${apps.map(listing).join("")}</div></section>`;
@@ -315,7 +315,8 @@ function helpView() {
     </ol>
     <p>Android always asks the user to allow at least one app to install apps from outside Google Play. Only device-owner or system apps can skip that step entirely. Novrin Store keeps it to a single, one-time approval.</p>
     <h3>On Windows, Linux and macOS</h3>
-    <p>Download the installer for your system from the app's page. Linux AppImages need to be made executable once (<code>chmod +x</code>, or right-click → Properties → “Allow executing”).</p>
+    <p>The easiest way is <a href="#/app/novrin-store"><b>Novrin Store for PC</b></a>: install it once and it installs, opens and updates every app for you, checking for updates when you sign in. On Linux it puts apps in your app menu; on Windows it adds them to the Start menu (apps with their own installer open that installer).</p>
+    <p>You can also download a file from an app's page. Linux AppImages need to be made executable once (<code>chmod +x</code>, or right-click → Properties → “Allow executing”).</p>
     <h3>Where files come from</h3>
     <p>Builds are served from GitHub Releases or Google Drive. Every Android build lists its SHA-256 fingerprint, and the store app checks it before installing.</p>
   </div>`;

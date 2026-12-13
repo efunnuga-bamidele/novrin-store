@@ -24,6 +24,20 @@
           "kind": "github",
           "repo": "novrin-store",
           "asset": "^NovrinStore-.*\\.apk$"
+        },
+        {
+          "platform": "linux",
+          "kind": "github",
+          "repo": "novrin-store",
+          "asset": "^NovrinStore-.*-linux-.*\\.AppImage$",
+          "tagPrefix": "desktop-v"
+        },
+        {
+          "platform": "windows",
+          "kind": "github",
+          "repo": "novrin-store",
+          "asset": "^NovrinStore-.*-win-.*\\.exe$",
+          "tagPrefix": "desktop-v"
         }
       ]
     },

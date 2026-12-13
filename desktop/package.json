@@ -1,0 +1,68 @@
+{
+  "name": "novrin-store-desktop",
+  "productName": "Novrin Store",
+  "version": "1.0.0",
+  "description": "Install and update Novrin apps on Linux and Windows",
+  "author": "BJTM Technologies",
+  "homepage": "https://efunnuga-bamidele.github.io/novrin-store/",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "web": "node scripts/copy-site.mjs",
+    "start": "npm run web && electron .",
+    "dist:linux": "npm run web && electron-builder --linux AppImage --publish never",
+    "dist:win": "npm run web && electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "org.novrin.store.desktop",
+    "productName": "Novrin Store",
+    "artifactName": "NovrinStore-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "web/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "System",
+      "icon": "build/icon.png",
+      "executableName": "novrin-store",
+      "syncDesktopName": true
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Novrin Store"
+    },
+    "protocols": [
+      {
+        "name": "Novrin Store",
+        "schemes": [
+          "novrin"
+        ]
+      }
+    ],
+    "toolsets": {
+      "appimage": "1.0.3"
+    }
+  },
+  "devDependencies": {
+    "electron": "^39.8.10",
+    "electron-builder": "^26.18.0"
+  },
+  "desktopName": "novrin-store.desktop"
+}

@@ -12,3 +12,6 @@ keystore.properties
 __pycache__/
 .claude/
 android/app/build/
+desktop/node_modules/
+desktop/dist/
+desktop/web/
