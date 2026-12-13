@@ -25,8 +25,15 @@ open_window() {
       setsid flatpak run "$app" --app="$url" >/dev/null 2>&1 & return
     fi
   done
-  for b in google-chrome google-chrome-stable chromium chromium-browser microsoft-edge brave-browser; do
-    if command -v "$b" >/dev/null; then setsid "$b" --app="$url" >/dev/null 2>&1 & return; fi
+  # Its own profile makes it a separate window with its own class, so the taskbar shows the Publisher icon.
+  local profile="${XDG_DATA_HOME:-$HOME/.local/share}/novrin-publisher/browser"
+  for b in google-chrome google-chrome-stable chromium chromium-browser microsoft-edge brave-browser \
+           /usr/lib/google/chrome/chrome /opt/google/chrome/chrome /usr/lib/chromium/chromium /opt/brave.com/brave/brave; do
+    if command -v "$b" >/dev/null; then
+      mkdir -p "$profile"
+      setsid "$b" --app="$url" --class=novrin-publisher --user-data-dir="$profile" --no-first-run \
+        --no-default-browser-check >/dev/null 2>&1 & return
+    fi
   done
   xdg-open "$url" >/dev/null 2>&1 &
 }
