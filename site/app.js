@@ -261,6 +261,7 @@ function installedView() {
     <section class="section"><h2>Settings</h2><div class="panel settings">
       <label class="check"><input type="checkbox" data-setting="autoUpdate" ${DESKTOP.settings.autoUpdate ? "checked" : ""}> Install updates automatically when possible</label>
       <label class="check"><input type="checkbox" data-setting="checkAtLogin" ${DESKTOP.settings.checkAtLogin ? "checked" : ""}> Check for updates when I sign in to this PC</label>
+      <div><button class="btn ghost" data-act="check-updates">Check for updates</button></div>
       <div class="hint">Novrin Store ${esc(DESKTOP.version)} · apps are installed in ${esc(DESKTOP.appsDir)}</div>
     </div></section>`;
 }
@@ -281,6 +282,12 @@ async function desktopAct(act, id) {
   try {
     if (act === "open") return await DESKTOP.open(id);
     if (act === "guide") return await DESKTOP.openGuide(id);
+    if (act === "check-updates") {
+      const res = await DESKTOP.checkUpdates();
+      const fresh = await fetch(new URL("catalog.json", BASE), { cache: "no-cache" });
+      if (fresh.ok) state.catalog = await fresh.json();
+      return toast(res.message);
+    }
     if (act === "update-all") { for (const a of updatesAvailable()) await desktopAct("install", a.id); return; }
     if (act === "uninstall" && !confirm(`Uninstall ${state.catalog.apps.find((a) => a.id === id)?.name}?`)) return;
     const res = act === "self-update" ? await DESKTOP.selfUpdate() : act === "install" ? await DESKTOP.install(id) : await DESKTOP.uninstall(id);

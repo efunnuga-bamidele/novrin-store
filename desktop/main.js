@@ -450,6 +450,11 @@ function registerIpc() {
   handle("novrin:open", (id) => openApp(String(id)));
   handle("novrin:guide", (id) => openGuide(String(id)));
   handle("novrin:self-update", () => selfUpdate());
+  handle("novrin:check-updates", async () => {
+    await checkUpdates();
+    const rel = findApp("novrin-store").releases[PLATFORM];
+    return { message: rel && newer(rel.versionName, app.getVersion()) ? `Novrin Store ${rel.versionName} is available.` : "Everything is up to date." };
+  });
   handle("novrin:set-setting", (key, value) => {
     if (!["autoUpdate", "checkAtLogin"].includes(key)) throw new Error("unknown setting");
     settingsDb.save({ ...settingsDb.get(), [key]: Boolean(value) });
@@ -460,7 +465,10 @@ function registerIpc() {
 
 /* ---------------- start ---------------- */
 
-if (!app.requestSingleInstanceLock()) {
+if (process.argv.includes("--version")) {
+  process.stdout.write(`Novrin Store ${app.getVersion()}\n`);
+  app.exit(0);
+} else if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.setName("Novrin Store");

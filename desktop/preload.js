@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld("novrin", {
   open: (id) => ipcRenderer.invoke("novrin:open", String(id)),
   openGuide: (id) => ipcRenderer.invoke("novrin:guide", String(id)),
   selfUpdate: () => ipcRenderer.invoke("novrin:self-update"),
+  checkUpdates: () => ipcRenderer.invoke("novrin:check-updates"),
   setSetting: (key, value) => ipcRenderer.invoke("novrin:set-setting", String(key), Boolean(value)),
   onProgress: (fn) => ipcRenderer.on("novrin:progress", (_e, p) => fn(p)),
   onInstalledChanged: (fn) => ipcRenderer.on("novrin:installed-changed", () => fn()),
