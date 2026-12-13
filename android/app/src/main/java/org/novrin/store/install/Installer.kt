@@ -30,6 +30,13 @@ sealed interface InstallState {
 }
 
 /** What the store knows about an app on this device. */
+/** The installed version as shown to people, or null when the app isn't on this phone. */
+fun DeviceStatus.installedVersion(): String? = when (this) {
+    is DeviceStatus.UpToDate -> versionName ?: "installed"
+    is DeviceStatus.UpdateAvailable -> installed ?: "older version"
+    else -> null
+}
+
 sealed interface DeviceStatus {
     data object NotAndroid : DeviceStatus
     data object NotInstalled : DeviceStatus

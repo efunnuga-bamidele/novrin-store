@@ -61,6 +61,7 @@ import org.novrin.store.Prefs
 import org.novrin.store.data.StoreApp
 import org.novrin.store.data.platformLabel
 import org.novrin.store.install.DeviceStatus
+import org.novrin.store.install.installedVersion
 import org.novrin.store.install.Installer
 
 private val PagePad = PaddingValues(horizontal = 18.dp)
@@ -173,7 +174,7 @@ private fun FeatureCard(app: StoreApp, vm: StoreViewModel, onClick: () -> Unit) 
 }
 
 @Composable
-fun AppRow(app: StoreApp, vm: StoreViewModel, onClick: () -> Unit) {
+fun AppRow(app: StoreApp, vm: StoreViewModel, showInstalled: Boolean = false, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 18.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -182,7 +183,12 @@ fun AppRow(app: StoreApp, vm: StoreViewModel, onClick: () -> Unit) {
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
             Text(app.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(app.tagline, style = MaterialTheme.typography.bodyMedium, color = Novrin.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            val meta = listOf(app.category, app.versionsLine).filter { it.isNotEmpty() }.joinToString(" · ")
+            val st = if (showInstalled) vm.status(app) else null
+            val meta = when (st) {
+                is DeviceStatus.UpdateAvailable -> "Installed ${st.installedVersion()} · ${st.available} available"
+                is DeviceStatus.UpToDate -> "Installed ${st.installedVersion()}"
+                else -> listOf(app.category, app.versionsLine).filter { it.isNotEmpty() }.joinToString(" · ")
+            }
             Text(meta, style = MaterialTheme.typography.labelSmall, color = Novrin.Dim)
         }
         InstallButton(app, vm, compact = true)
@@ -225,9 +231,16 @@ fun DetailScreen(id: String, vm: StoreViewModel, back: () -> Unit) {
             }
         }
         Box(Modifier.padding(horizontal = 18.dp).fillMaxWidth()) { InstallButton(app, vm, Modifier.fillMaxWidth()) }
-        val st = vm.status(app)
-        if (st is DeviceStatus.UpdateAvailable) Text("Installed: ${st.installed ?: "older version"} → ${st.available}",
-            color = Novrin.Muted, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp))
+        val changed by Installer.installedChanged.collectAsState()
+        val st = remember(app, changed) { vm.status(app) }
+        val installedLine = when (st) {
+            is DeviceStatus.UpdateAvailable -> "Installed on this phone: ${st.installedVersion()} · ${st.available} available"
+            is DeviceStatus.UpToDate -> "Installed on this phone: ${st.installedVersion()} (up to date)"
+            DeviceStatus.NotInstalled -> "Not installed on this phone"
+            DeviceStatus.NotAndroid -> null
+        }
+        if (installedLine != null) Text(installedLine, color = Novrin.Muted, style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp))
         if (app.otherPlatforms.isNotEmpty()) {
             Text("Also available for ${app.otherPlatforms.joinToString { it.replaceFirstChar(Char::uppercase) }} on the Novrin Store website.",
                 color = Novrin.Muted, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp)
@@ -237,6 +250,8 @@ fun DetailScreen(id: String, vm: StoreViewModel, back: () -> Unit) {
         val notes = app.releases.values.firstOrNull { it.releaseNotes.isNotBlank() }?.releaseNotes
         if (notes != null) Panel("What's new") { Text(notes.take(1500), style = MaterialTheme.typography.bodyMedium, color = Novrin.Muted) }
         if (rel != null) Panel("App info") {
+            Info("Installed", st.installedVersion() ?: "Not installed")
+            Info("Latest", rel.versionName.ifEmpty { "—" })
             Info("Package", rel.packageName ?: "—")
             Info("Version code", rel.versionCode?.toString() ?: "—")
             Info("Requires", rel.minSdk?.let { "Android API $it+" } ?: "—")
@@ -287,11 +302,11 @@ fun UpdatesScreen(vm: StoreViewModel, open: (String) -> Unit) {
                 else OutlinedButton(onClick = vm::refresh, enabled = !ui.loading) { Text(if (ui.loading) "Checking…" else "Check now") }
             }
         }
-        items(updates, key = { "u-" + it.id }) { AppRow(it, vm) { open(it.id) } }
+        items(updates, key = { "u-" + it.id }) { AppRow(it, vm, showInstalled = true) { open(it.id) } }
         if (installed.isNotEmpty()) {
             item { HorizontalDivider(Modifier.padding(vertical = 12.dp), color = Novrin.Line) }
             item { SectionTitle("Installed") }
-            items(installed, key = { "i-" + it.id }) { AppRow(it, vm) { open(it.id) } }
+            items(installed, key = { "i-" + it.id }) { AppRow(it, vm, showInstalled = true) { open(it.id) } }
         }
     }
 }
