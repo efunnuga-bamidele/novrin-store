@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-14T06:32:21Z",
+  "generatedAt": "2026-12-14T07:25:43Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -59,6 +59,34 @@
         }
       },
       "updatedAt": "2026-12-13T21:08:35Z"
+    },
+    {
+      "id": "novrin-shield",
+      "name": "Novrin Shield",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "",
+      "description": "",
+      "icon": "icons/novrin-shield.png?v=1797189717",
+      "accent": "#3554d1",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-shield",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "novrin-shield-1.1.0-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.1.0/novrin-shield-1.1.0-1.noarch.rpm",
+          "size": 130695,
+          "versionName": "1.1.0",
+          "releasedAt": "2026-12-14T07:20:59Z",
+          "releaseNotes": "- Novrin Shield for Android (`org.novrin.shield`, Android 10 and later, phone and tablet): a\n  check-up with a score from 0 to 100, like the desktop's security score. It checks the screen\n  lock, the age of the security patch, developer options and USB debugging, apps allowed to\n  install other apps, apps with an accessibility service or device admin rights, apps holding\n  risky permissions (SMS, call log, location in the background; camera and microphone are listed\n  for review) and Private DNS (it offers Quad9, `dns.quad9.net`). Each check explains itself and\n  opens the Android settings page that fixes it; app findings open each app's settings page.\n- What it cannot do: it is not an antivirus. Android does not let an app scan other apps or their\n  files, or run a firewall, so it does neither. It has no internet permission and makes no\n  network connections.\n- An optional notice when the phone joins an open Wi-Fi network, with a tap to Novrin VPN. It\n  needs Android 12 or later and works only where Android reports the network's security type\n  without location access; the app never asks for location. If notifications are refused, the\n  notice's setting has a button to the app's notification settings, and the warning clears when\n  they are on.\n- The signed APK, `novrin-shield-1.1.0.apk`, is attached to the release next to the RPM.\n- Linux: no change; the version follows the Android app.\n\n\nSHA-256:\n\n```\n3b94bd56bfbf2e8ff7f251b856c98022eac33be07cabba74c66c164f69f52bc1  novrin-shield-1.1.0-1.noarch.rpm\n272ab7e6ca8b8421b3d6b4be8b352f4bc9fb7cabb07dfdcb0a8e7e2f1a975118  novrin-shield-1.1.0.apk\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.1.0",
+          "sha256": "3b94bd56bfbf2e8ff7f251b856c98022eac33be07cabba74c66c164f69f52bc1"
+        }
+      },
+      "updatedAt": "2026-12-14T07:20:59Z"
     },
     {
       "id": "aevora-kids",
@@ -259,34 +287,6 @@
         }
       },
       "updatedAt": "2026-12-13T19:33:39Z"
-    },
-    {
-      "id": "novrin-shield",
-      "name": "Novrin Shield",
-      "developer": "BJTM Technologies",
-      "category": "System",
-      "tagline": "",
-      "description": "",
-      "icon": "icons/novrin-shield.png?v=1797189717",
-      "accent": "#3554d1",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-shield",
-      "screenshots": [],
-      "releases": {
-        "linux": {
-          "fileName": "novrin-shield-1.0.1-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.0.1/novrin-shield-1.0.1-1.noarch.rpm",
-          "size": 129121,
-          "versionName": "1.0.1",
-          "releasedAt": "2026-12-13T19:32:11Z",
-          "releaseNotes": "- App icon: a two-tone shield with a check mark (`org.novrin.shield`, SVG and 256 px PNG). The Start\n  menu entry and the dock use it instead of the theme's generic `security-high` glyph; the tray icon is\n  unchanged.",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.0.1",
-          "sha256": "66e46f43167ec52976646f3bdd3bc0eb5ab2e702590b5c3984cce57dae915f84"
-        }
-      },
-      "updatedAt": "2026-12-13T19:32:11Z"
     },
     {
       "id": "aevora-echo",
