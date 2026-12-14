@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-14T17:35:15Z",
+  "generatedAt": "2026-12-14T18:31:26Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -59,6 +59,49 @@
         }
       },
       "updatedAt": "2026-12-13T21:08:35Z"
+    },
+    {
+      "id": "novrin-vpn",
+      "name": "Novrin VPN",
+      "developer": "BJTM Technologies",
+      "category": "Communication",
+      "tagline": "One app for NordVPN and Surfshark on Novrin.",
+      "description": "One app for NordVPN and Surfshark on Novrin. It lives in the system tray as a Plasma widget and opens as a window from the Start menu.\n\nNordVPN: connect to the fastest server or a chosen country, through NordVPN's own app (installed by Novrin; not a dependency of this package).\nSurfshark: Surfshark has no command line on Linux, so import one WireGuard .conf file from your Surfshark account (Manual setup, WireGuard). Its key reaches every Surfshark location, which come from Surfshark's public server list. The private key is never printed.\nOne VPN at a time: connecting one disconnects the other first.\nKill switch: blocks the internet if the VPN drops. For NordVPN it uses NordVPN's own; for Surfshark an nftables table loaded by a small root helper behind polkit, put back at boot before the network starts.\nOpen Wi-Fi: optionally connects the last VPN you used when an open Wi-Fi network comes up, waiting until a hotel or café sign-in page is done (when the kill switch is off).",
+      "icon": "icons/novrin-vpn.png?v=1797187930",
+      "accent": "#3554d1",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-vpn",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "novrin-vpn-1.2.0-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v1.2.0/novrin-vpn-1.2.0-1.noarch.rpm",
+          "size": 136552,
+          "versionName": "1.2.0",
+          "releasedAt": "2026-12-14T18:10:38Z",
+          "releaseNotes": "- **Novrin VPN for Android** (`org.novrin.vpn`, Android 10 and later). Surfshark as a real VPN on\n  the phone: import one WireGuard `.conf` file from your Surfshark account. Its private key is\n  encrypted on the phone and left out of backups. Every location from Surfshark's public server\n  list is there to pick, with search; Connect and Disconnect; \"Reconnect to my last country\"; a\n  Quick Settings tile; and it connects when Android starts it as the always-on VPN. IPv6 is routed\n  into the tunnel too, so it cannot bypass it.\n- **Kill switch**: Android's own Always-on VPN with \"Block connections without VPN\" is the kill\n  switch. The app opens that settings page; an app cannot switch it on by itself.\n- **NordVPN** on Android: only an \"Open NordVPN\" button, because NordVPN has no public interface\n  for other apps to connect with.\n- The signed APK, `novrin-vpn-1.2.0.apk`, is attached to the release next to the RPM.\n- Linux: no change; the version follows the Android app.\n\n\nSHA-256:\n\n```\ne4e489d716b7574e69718ed0b18ada87a7712d0645295b73a77a7551a301dd2f  novrin-vpn-1.2.0-1.noarch.rpm\ncdd244c9d09a1bf427a02ca656d4610a82a1ad5528eae696701043e85902c9b8  novrin-vpn-1.2.0.apk\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v1.2.0",
+          "sha256": "e4e489d716b7574e69718ed0b18ada87a7712d0645295b73a77a7551a301dd2f"
+        },
+        "android": {
+          "fileName": "novrin-vpn-1.2.0.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v1.2.0/novrin-vpn-1.2.0.apk",
+          "size": 36783110,
+          "versionName": "1.2.0",
+          "releasedAt": "2026-12-14T18:10:38Z",
+          "releaseNotes": "- **Novrin VPN for Android** (`org.novrin.vpn`, Android 10 and later). Surfshark as a real VPN on\n  the phone: import one WireGuard `.conf` file from your Surfshark account. Its private key is\n  encrypted on the phone and left out of backups. Every location from Surfshark's public server\n  list is there to pick, with search; Connect and Disconnect; \"Reconnect to my last country\"; a\n  Quick Settings tile; and it connects when Android starts it as the always-on VPN. IPv6 is routed\n  into the tunnel too, so it cannot bypass it.\n- **Kill switch**: Android's own Always-on VPN with \"Block connections without VPN\" is the kill\n  switch. The app opens that settings page; an app cannot switch it on by itself.\n- **NordVPN** on Android: only an \"Open NordVPN\" button, because NordVPN has no public interface\n  for other apps to connect with.\n- The signed APK, `novrin-vpn-1.2.0.apk`, is attached to the release next to the RPM.\n- Linux: no change; the version follows the Android app.\n\n\nSHA-256:\n\n```\ne4e489d716b7574e69718ed0b18ada87a7712d0645295b73a77a7551a301dd2f  novrin-vpn-1.2.0-1.noarch.rpm\ncdd244c9d09a1bf427a02ca656d4610a82a1ad5528eae696701043e85902c9b8  novrin-vpn-1.2.0.apk\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v1.2.0",
+          "sha256": "cdd244c9d09a1bf427a02ca656d4610a82a1ad5528eae696701043e85902c9b8",
+          "packageName": "org.novrin.vpn",
+          "versionCode": 10200,
+          "minSdk": 29,
+          "targetSdk": 35
+        }
+      },
+      "updatedAt": "2026-12-14T18:10:38Z"
     },
     {
       "id": "novrin-shield",
@@ -178,34 +221,6 @@
         }
       },
       "updatedAt": "2026-12-14T00:14:03Z"
-    },
-    {
-      "id": "novrin-vpn",
-      "name": "Novrin VPN",
-      "developer": "BJTM Technologies",
-      "category": "Communication",
-      "tagline": "One app for NordVPN and Surfshark on Novrin.",
-      "description": "One app for NordVPN and Surfshark on Novrin. It lives in the system tray as a Plasma widget and opens as a window from the Start menu.\n\nNordVPN: connect to the fastest server or a chosen country, through NordVPN's own app (installed by Novrin; not a dependency of this package).\nSurfshark: Surfshark has no command line on Linux, so import one WireGuard .conf file from your Surfshark account (Manual setup, WireGuard). Its key reaches every Surfshark location, which come from Surfshark's public server list. The private key is never printed.\nOne VPN at a time: connecting one disconnects the other first.\nKill switch: blocks the internet if the VPN drops. For NordVPN it uses NordVPN's own; for Surfshark an nftables table loaded by a small root helper behind polkit, put back at boot before the network starts.\nOpen Wi-Fi: optionally connects the last VPN you used when an open Wi-Fi network comes up, waiting until a hotel or café sign-in page is done (when the kill switch is off).",
-      "icon": "icons/novrin-vpn.png?v=1797187930",
-      "accent": "#3554d1",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-vpn",
-      "screenshots": [],
-      "releases": {
-        "linux": {
-          "fileName": "novrin-vpn-1.1.0-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v1.1.0/novrin-vpn-1.1.0-1.noarch.rpm",
-          "size": 135237,
-          "versionName": "1.1.0",
-          "releasedAt": "2026-12-13T22:15:15Z",
-          "releaseNotes": "- **Reconnect to my last country.** The widget's main Connect button (and the popup's switch and\n  the tray menu's Connect) now goes back to the country or location you used last, and says so:\n  \"Connect to United Kingdom\". With nothing recorded yet, with the setting off, or after you pick\n  a place in Locations, it connects as before (NordVPN's fastest server, or the place you chose).\n  The button falls back to plain \"Connect\" when the place's name is too long to fit.\n- A new switch in Settings, \"Reconnect to my last country\", on by default.\n- After a NordVPN country connects with the setting on, NordVPN's own auto-connect at start-up is\n  moved to that country, but only when that auto-connect is already turned on: Novrin never turns\n  it on itself, leaves it alone after a \"fastest\" connect, and a failure to change it is only a\n  warning, never a dropped connection.\n- Command line: `novrin-vpn connect last` and `novrin-vpn reconnect-last on|off`; `status` adds\n  `reconnect_last=`, `last_provider=` and `last_label=` (the last place, with spaces). A stored place with\n  characters Novrin cannot use is refused with a clear message.",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v1.1.0",
-          "sha256": "67ad2d6441c21b8a03dc6ce92cb6981919b3bb6601cd4b64787ce39e7d160511"
-        }
-      },
-      "updatedAt": "2026-12-13T22:15:15Z"
     },
     {
       "id": "blockwild",

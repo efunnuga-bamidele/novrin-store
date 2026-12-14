@@ -380,5 +380,15 @@
     "label": null,
     "sha256": "272ab7e6ca8b8421b3d6b4be8b352f4bc9fb7cabb07dfdcb0a8e7e2f1a975118",
     "size": 22906377
+  },
+  "gh:881039451:2026-12-14T18:10:38Z": {
+    "packageName": "org.novrin.vpn",
+    "versionCode": 10200,
+    "versionName": "1.2.0",
+    "minSdk": 29,
+    "targetSdk": 35,
+    "label": null,
+    "sha256": "cdd244c9d09a1bf427a02ca656d4610a82a1ad5528eae696701043e85902c9b8",
+    "size": 36783110
   }
 }

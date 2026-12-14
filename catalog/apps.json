@@ -272,6 +272,12 @@
           "kind": "github",
           "repo": "novrin-vpn",
           "asset": "^novrin\\-vpn\\-.*\\.rpm$"
+        },
+        {
+          "platform": "android",
+          "kind": "github",
+          "repo": "novrin-vpn",
+          "asset": "^novrin\\-vpn\\-.*\\.apk$"
         }
       ]
     },
