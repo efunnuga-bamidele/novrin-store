@@ -410,5 +410,25 @@
     "label": null,
     "sha256": "15b8d089c1ca41c779b08f857478ed377b2720696bc6a96a8c5df8af671629b6",
     "size": 3695327
+  },
+  "gh:881404853:2026-12-14T19:39:48Z": {
+    "packageName": "org.novrin.shield",
+    "versionCode": 10101,
+    "versionName": "1.1.1",
+    "minSdk": 29,
+    "targetSdk": 35,
+    "label": null,
+    "sha256": "14d2f5a24088ea5e3ab504b1565091f187cc389f3a355b262a6e381889fe5ff3",
+    "size": 22906377
+  },
+  "gh:881900081:2026-12-14T21:45:09Z": {
+    "packageName": "app.circuitlab.workbench",
+    "versionCode": 4,
+    "versionName": "1.3",
+    "minSdk": 26,
+    "targetSdk": 32,
+    "label": "Circuit Lab",
+    "sha256": "f4609a935daaeeb3ef7acc9a5ee0521a3d97811ef5efab84eb315af0c18f6eb0",
+    "size": 45796
   }
 }

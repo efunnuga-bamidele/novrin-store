@@ -306,6 +306,26 @@
           "asset": "^novrin\\-shield\\-.*\\.apk$"
         }
       ]
+    },
+    {
+      "id": "circuit-lab",
+      "name": "Circuit Lab",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Build circuits. See electricity in action.",
+      "description": "Circuit Lab is an offline circuit simulator for learning and experimenting on Android. Build a circuit, press Run, and watch current flow, motors turn, lights respond, and measurements change in real time.\n\nExplore 75 components across electrical systems, electronics, power electronics, automation, digital logic, and embedded systems. Start with 19 example circuits, including half-bridge and full-bridge inverters, a modified sine-wave inverter, motor protection, rectifiers, microcontroller controls, PWM servo positioning, and a watchdog monitor.\n\nUse the oscilloscope to compare signals, run DC and AC analysis, and adjust values while the simulation runs. Inject shorts, open circuits, or a locked rotor to see how faults affect the circuit and its protection devices. Save your designs on your device or share them as Circuit Lab files.",
+      "icon": "icons/circuit-lab.png",
+      "accent": "#3554d1",
+      "featured": false,
+      "repo": "circuit-lab",
+      "sources": [
+        {
+          "platform": "android",
+          "kind": "github",
+          "repo": "circuit-lab",
+          "asset": "^CircuitLab\\.apk$"
+        }
+      ]
     }
   ]
 }
