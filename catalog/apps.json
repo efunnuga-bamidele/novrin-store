@@ -292,6 +292,12 @@
           "kind": "github",
           "repo": "novrin-shield",
           "asset": "^novrin\\-shield\\-.*\\.rpm$"
+        },
+        {
+          "platform": "android",
+          "kind": "github",
+          "repo": "novrin-shield",
+          "asset": "^novrin\\-shield\\-.*\\.apk$"
         }
       ]
     }
