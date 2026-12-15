@@ -326,6 +326,26 @@
           "asset": "^CircuitLab\\.apk$"
         }
       ]
+    },
+    {
+      "id": "novrin-memory-guard",
+      "name": "Novrin Memory Guard",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "Steps in before your PC runs out of memory",
+      "description": "Memory Guard watches your PC's memory and steps in before the desktop stalls. When memory gets short it pauses background work such as file indexing and resumes it once things calm down. When memory is nearly full it names the apps using the most, with a button to close one. It keeps a log, so any slowdown can be explained later. For Novrin on the desktop; it never closes anything on its own.",
+      "icon": "icons/novrin-memory-guard.png",
+      "accent": "#3fa9ff",
+      "featured": false,
+      "repo": "novrin-memory-guard",
+      "sources": [
+        {
+          "platform": "linux",
+          "kind": "github",
+          "repo": "novrin-memory-guard",
+          "asset": "^novrin\\-memory\\-guard\\-.*\\.rpm$"
+        }
+      ]
     }
   ]
 }

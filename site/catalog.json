@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-15T06:32:37Z",
+  "generatedAt": "2026-12-15T06:41:20Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -145,6 +145,34 @@
         }
       },
       "updatedAt": "2026-12-15T05:00:06Z"
+    },
+    {
+      "id": "novrin-memory-guard",
+      "name": "Novrin Memory Guard",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "Steps in before your PC runs out of memory",
+      "description": "Memory Guard watches your PC's memory and steps in before the desktop stalls. When memory gets short it pauses background work such as file indexing and resumes it once things calm down. When memory is nearly full it names the apps using the most, with a button to close one. It keeps a log, so any slowdown can be explained later. For Novrin on the desktop; it never closes anything on its own.",
+      "icon": "icons/novrin-memory-guard.png",
+      "accent": "#3fa9ff",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "novrin-memory-guard-1.0.0-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/download/v1.0.0/novrin-memory-guard-1.0.0-1.noarch.rpm",
+          "size": 86068,
+          "versionName": "1.0.0",
+          "releasedAt": "2026-12-15T04:58:27Z",
+          "releaseNotes": "- First release: the memory watchdog (a user service), the `novrin-memory-guard` command with JSON\n  output, and the Memory Guard window.\n\nSHA-256:\n\n```\n7f2e4b7a3bcac599a0d09d99ea1ee19552618bc027fc1edd0e24aae62e0124b1  novrin-memory-guard-1.0.0-1.noarch.rpm\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/tag/v1.0.0",
+          "sha256": "7f2e4b7a3bcac599a0d09d99ea1ee19552618bc027fc1edd0e24aae62e0124b1"
+        }
+      },
+      "updatedAt": "2026-12-15T04:58:27Z"
     },
     {
       "id": "circuit-lab",
