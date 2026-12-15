@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-15T18:19:24Z",
+  "generatedAt": "2026-12-15T20:13:50Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -75,18 +75,18 @@
       "screenshots": [],
       "releases": {
         "linux": {
-          "fileName": "novrin-memory-guard-1.1.0-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/download/v1.1.0/novrin-memory-guard-1.1.0-1.noarch.rpm",
-          "size": 99234,
-          "versionName": "1.1.0",
-          "releasedAt": "2026-12-15T18:10:33Z",
-          "releaseNotes": "- Settings in the window (gear button) and the `settings` command: pause background work on or\n  off, low-memory warnings on or off, muted apps, and a memory budget per app.\n- Budgets warn when an app goes over the amount you set, with a Close button. Nothing is throttled\n  or closed unless you click Close.\n- A warning when an app keeps growing (1.5 GB or more in 30 minutes, now at least 2 GB), the usual\n  sign of a leak, with Close and \"Don't warn about it\".\n- When systemd-oomd closes an app to keep the desktop running, a notification says which and why.\n- The tray icon shows an amber dot while memory is tight or an app is over budget; its tooltip\n  shows free memory. Top apps show growth and budgets.\n- Terminals (Konsole and others) are never offered for closing: closing one ends everything\n  running in it.\n- Fixes: `resume` reports a job it could not resume; errors are plain sentences, never a Python\n  traceback; `status` asks systemd once.\n\n\nSHA-256:\n\n```\n491309ff568750c53f5524ced8ab9cc58d94b0016191acb74c2fb7b3dd57f36c  novrin-memory-guard-1.1.0-1.noarch.rpm\n```",
+          "fileName": "novrin-memory-guard-1.1.1-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/download/v1.1.1/novrin-memory-guard-1.1.1-1.noarch.rpm",
+          "size": 99684,
+          "versionName": "1.1.1",
+          "releasedAt": "2026-12-15T20:13:11Z",
+          "releaseNotes": "- An app with no menu entry is named after the last part of its id: Chromium's web-app windows\n  (`org.chromium.Chromium`) show as \"Chromium\" instead of the raw id.\n- Closing a very small app says \"freeing under 0.1 GB\" instead of \"freeing 0.0 GB\".\n\n\nSHA-256:\n\n```\ne8a9be2c96d1f2e3fb5c0998db0be1e30ac71b5bfa9203317bedc15dd73aa312  novrin-memory-guard-1.1.1-1.noarch.rpm\n```",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/tag/v1.1.0",
-          "sha256": "491309ff568750c53f5524ced8ab9cc58d94b0016191acb74c2fb7b3dd57f36c"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/tag/v1.1.1",
+          "sha256": "e8a9be2c96d1f2e3fb5c0998db0be1e30ac71b5bfa9203317bedc15dd73aa312"
         }
       },
-      "updatedAt": "2026-12-15T18:10:33Z"
+      "updatedAt": "2026-12-15T20:13:11Z"
     },
     {
       "id": "novrin-vpn",
