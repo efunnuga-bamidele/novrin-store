@@ -430,5 +430,25 @@
     "label": "Circuit Lab",
     "sha256": "f4609a935daaeeb3ef7acc9a5ee0521a3d97811ef5efab84eb315af0c18f6eb0",
     "size": 45796
+  },
+  "gh:883449317:2026-12-15T05:22:17Z": {
+    "packageName": "org.novrin.vpn",
+    "versionCode": 10300,
+    "versionName": "1.3.0",
+    "minSdk": 29,
+    "targetSdk": 35,
+    "label": null,
+    "sha256": "1999e12f5c65ac998b614825bd3620690ecc2f2a09094a883deca50d37437f43",
+    "size": 37002934
+  },
+  "gh:883373473:2026-12-15T05:00:06Z": {
+    "packageName": "org.novrin.shield",
+    "versionCode": 10200,
+    "versionName": "1.2.0",
+    "minSdk": 29,
+    "targetSdk": 35,
+    "label": null,
+    "sha256": "bc4bb8f014a319f40c42c00135f1859f9bc69bcdd35ae04395749fbe145c2f23",
+    "size": 23074573
   }
 }
