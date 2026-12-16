@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-15T22:14:43Z",
+  "generatedAt": "2026-12-16T09:53:56Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -61,6 +61,49 @@
       "updatedAt": "2026-12-13T21:08:35Z"
     },
     {
+      "id": "novrin-vpn",
+      "name": "Novrin VPN",
+      "developer": "BJTM Technologies",
+      "category": "Communication",
+      "tagline": "One app for NordVPN and Surfshark on Novrin.",
+      "description": "One app for NordVPN and Surfshark on Novrin. It lives in the system tray as a Plasma widget and opens as a window from the Start menu.\n\nNordVPN: connect to the fastest server or a chosen country, through NordVPN's own app (installed by Novrin; not a dependency of this package).\nSurfshark: Surfshark has no command line on Linux, so import one WireGuard .conf file from your Surfshark account (Manual setup, WireGuard). Its key reaches every Surfshark location, which come from Surfshark's public server list. The private key is never printed.\nOne VPN at a time: connecting one disconnects the other first.\nKill switch: blocks the internet if the VPN drops. For NordVPN it uses NordVPN's own; for Surfshark an nftables table loaded by a small root helper behind polkit, put back at boot before the network starts.\nOpen Wi-Fi: optionally connects the last VPN you used when an open Wi-Fi network comes up, waiting until a hotel or café sign-in page is done (when the kill switch is off).",
+      "icon": "icons/novrin-vpn.png?v=1797187930",
+      "accent": "#3554d1",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-vpn",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "novrin-vpn-2.0.1-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.0.1/novrin-vpn-2.0.1-1.noarch.rpm",
+          "size": 149376,
+          "versionName": "2.0.1",
+          "releasedAt": "2026-12-16T07:25:14Z",
+          "releaseNotes": "- **Add a device** (server PC): when Novrin Server cannot save the device file in your home\n  folder, the app now says so in plain words. Nothing is added, and you can try again.\n\n\nSHA-256:\n\n```\n045d6f30645ddafde21422b4a8be7cc3a1e304dd57fa308a42513134ec7627d9  novrin-vpn-2.0.1-1.noarch.rpm\na8b80a2ddacc58f2cf7354440d820e6bc81fb6a8870a11b56c4ff7a535e179b0  novrin-vpn-2.0.1.apk\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.0.1",
+          "sha256": "045d6f30645ddafde21422b4a8be7cc3a1e304dd57fa308a42513134ec7627d9"
+        },
+        "android": {
+          "fileName": "novrin-vpn-2.0.1.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.0.1/novrin-vpn-2.0.1.apk",
+          "size": 37603166,
+          "versionName": "2.0.1",
+          "releasedAt": "2026-12-16T07:25:14Z",
+          "releaseNotes": "- **Add a device** (server PC): when Novrin Server cannot save the device file in your home\n  folder, the app now says so in plain words. Nothing is added, and you can try again.\n\n\nSHA-256:\n\n```\n045d6f30645ddafde21422b4a8be7cc3a1e304dd57fa308a42513134ec7627d9  novrin-vpn-2.0.1-1.noarch.rpm\na8b80a2ddacc58f2cf7354440d820e6bc81fb6a8870a11b56c4ff7a535e179b0  novrin-vpn-2.0.1.apk\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.0.1",
+          "sha256": "a8b80a2ddacc58f2cf7354440d820e6bc81fb6a8870a11b56c4ff7a535e179b0",
+          "packageName": "org.novrin.vpn",
+          "versionCode": 20001,
+          "minSdk": 29,
+          "targetSdk": 35
+        }
+      },
+      "updatedAt": "2026-12-16T07:25:14Z"
+    },
+    {
       "id": "novrin-memory-guard",
       "name": "Novrin Memory Guard",
       "developer": "BJTM Technologies",
@@ -87,49 +130,6 @@
         }
       },
       "updatedAt": "2026-12-15T22:13:30Z"
-    },
-    {
-      "id": "novrin-vpn",
-      "name": "Novrin VPN",
-      "developer": "BJTM Technologies",
-      "category": "Communication",
-      "tagline": "One app for NordVPN and Surfshark on Novrin.",
-      "description": "One app for NordVPN and Surfshark on Novrin. It lives in the system tray as a Plasma widget and opens as a window from the Start menu.\n\nNordVPN: connect to the fastest server or a chosen country, through NordVPN's own app (installed by Novrin; not a dependency of this package).\nSurfshark: Surfshark has no command line on Linux, so import one WireGuard .conf file from your Surfshark account (Manual setup, WireGuard). Its key reaches every Surfshark location, which come from Surfshark's public server list. The private key is never printed.\nOne VPN at a time: connecting one disconnects the other first.\nKill switch: blocks the internet if the VPN drops. For NordVPN it uses NordVPN's own; for Surfshark an nftables table loaded by a small root helper behind polkit, put back at boot before the network starts.\nOpen Wi-Fi: optionally connects the last VPN you used when an open Wi-Fi network comes up, waiting until a hotel or café sign-in page is done (when the kill switch is off).",
-      "icon": "icons/novrin-vpn.png?v=1797187930",
-      "accent": "#3554d1",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-vpn",
-      "screenshots": [],
-      "releases": {
-        "linux": {
-          "fileName": "novrin-vpn-1.3.0-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v1.3.0/novrin-vpn-1.3.0-1.noarch.rpm",
-          "size": 146881,
-          "versionName": "1.3.0",
-          "releasedAt": "2026-12-15T05:22:17Z",
-          "releaseNotes": "- **New look**, on the desktop and on Android: a deep navy window with glass tiles, a large status\n  card with a globe that turns teal when connected, and a round Connect / Disconnect button with a\n  ring while it connects. The same design as Novrin Shield and Novrin Memory Guard.\n- **Android**:\n  - When Surfshark's server list can't load, the message now says what failed (for example \"Couldn't look up api.surfshark.com\"), with Retry and a Refresh button.\n  - Picking a location selects it, and Connect goes there. While connected, a pick switches to it.\n  - Larger text, TalkBack labels, and touch targets of at least 48 dp.\n  - The status bar no longer overlaps the app.\n  - Tablets show the location list beside the controls.\n- **Desktop**:\n  - Keyboard reach (Tab, Enter, Escape).\n  - A Refresh button.\n  - Locations marks the server actually in use.\n  - \"In use\" follows the provider you used last, when it is ready.\n  - The tray icon is amber, not red, while the kill switch blocks the internet.\n  - Animations pause while the window is minimised.\n  - Settings shows only settings that can be changed.\n\n\nSHA-256:\n\n```\n947c1f5cba820a63d3c355ae1389793442d2f54f80c15ff880f580206ab91bd4  novrin-vpn-1.3.0-1.noarch.rpm\n1999e12f5c65ac998b614825bd3620690ecc2f2a09094a883deca50d37437f43  novrin-vpn-1.3.0.apk\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v1.3.0",
-          "sha256": "947c1f5cba820a63d3c355ae1389793442d2f54f80c15ff880f580206ab91bd4"
-        },
-        "android": {
-          "fileName": "novrin-vpn-1.3.0.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v1.3.0/novrin-vpn-1.3.0.apk",
-          "size": 37002934,
-          "versionName": "1.3.0",
-          "releasedAt": "2026-12-15T05:22:17Z",
-          "releaseNotes": "- **New look**, on the desktop and on Android: a deep navy window with glass tiles, a large status\n  card with a globe that turns teal when connected, and a round Connect / Disconnect button with a\n  ring while it connects. The same design as Novrin Shield and Novrin Memory Guard.\n- **Android**:\n  - When Surfshark's server list can't load, the message now says what failed (for example \"Couldn't look up api.surfshark.com\"), with Retry and a Refresh button.\n  - Picking a location selects it, and Connect goes there. While connected, a pick switches to it.\n  - Larger text, TalkBack labels, and touch targets of at least 48 dp.\n  - The status bar no longer overlaps the app.\n  - Tablets show the location list beside the controls.\n- **Desktop**:\n  - Keyboard reach (Tab, Enter, Escape).\n  - A Refresh button.\n  - Locations marks the server actually in use.\n  - \"In use\" follows the provider you used last, when it is ready.\n  - The tray icon is amber, not red, while the kill switch blocks the internet.\n  - Animations pause while the window is minimised.\n  - Settings shows only settings that can be changed.\n\n\nSHA-256:\n\n```\n947c1f5cba820a63d3c355ae1389793442d2f54f80c15ff880f580206ab91bd4  novrin-vpn-1.3.0-1.noarch.rpm\n1999e12f5c65ac998b614825bd3620690ecc2f2a09094a883deca50d37437f43  novrin-vpn-1.3.0.apk\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v1.3.0",
-          "sha256": "1999e12f5c65ac998b614825bd3620690ecc2f2a09094a883deca50d37437f43",
-          "packageName": "org.novrin.vpn",
-          "versionCode": 10300,
-          "minSdk": 29,
-          "targetSdk": 35
-        }
-      },
-      "updatedAt": "2026-12-15T05:22:17Z"
     },
     {
       "id": "novrin-shield",
