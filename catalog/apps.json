@@ -13,7 +13,7 @@
       "developer": "BJTM Technologies",
       "category": "Tools",
       "tagline": "Every Novrin app, in one place.",
-      "description": "The home of every Novrin app. Browse, install and update apps for Android, Windows, Linux and the web, with one-tap installs and automatic update checks.",
+      "description": "The home of every Novrin app. Browse, install and update apps for Android, Windows, Linux, Mac and the web, with one-tap installs and automatic update checks.",
       "icon": "icons/novrin-store.png",
       "accent": "#7c5cff",
       "featured": false,
@@ -37,6 +37,13 @@
           "kind": "github",
           "repo": "novrin-store",
           "asset": "^NovrinStore-.*-win-.*\\.exe$",
+          "tagPrefix": "desktop-v"
+        },
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-store",
+          "asset": "^NovrinStore-.*-mac-universal\\.dmg$",
           "tagPrefix": "desktop-v"
         }
       ]
@@ -278,6 +285,12 @@
           "kind": "github",
           "repo": "novrin-vpn",
           "asset": "^novrin\\-vpn\\-.*\\.apk$"
+        },
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-vpn",
+          "asset": "^novrin\\-vpn\\-.*\\.dmg$"
         }
       ]
     },
@@ -304,6 +317,12 @@
           "kind": "github",
           "repo": "novrin-shield",
           "asset": "^novrin\\-shield\\-.*\\.apk$"
+        },
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-shield",
+          "asset": "^novrin\\-shield\\-.*\\.dmg$"
         }
       ]
     },
@@ -344,6 +363,12 @@
           "kind": "github",
           "repo": "novrin-memory-guard",
           "asset": "^novrin\\-memory\\-guard\\-.*\\.rpm$"
+        },
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-memory-guard",
+          "asset": "^novrin\\-memory\\-guard\\-.*\\.dmg$"
         }
       ]
     }
