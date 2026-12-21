@@ -1,4 +1,4 @@
-// Novrin Store for desktop (Linux and Windows).
+// Novrin Store for desktop (Linux, Windows and Mac).
 // The window shows the store UI (a copy of site/); this process downloads, verifies, installs and updates apps.
 // The renderer can only name an app id: every URL, file name and checksum comes from the catalog fetched here.
 "use strict";
@@ -11,6 +11,7 @@ const fsp = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
 const { downloadVerified, verifyFile } = require("./download");
+const mac = require("./macos");
 const { pipeline } = require("node:stream/promises");
 
 const SITE_URL = process.env.NOVRIN_SITE_URL || "https://efunnuga-bamidele.github.io/novrin-store/";
@@ -75,9 +76,13 @@ function kindOf(fileName) {
     if (n.endsWith(".zip")) return "zip";
     if (/\.(exe|msi|msix|appx)$/.test(n)) return "installer";
   }
+  if (PLATFORM === "macos") {
+    if (/\.(dmg|zip)$/.test(n)) return "macapp"; // the .app inside goes to ~/Applications/Novrin
+    if (n.endsWith(".pkg")) return "installer";
+  }
   return "file";
 }
-const SILENT_KINDS = new Set(["appimage", "zip"]); // can be updated without the user clicking through anything
+const SILENT_KINDS = new Set(["appimage", "zip", "macapp"]); // can be updated without the user clicking through anything
 const capabilities = (rec) => ({
   version: rec.version,
   kind: rec.kind,
@@ -200,6 +205,30 @@ async function installZip(a, rel, file) {
   return { exec: exe, files };
 }
 
+const macDest = (a) => path.join(APPS_DIR, `${safeName(a.name)}.app`);
+
+/** Before downloading: refuse a Mac install that would overwrite another app's folder or a running copy. */
+async function checkMacTarget(a, prev) {
+  const dest = macDest(a);
+  const other = mac.ownerOf(dest, installedDb.get(), a.id);
+  if (other) {
+    const otherName = catalog?.apps.find((x) => x.id === other)?.name || other;
+    throw new Error(`${a.name} would be installed as ${path.basename(dest)}, which ${otherName} already uses. Uninstall ${otherName} first.`);
+  }
+  for (const p of new Set([dest, prev?.exec].filter(Boolean))) {
+    if (await mac.appIsRunning(p)) throw new Error(`Quit ${a.name} first, then update.`);
+  }
+}
+
+async function installMacApp(a, rel, file, prev) {
+  const dest = macDest(a);
+  await mac.installMacApp(file, dest, undefined, { name: a.name });
+  // The app's name in the store changed since the last install: don't leave the old copy behind
+  // (unless the "old" path is the new copy under another spelling on a case-insensitive disk).
+  if (prev?.kind === "macapp") await mac.removeOldCopy(prev.exec, dest);
+  return { exec: dest, files: [dest] };
+}
+
 async function handOff(a, rel, file, where) {
   // Installers and system packages: keep the file and hand it to the system's own installer.
   const keep = path.join(where, path.basename(rel.fileName));
@@ -219,20 +248,22 @@ async function install(id, { quiet = false } = {}) {
   const rel = a.releases[PLATFORM];
   let tmp;
   try {
-    if (!rel) throw new Error(`${a.name} isn't available for ${PLATFORM === "windows" ? "Windows" : "Linux"}.`);
+    if (!rel) throw new Error(`${a.name} isn't available for ${{ windows: "Windows", macos: "Mac" }[PLATFORM] || "Linux"}.`);
     if (rel.installGuide) throw new Error(`${a.name} needs a few setup steps. Use "How to install".`);
     const kind = kindOf(rel.fileName);
+    if (kind === "macapp") await checkMacTarget(a, installedDb.get()[id]);
     progress(id, "Starting…");
     tmp = tempPath(rel.fileName);
     const sha = await download(id, rel, tmp);
     progress(id, "Installing…");
     let out;
+    const prev = installedDb.get()[id];
     if (kind === "appimage") out = await installAppImage(a, rel, tmp);
     else if (kind === "zip") out = await installZip(a, rel, tmp);
+    else if (kind === "macapp") out = await installMacApp(a, rel, tmp, prev);
     else if (kind === "installer") out = await handOff(a, rel, tmp, path.join(app.getPath("downloads"), "Novrin"));
     else out = await handOff(a, rel, tmp, path.join(app.getPath("downloads"), "Novrin"));
     const db = installedDb.get();
-    const prev = db[id];
     db[id] = { version: rel.versionName, kind, exec: out.exec, files: out.files, sha256: sha, fileName: rel.fileName, installedAt: new Date().toISOString() };
     installedDb.save(db);
     win?.webContents.send("novrin:installed-changed");
@@ -241,7 +272,7 @@ async function install(id, { quiet = false } = {}) {
       ? `${a.name}: the installer has opened. Finish it there. (Saved in ${path.dirname(out.handedOff)})`
       : `${a.name} ${verb} ${rel.versionName}`.replace(" installed:", " is installed,") + (prev ? "" : " version " + rel.versionName);
     if (quiet) notify(`${a.name} updated`, `Now on version ${rel.versionName}.`);
-    return { message: out.handedOff ? message : prev ? `${a.name} updated to ${rel.versionName}.` : `${a.name} is installed. Find it in your app menu.` };
+    return { message: out.handedOff ? message : prev ? `${a.name} updated to ${rel.versionName}.` : `${a.name} is installed. ${PLATFORM === "macos" ? "Find it with Spotlight or in Launchpad." : "Find it in your app menu."}` };
   } finally {
     busy.delete(id);
     progress(id, "", { done: true });
@@ -270,6 +301,7 @@ async function uninstall(id) {
 async function openApp(id) {
   const rec = installedDb.get()[id];
   if (!rec?.exec || !fs.existsSync(rec.exec)) throw new Error("Couldn't find the installed app. Try reinstalling it.");
+  if (rec.kind === "macapp") return void await mac.openMacApp(rec.exec);
   const child = spawn(rec.exec, [], { detached: true, stdio: "ignore", cwd: path.dirname(rec.exec) });
   child.on("error", () => {});
   child.unref();
@@ -307,6 +339,21 @@ async function selfUpdate() {
   } else if (PLATFORM === "windows" && /\.exe$/i.test(rel.fileName)) {
     spawn(tmp, ["/S", "--force-run"], { detached: true, stdio: "ignore" }).unref();
     setTimeout(() => app.quit(), 500);
+  } else if (PLATFORM === "macos" && app.isPackaged && kindOf(rel.fileName) === "macapp") {
+    // This process runs from inside the bundle, so the swap happens after it has quit (see macos.js).
+    const bundle = path.resolve(process.execPath, "..", "..", "..");
+    if (!bundle.endsWith(".app") || bundle.includes("/AppTranslocation/") || bundle.startsWith("/Volumes/")) {
+      throw new Error("Move Novrin Store to your Applications folder, open it from there, and try again.");
+    }
+    progress("novrin-store", "Installing…");
+    let staged, staging;
+    try {
+      ({ staging, app: staged } = await mac.stageSelfUpdate(tmp, bundle));
+    } finally {
+      await fsp.rm(path.dirname(tmp), { recursive: true, force: true });
+    }
+    mac.scheduleSwap(process.pid, bundle, staged, staging);
+    app.exit(0);
   } else {
     throw new Error("This copy of Novrin Store can't replace itself. Download the new version from the website.");
   }
@@ -335,6 +382,8 @@ async function checkUpdates() {
   const manual = [];
   for (const p of pending) {
     if (auto && SILENT_KINDS.has(p.rec.kind) && kindOf(p.rel.fileName) === p.rec.kind) {
+      // A Mac app in use isn't replaced under it: leave the update for the next check.
+      if (p.rec.kind === "macapp" && await mac.appIsRunning(p.rec.exec).catch(() => true)) continue;
       try { await install(p.a.id, { quiet: true }); continue; } catch { /* fall through to a notification */ }
     }
     manual.push(p);
@@ -354,6 +403,9 @@ function applyLoginItem() {
   const on = settingsDb.get().checkAtLogin;
   if (PLATFORM === "windows") {
     app.setLoginItemSettings({ openAtLogin: on, args: ["--background"] });
+  } else if (PLATFORM === "macos" && app.isPackaged) {
+    // macOS starts login items without arguments; wasOpenedAtLogin tells the store to start in the background.
+    app.setLoginItemSettings({ openAtLogin: on });
   } else if (PLATFORM === "linux" && process.env.APPIMAGE) {
     const f = path.join(HOME, ".config", "autostart", "novrin-store.desktop");
     if (on) {
@@ -468,6 +520,13 @@ if (process.argv.includes("--version")) {
     if (argv.includes("--background")) return;
     showWindow(deepLink(argv));
   });
+  // On a Mac, novrin:// links and Dock clicks arrive as events, not as a second start.
+  let pendingLink = "";
+  app.on("open-url", (e, url) => {
+    e.preventDefault();
+    if (app.isReady()) showWindow(deepLink([url])); else pendingLink = deepLink([url]);
+  });
+  app.on("activate", () => { if (app.isReady()) showWindow(); });
 
   app.whenReady().then(async () => {
     installedDb = jsonStore("installed.json", {});
@@ -475,11 +534,11 @@ if (process.argv.includes("--version")) {
     registerIpc();
     integrateLinux();
     applyLoginItem();
-    if (BACKGROUND) {
+    if (BACKGROUND || (PLATFORM === "macos" && !pendingLink && app.getLoginItemSettings().wasOpenedAtLogin)) {
       try { await checkUpdates(); } catch { /* offline: try next time */ }
       if (!win) setTimeout(() => { if (!win && busy.size === 0) app.quit(); }, 15000);
     } else {
-      showWindow(deepLink(process.argv));
+      showWindow(pendingLink || deepLink(process.argv));
       setTimeout(() => checkUpdates().catch(() => {}), 5000);
     }
     setInterval(() => checkUpdates().catch(() => {}), CHECK_EVERY_MS);

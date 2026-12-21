@@ -1,4 +1,4 @@
-# Builds Novrin Store for desktop (Linux AppImage + Windows installer) and attaches both to a
+# Builds Novrin Store for desktop (Linux AppImage, Windows installer, Mac .dmg/.zip) and attaches them to a
 # 'desktop-vX.Y.Z' release. The version comes from desktop/package.json; tag to match it:
 #   git tag desktop-v1.0.0 && git push origin desktop-v1.0.0
 name: Desktop store
@@ -22,6 +22,9 @@ jobs:
           - os: windows-latest
             script: dist:win
             file: "*.exe"
+          - os: macos-latest
+            script: dist:mac
+            file: "*-mac-universal.dmg dist/*-mac-universal.zip"
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -49,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Novrin Store for desktop ${TAG#desktop-v}" \
-            --notes "Novrin Store for Linux and Windows. Install it once; it installs and updates Novrin apps on your PC." || true
+            --notes "Novrin Store for Linux, Windows and Mac. Install it once; it installs and updates Novrin apps on your PC." || true
           gh release upload "$TAG" dist/${{ matrix.file }} --clobber
 
   refresh-store:
