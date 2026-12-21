@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-21T22:26:17Z",
+  "generatedAt": "2026-12-21T22:44:17Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -12,7 +12,7 @@
       "developer": "BJTM Technologies",
       "category": "Tools",
       "tagline": "Every Novrin app, in one place.",
-      "description": "The home of every Novrin app. Browse, install and update apps for Android, Windows, Linux and the web, with one-tap installs and automatic update checks.",
+      "description": "The home of every Novrin app. Browse, install and update apps for Android, Windows, Linux, Mac and the web, with one-tap installs and automatic update checks.",
       "icon": "icons/novrin-store.png",
       "accent": "#7c5cff",
       "featured": false,
@@ -56,6 +56,17 @@
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.0.8",
           "sha256": "05dc5678fbc77491681f710bf2803e37858b095df439400dbd55543530b2a2fb"
+        },
+        "macos": {
+          "fileName": "NovrinStore-1.0.8-mac-universal.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/desktop-v1.0.8/NovrinStore-1.0.8-mac-universal.dmg",
+          "size": 207230148,
+          "versionName": "1.0.8",
+          "releasedAt": "2026-12-21T22:22:51Z",
+          "releaseNotes": "Novrin Store for Linux, Windows and Mac. Install it once; it installs and updates Novrin apps on your PC.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.0.8",
+          "sha256": "a98c5cf1eb16f3d901a6e9104eee9eeca6edcffec9c8d425fd3f45c2d55ecd6b"
         }
       },
       "updatedAt": "2026-12-21T22:22:51Z"
@@ -75,18 +86,137 @@
       "screenshots": [],
       "releases": {
         "linux": {
-          "fileName": "novrin-memory-guard-1.1.3-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/download/v1.1.3/novrin-memory-guard-1.1.3-1.noarch.rpm",
-          "size": 102558,
-          "versionName": "1.1.3",
-          "releasedAt": "2026-12-18T17:35:28Z",
-          "releaseNotes": "- Opening Memory Guard (the window or the panel popup) shows the dashboard straight away: a fresh\n  check-up's six tiles and their actions, without the step-by-step playback. The intro page shows\n  only if the check-up cannot run. The Check again button still plays the steps.\n- The tiles' pictures show again: the image paths were resolved from the tile's own folder, so the\n  six pictures were never found.\n- The rail's shade and edge line are drawn behind the rail, not inside it (a Column cannot place an\n  anchored child, and Qt warned each time the window opened).\n\n\nSHA-256:\n\n```\nf53f11db21486ddd638d52858e94e8a8519542c7325baaa2714ead3d28935123  novrin-memory-guard-1.1.3-1.noarch.rpm\n```",
+          "fileName": "novrin-memory-guard-1.2.0-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/download/v1.2.0/novrin-memory-guard-1.2.0-1.noarch.rpm",
+          "size": 103479,
+          "versionName": "1.2.0",
+          "releasedAt": "2026-12-21T22:43:44Z",
+          "releaseNotes": "- Memory Guard for Mac: a menu-bar app (Electron, Apple Silicon and Intel .dmg files) that watches\n  macOS's own memory pressure level plus free memory and swap. Five tiles: memory, apps, swap, safety\n  and history.\n- It lists the apps using the most memory, grouped by app, with Quit after you confirm. It never\n  quits anything by itself, never offers terminals or system apps, and never touches other users'\n  processes.\n- Warnings for low memory, growing apps and per-app budgets, each with Mute. The log is kept in\n  `~/Library/Application Support/Novrin Memory Guard/`.\n- Unlike the Linux version, it does not pause background work (macOS has no safe equivalent for a\n  normal app), says \"Quit\" instead of \"Close\", and uses the macOS pressure level instead of PSI.\n- The app is signed ad hoc, so macOS asks you to open it once from Privacy & Security.\n- The Mac window moves like the Linux widget: a check-up that lights each tile in turn, an animated memory gauge, moving app bars and a 7-day memory graph.\n\n\nSHA-256:\n\n```\n8b2c4af220f3f8365f1e4e0a2687320dc1d259efaa0a15aee586cd359687314d  novrin-memory-guard-1.2.0-1.noarch.rpm\n26c37720ebbab3b5c51249ed909aa1ce620ad94b46cc6650ac61b4f0b718217c  novrin-memory-guard-1.2.0-universal.dmg\n```",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/tag/v1.1.3",
-          "sha256": "f53f11db21486ddd638d52858e94e8a8519542c7325baaa2714ead3d28935123"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/tag/v1.2.0",
+          "sha256": "8b2c4af220f3f8365f1e4e0a2687320dc1d259efaa0a15aee586cd359687314d"
+        },
+        "macos": {
+          "fileName": "novrin-memory-guard-1.2.0-universal.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/download/v1.2.0/novrin-memory-guard-1.2.0-universal.dmg",
+          "size": 224349633,
+          "versionName": "1.2.0",
+          "releasedAt": "2026-12-21T22:43:44Z",
+          "releaseNotes": "- Memory Guard for Mac: a menu-bar app (Electron, Apple Silicon and Intel .dmg files) that watches\n  macOS's own memory pressure level plus free memory and swap. Five tiles: memory, apps, swap, safety\n  and history.\n- It lists the apps using the most memory, grouped by app, with Quit after you confirm. It never\n  quits anything by itself, never offers terminals or system apps, and never touches other users'\n  processes.\n- Warnings for low memory, growing apps and per-app budgets, each with Mute. The log is kept in\n  `~/Library/Application Support/Novrin Memory Guard/`.\n- Unlike the Linux version, it does not pause background work (macOS has no safe equivalent for a\n  normal app), says \"Quit\" instead of \"Close\", and uses the macOS pressure level instead of PSI.\n- The app is signed ad hoc, so macOS asks you to open it once from Privacy & Security.\n- The Mac window moves like the Linux widget: a check-up that lights each tile in turn, an animated memory gauge, moving app bars and a 7-day memory graph.\n\n\nSHA-256:\n\n```\n8b2c4af220f3f8365f1e4e0a2687320dc1d259efaa0a15aee586cd359687314d  novrin-memory-guard-1.2.0-1.noarch.rpm\n26c37720ebbab3b5c51249ed909aa1ce620ad94b46cc6650ac61b4f0b718217c  novrin-memory-guard-1.2.0-universal.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/tag/v1.2.0",
+          "sha256": "26c37720ebbab3b5c51249ed909aa1ce620ad94b46cc6650ac61b4f0b718217c"
         }
       },
-      "updatedAt": "2026-12-18T17:35:28Z"
+      "updatedAt": "2026-12-21T22:43:44Z"
+    },
+    {
+      "id": "novrin-vpn",
+      "name": "Novrin VPN",
+      "developer": "BJTM Technologies",
+      "category": "Communication",
+      "tagline": "One app for NordVPN and Surfshark on Novrin.",
+      "description": "One app for NordVPN and Surfshark on Novrin. It lives in the system tray as a Plasma widget and opens as a window from the Start menu.\n\nNordVPN: connect to the fastest server or a chosen country, through NordVPN's own app (installed by Novrin; not a dependency of this package).\nSurfshark: Surfshark has no command line on Linux, so import one WireGuard .conf file from your Surfshark account (Manual setup, WireGuard). Its key reaches every Surfshark location, which come from Surfshark's public server list. The private key is never printed.\nOne VPN at a time: connecting one disconnects the other first.\nKill switch: blocks the internet if the VPN drops. For NordVPN it uses NordVPN's own; for Surfshark an nftables table loaded by a small root helper behind polkit, put back at boot before the network starts.\nOpen Wi-Fi: optionally connects the last VPN you used when an open Wi-Fi network comes up, waiting until a hotel or café sign-in page is done (when the kill switch is off).",
+      "icon": "icons/novrin-vpn.png?v=1797187930",
+      "accent": "#3554d1",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-vpn",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "novrin-vpn-2.1.0-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.1.0/novrin-vpn-2.1.0-1.noarch.rpm",
+          "size": 150606,
+          "versionName": "2.1.0",
+          "releasedAt": "2026-12-21T22:43:26Z",
+          "releaseNotes": "- **New**: Novrin VPN for Mac (Apple Silicon), from the Novrin Store or the release's `.dmg`.\n  - Lives in the menu bar and opens as a window. Import your server's `.conf` (file picker or\n    drag it onto the window); the profile is encrypted with a key in your Keychain and the\n    private key is never shown.\n  - Connect, Disconnect and \"Reconnect to my last profile\". The WireGuard tools are bundled; connecting\n    and kill-switch changes ask for your administrator password.\n  - **Kill switch** with macOS's pf firewall: only the tunnel, your server and the local network\n    get through, no DNS leaves the Mac outside the tunnel, and it stays on after a restart until\n    you turn it off.\n  - Not on Mac: \"Add a device\" (acting as the server) and connecting on open Wi-Fi. After a\n    network change, disconnect and connect again. Quitting the app leaves a connected tunnel up.\n  - The first open needs Open Anyway in System Settings, Privacy & Security.\n- The Mac window moves like the Linux app: turning globe, ripples and a progress ring while it connects.\n- The administrator helper runs from a root-owned copy in /Library/Application Support/Novrin VPN, with a clean environment; a kill switch that can't take effect at startup stays set and shows a warning with Try again.\n\n\nSHA-256:\n\n```\n6ccc123d801653106fc3b2db2a850909418b8ef98e4b51bd8e65aeb8cdea6c48  novrin-vpn-2.1.0-1.noarch.rpm\n2f5b5dcf102a895e71ba982a622376b37fb3987e4dfb49779e354875abaec6d5  novrin-vpn-2.1.0.apk\nff808e012b6212f75fa0ac7d467e3a0fde7d18e9395f246738df60e3e2f8bc5a  novrin-vpn-2.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.1.0",
+          "sha256": "6ccc123d801653106fc3b2db2a850909418b8ef98e4b51bd8e65aeb8cdea6c48"
+        },
+        "android": {
+          "fileName": "novrin-vpn-2.1.0.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.1.0/novrin-vpn-2.1.0.apk",
+          "size": 37603166,
+          "versionName": "2.1.0",
+          "releasedAt": "2026-12-21T22:43:26Z",
+          "releaseNotes": "- **New**: Novrin VPN for Mac (Apple Silicon), from the Novrin Store or the release's `.dmg`.\n  - Lives in the menu bar and opens as a window. Import your server's `.conf` (file picker or\n    drag it onto the window); the profile is encrypted with a key in your Keychain and the\n    private key is never shown.\n  - Connect, Disconnect and \"Reconnect to my last profile\". The WireGuard tools are bundled; connecting\n    and kill-switch changes ask for your administrator password.\n  - **Kill switch** with macOS's pf firewall: only the tunnel, your server and the local network\n    get through, no DNS leaves the Mac outside the tunnel, and it stays on after a restart until\n    you turn it off.\n  - Not on Mac: \"Add a device\" (acting as the server) and connecting on open Wi-Fi. After a\n    network change, disconnect and connect again. Quitting the app leaves a connected tunnel up.\n  - The first open needs Open Anyway in System Settings, Privacy & Security.\n- The Mac window moves like the Linux app: turning globe, ripples and a progress ring while it connects.\n- The administrator helper runs from a root-owned copy in /Library/Application Support/Novrin VPN, with a clean environment; a kill switch that can't take effect at startup stays set and shows a warning with Try again.\n\n\nSHA-256:\n\n```\n6ccc123d801653106fc3b2db2a850909418b8ef98e4b51bd8e65aeb8cdea6c48  novrin-vpn-2.1.0-1.noarch.rpm\n2f5b5dcf102a895e71ba982a622376b37fb3987e4dfb49779e354875abaec6d5  novrin-vpn-2.1.0.apk\nff808e012b6212f75fa0ac7d467e3a0fde7d18e9395f246738df60e3e2f8bc5a  novrin-vpn-2.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.1.0",
+          "sha256": "2f5b5dcf102a895e71ba982a622376b37fb3987e4dfb49779e354875abaec6d5",
+          "packageName": "org.novrin.vpn",
+          "versionCode": 20100,
+          "minSdk": 29,
+          "targetSdk": 35
+        },
+        "macos": {
+          "fileName": "novrin-vpn-2.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.1.0/novrin-vpn-2.1.0-arm64.dmg",
+          "size": 114335158,
+          "versionName": "2.1.0",
+          "releasedAt": "2026-12-21T22:43:26Z",
+          "releaseNotes": "- **New**: Novrin VPN for Mac (Apple Silicon), from the Novrin Store or the release's `.dmg`.\n  - Lives in the menu bar and opens as a window. Import your server's `.conf` (file picker or\n    drag it onto the window); the profile is encrypted with a key in your Keychain and the\n    private key is never shown.\n  - Connect, Disconnect and \"Reconnect to my last profile\". The WireGuard tools are bundled; connecting\n    and kill-switch changes ask for your administrator password.\n  - **Kill switch** with macOS's pf firewall: only the tunnel, your server and the local network\n    get through, no DNS leaves the Mac outside the tunnel, and it stays on after a restart until\n    you turn it off.\n  - Not on Mac: \"Add a device\" (acting as the server) and connecting on open Wi-Fi. After a\n    network change, disconnect and connect again. Quitting the app leaves a connected tunnel up.\n  - The first open needs Open Anyway in System Settings, Privacy & Security.\n- The Mac window moves like the Linux app: turning globe, ripples and a progress ring while it connects.\n- The administrator helper runs from a root-owned copy in /Library/Application Support/Novrin VPN, with a clean environment; a kill switch that can't take effect at startup stays set and shows a warning with Try again.\n\n\nSHA-256:\n\n```\n6ccc123d801653106fc3b2db2a850909418b8ef98e4b51bd8e65aeb8cdea6c48  novrin-vpn-2.1.0-1.noarch.rpm\n2f5b5dcf102a895e71ba982a622376b37fb3987e4dfb49779e354875abaec6d5  novrin-vpn-2.1.0.apk\nff808e012b6212f75fa0ac7d467e3a0fde7d18e9395f246738df60e3e2f8bc5a  novrin-vpn-2.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.1.0",
+          "sha256": "ff808e012b6212f75fa0ac7d467e3a0fde7d18e9395f246738df60e3e2f8bc5a"
+        }
+      },
+      "updatedAt": "2026-12-21T22:43:26Z"
+    },
+    {
+      "id": "novrin-shield",
+      "name": "Novrin Shield",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "",
+      "description": "",
+      "icon": "icons/novrin-shield.png?v=1797189717",
+      "accent": "#3554d1",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-shield",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "novrin-shield-1.3.0-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.3.0/novrin-shield-1.3.0-1.noarch.rpm",
+          "size": 150504,
+          "versionName": "1.3.0",
+          "releasedAt": "2026-12-21T22:27:04Z",
+          "releaseNotes": "- **Mac**: a menu-bar app (Electron, Apple Silicon and Intel) with the security score, ClamAV scans with quarantine, firewall and stealth switches, and encrypted DNS through a Quad9 profile. Built as a `.dmg` by the release workflow and tested in CI. There is no USB protection on Mac.\n- The Mac window moves like the Linux widget: a check-up that lights each area in turn, a score ring that counts up and animated switches.\n\n\nSHA-256:\n\n```\n7d85290a36e4f85fda110e5d343fffcb83bf2d9a925ddc0b1ba2c3952d1e8b48  novrin-shield-1.3.0-1.noarch.rpm\nf15fdf40d8dfa1032cf457bac6352ef1b19ad40c20429fe43621ea603e058bcc  novrin-shield-1.3.0.apk\nd5ea0a86f64aa31f6b1cb81ee4a4d8448aed6f646554ee16341f82f640cc20b4  novrin-shield-1.3.0-universal.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.3.0",
+          "sha256": "7d85290a36e4f85fda110e5d343fffcb83bf2d9a925ddc0b1ba2c3952d1e8b48"
+        },
+        "android": {
+          "fileName": "novrin-shield-1.3.0.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.3.0/novrin-shield-1.3.0.apk",
+          "size": 23074573,
+          "versionName": "1.3.0",
+          "releasedAt": "2026-12-21T22:27:04Z",
+          "releaseNotes": "- **Mac**: a menu-bar app (Electron, Apple Silicon and Intel) with the security score, ClamAV scans with quarantine, firewall and stealth switches, and encrypted DNS through a Quad9 profile. Built as a `.dmg` by the release workflow and tested in CI. There is no USB protection on Mac.\n- The Mac window moves like the Linux widget: a check-up that lights each area in turn, a score ring that counts up and animated switches.\n\n\nSHA-256:\n\n```\n7d85290a36e4f85fda110e5d343fffcb83bf2d9a925ddc0b1ba2c3952d1e8b48  novrin-shield-1.3.0-1.noarch.rpm\nf15fdf40d8dfa1032cf457bac6352ef1b19ad40c20429fe43621ea603e058bcc  novrin-shield-1.3.0.apk\nd5ea0a86f64aa31f6b1cb81ee4a4d8448aed6f646554ee16341f82f640cc20b4  novrin-shield-1.3.0-universal.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.3.0",
+          "sha256": "f15fdf40d8dfa1032cf457bac6352ef1b19ad40c20429fe43621ea603e058bcc",
+          "packageName": "org.novrin.shield",
+          "versionCode": 10300,
+          "minSdk": 29,
+          "targetSdk": 35
+        },
+        "macos": {
+          "fileName": "novrin-shield-1.3.0-universal.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.3.0/novrin-shield-1.3.0-universal.dmg",
+          "size": 206578294,
+          "versionName": "1.3.0",
+          "releasedAt": "2026-12-21T22:27:04Z",
+          "releaseNotes": "- **Mac**: a menu-bar app (Electron, Apple Silicon and Intel) with the security score, ClamAV scans with quarantine, firewall and stealth switches, and encrypted DNS through a Quad9 profile. Built as a `.dmg` by the release workflow and tested in CI. There is no USB protection on Mac.\n- The Mac window moves like the Linux widget: a check-up that lights each area in turn, a score ring that counts up and animated switches.\n\n\nSHA-256:\n\n```\n7d85290a36e4f85fda110e5d343fffcb83bf2d9a925ddc0b1ba2c3952d1e8b48  novrin-shield-1.3.0-1.noarch.rpm\nf15fdf40d8dfa1032cf457bac6352ef1b19ad40c20429fe43621ea603e058bcc  novrin-shield-1.3.0.apk\nd5ea0a86f64aa31f6b1cb81ee4a4d8448aed6f646554ee16341f82f640cc20b4  novrin-shield-1.3.0-universal.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.3.0",
+          "sha256": "d5ea0a86f64aa31f6b1cb81ee4a4d8448aed6f646554ee16341f82f640cc20b4"
+        }
+      },
+      "updatedAt": "2026-12-21T22:27:04Z"
     },
     {
       "id": "aevora-kids",
@@ -163,92 +293,6 @@
         }
       },
       "updatedAt": "2026-12-16T22:28:04Z"
-    },
-    {
-      "id": "novrin-vpn",
-      "name": "Novrin VPN",
-      "developer": "BJTM Technologies",
-      "category": "Communication",
-      "tagline": "One app for NordVPN and Surfshark on Novrin.",
-      "description": "One app for NordVPN and Surfshark on Novrin. It lives in the system tray as a Plasma widget and opens as a window from the Start menu.\n\nNordVPN: connect to the fastest server or a chosen country, through NordVPN's own app (installed by Novrin; not a dependency of this package).\nSurfshark: Surfshark has no command line on Linux, so import one WireGuard .conf file from your Surfshark account (Manual setup, WireGuard). Its key reaches every Surfshark location, which come from Surfshark's public server list. The private key is never printed.\nOne VPN at a time: connecting one disconnects the other first.\nKill switch: blocks the internet if the VPN drops. For NordVPN it uses NordVPN's own; for Surfshark an nftables table loaded by a small root helper behind polkit, put back at boot before the network starts.\nOpen Wi-Fi: optionally connects the last VPN you used when an open Wi-Fi network comes up, waiting until a hotel or café sign-in page is done (when the kill switch is off).",
-      "icon": "icons/novrin-vpn.png?v=1797187930",
-      "accent": "#3554d1",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-vpn",
-      "screenshots": [],
-      "releases": {
-        "linux": {
-          "fileName": "novrin-vpn-2.0.1-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.0.1/novrin-vpn-2.0.1-1.noarch.rpm",
-          "size": 149376,
-          "versionName": "2.0.1",
-          "releasedAt": "2026-12-16T07:25:14Z",
-          "releaseNotes": "- **Add a device** (server PC): when Novrin Server cannot save the device file in your home\n  folder, the app now says so in plain words. Nothing is added, and you can try again.\n\n\nSHA-256:\n\n```\n045d6f30645ddafde21422b4a8be7cc3a1e304dd57fa308a42513134ec7627d9  novrin-vpn-2.0.1-1.noarch.rpm\na8b80a2ddacc58f2cf7354440d820e6bc81fb6a8870a11b56c4ff7a535e179b0  novrin-vpn-2.0.1.apk\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.0.1",
-          "sha256": "045d6f30645ddafde21422b4a8be7cc3a1e304dd57fa308a42513134ec7627d9"
-        },
-        "android": {
-          "fileName": "novrin-vpn-2.0.1.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.0.1/novrin-vpn-2.0.1.apk",
-          "size": 37603166,
-          "versionName": "2.0.1",
-          "releasedAt": "2026-12-16T07:25:14Z",
-          "releaseNotes": "- **Add a device** (server PC): when Novrin Server cannot save the device file in your home\n  folder, the app now says so in plain words. Nothing is added, and you can try again.\n\n\nSHA-256:\n\n```\n045d6f30645ddafde21422b4a8be7cc3a1e304dd57fa308a42513134ec7627d9  novrin-vpn-2.0.1-1.noarch.rpm\na8b80a2ddacc58f2cf7354440d820e6bc81fb6a8870a11b56c4ff7a535e179b0  novrin-vpn-2.0.1.apk\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.0.1",
-          "sha256": "a8b80a2ddacc58f2cf7354440d820e6bc81fb6a8870a11b56c4ff7a535e179b0",
-          "packageName": "org.novrin.vpn",
-          "versionCode": 20001,
-          "minSdk": 29,
-          "targetSdk": 35
-        }
-      },
-      "updatedAt": "2026-12-16T07:25:14Z"
-    },
-    {
-      "id": "novrin-shield",
-      "name": "Novrin Shield",
-      "developer": "BJTM Technologies",
-      "category": "System",
-      "tagline": "",
-      "description": "",
-      "icon": "icons/novrin-shield.png?v=1797189717",
-      "accent": "#3554d1",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-shield",
-      "screenshots": [],
-      "releases": {
-        "linux": {
-          "fileName": "novrin-shield-1.2.0-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.2.0/novrin-shield-1.2.0-1.noarch.rpm",
-          "size": 149558,
-          "versionName": "1.2.0",
-          "releasedAt": "2026-12-15T05:00:06Z",
-          "releaseNotes": "- **New look** on the desktop and on Android, the same design as Novrin VPN and Novrin Memory Guard.\n  - A deep navy window with glass tiles.\n  - A **check-up**: the active check grows into a large card (on the desktop a 2×2 tile that moves to each check in turn), finished checks show their result, and the rest wait their turn.\n  - A **score ring** with the grade when it is done. Results that need attention are amber, results that could not be checked are grey, and none are red.\n  - Click or tap a result for what was found, why it matters, and the button to fix it.\n- **Desktop**:\n  - Settings (scans, firewall, encrypted DNS, USB devices) move into one sheet, with every control kept.\n  - A compact tray popup with the score and a Check button.\n  - Keyboard reach.\n  - Plain wording throughout.\n  - A check that never answers is shown as \"Couldn't be checked\" after 15 seconds, instead of waiting for good.\n- **Android**:\n  - The app opens on a Check button instead of starting at once. Stop keeps your last report.\n  - The open Wi-Fi notice lives in Settings, and a line on the main screen warns when notifications are off.\n  - Larger text, TalkBack labels and announcements, and touch targets of at least 48 dp.\n  - Tablets show the details beside the list.\n  - The status bar no longer overlaps the app.\n\n\nSHA-256:\n\n```\nef037d7f3717418653084e29b21c26bb5e1e11c557a5c2ad9ca54c166274057b  novrin-shield-1.2.0-1.noarch.rpm\nbc4bb8f014a319f40c42c00135f1859f9bc69bcdd35ae04395749fbe145c2f23  novrin-shield-1.2.0.apk\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.2.0",
-          "sha256": "ef037d7f3717418653084e29b21c26bb5e1e11c557a5c2ad9ca54c166274057b"
-        },
-        "android": {
-          "fileName": "novrin-shield-1.2.0.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.2.0/novrin-shield-1.2.0.apk",
-          "size": 23074573,
-          "versionName": "1.2.0",
-          "releasedAt": "2026-12-15T05:00:06Z",
-          "releaseNotes": "- **New look** on the desktop and on Android, the same design as Novrin VPN and Novrin Memory Guard.\n  - A deep navy window with glass tiles.\n  - A **check-up**: the active check grows into a large card (on the desktop a 2×2 tile that moves to each check in turn), finished checks show their result, and the rest wait their turn.\n  - A **score ring** with the grade when it is done. Results that need attention are amber, results that could not be checked are grey, and none are red.\n  - Click or tap a result for what was found, why it matters, and the button to fix it.\n- **Desktop**:\n  - Settings (scans, firewall, encrypted DNS, USB devices) move into one sheet, with every control kept.\n  - A compact tray popup with the score and a Check button.\n  - Keyboard reach.\n  - Plain wording throughout.\n  - A check that never answers is shown as \"Couldn't be checked\" after 15 seconds, instead of waiting for good.\n- **Android**:\n  - The app opens on a Check button instead of starting at once. Stop keeps your last report.\n  - The open Wi-Fi notice lives in Settings, and a line on the main screen warns when notifications are off.\n  - Larger text, TalkBack labels and announcements, and touch targets of at least 48 dp.\n  - Tablets show the details beside the list.\n  - The status bar no longer overlaps the app.\n\n\nSHA-256:\n\n```\nef037d7f3717418653084e29b21c26bb5e1e11c557a5c2ad9ca54c166274057b  novrin-shield-1.2.0-1.noarch.rpm\nbc4bb8f014a319f40c42c00135f1859f9bc69bcdd35ae04395749fbe145c2f23  novrin-shield-1.2.0.apk\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.2.0",
-          "sha256": "bc4bb8f014a319f40c42c00135f1859f9bc69bcdd35ae04395749fbe145c2f23",
-          "packageName": "org.novrin.shield",
-          "versionCode": 10200,
-          "minSdk": 29,
-          "targetSdk": 35
-        }
-      },
-      "updatedAt": "2026-12-15T05:00:06Z"
     },
     {
       "id": "circuit-lab",
