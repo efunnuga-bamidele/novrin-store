@@ -179,14 +179,15 @@ python3 tools/novrin_store.py link-release https://github.com/OWNER/REPO/release
 
 The Publisher opens in its own app window (`publisher/electron`, using the Electron that `npm install` in
 `desktop/` provides), so it has its own icon and name in the taskbar. Without that, it opens in a browser window.
-## Novrin Store for PC (Linux and Windows)
+## Novrin Store for PC (Linux, Windows and Mac)
 
 `desktop/` is the store app for computers. It shows the same store as the website, but **Install**, **Open**, **Update** and **Uninstall** work directly:
 
 - **Linux:** AppImages go to `~/Applications/Novrin/` with an app-menu entry and icon. `.deb`/`.rpm` files open in your software installer.
 - **Windows:** `.zip` apps are unpacked to `%LOCALAPPDATA%\Programs\Novrin\` with a Start-menu shortcut. `.exe`/`.msi` installers are downloaded and opened.
+- **Mac:** the `.app` inside a `.dmg` (or a `.zip`) goes to `~/Applications/Novrin/`, where Spotlight and Launchpad find it. `.pkg` installers are downloaded and opened. No admin password is needed.
 - Every download is checked against the catalog's size (and SHA-256 when listed) before installing.
-- It checks for updates at sign-in and every 6 hours. Updates that need no clicks (AppImage, zip) install automatically; others show a notification. It updates itself the same way.
+- It checks for updates at sign-in and every 6 hours. Updates that need no clicks (AppImage, zip, Mac .dmg/.zip) install automatically; others show a notification. It updates itself the same way.
 
 **Releasing a new version:** raise `version` in `desktop/package.json`, commit, then tag it:
 
@@ -194,7 +195,9 @@ The Publisher opens in its own app window (`publisher/electron`, using the Elect
 git tag desktop-v1.0.1 && git push origin desktop-v1.0.1
 ```
 
-GitHub builds the Linux AppImage and the Windows installer (`.github/workflows/desktop.yml`), attaches them to the release, and refreshes the store. To try it locally: `cd desktop && npm install && npm start`.
+GitHub builds the Linux AppImage, the Windows installer and the Mac `.dmg`/`.zip` for Apple silicon (`arm64`) and Intel (`x64`) (`.github/workflows/desktop.yml`), attaches them to the release, and refreshes the store. To try it locally: `cd desktop && npm install && npm start` (`npm run dist:mac` builds the Mac files into `desktop/dist/`).
+
+**First open on a Mac:** the Mac build isn't signed with an Apple Developer ID, so the first time you open Novrin Store macOS says it's from an unidentified developer. Right-click (or Control-click) the app → **Open** → **Open**, once. On newer macOS, where that isn't offered, open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. Apps the store installs afterwards open without this warning.
 
 ### Apps that need setup steps
 

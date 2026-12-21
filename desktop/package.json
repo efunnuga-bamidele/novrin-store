@@ -2,7 +2,7 @@
   "name": "novrin-store-desktop",
   "productName": "Novrin Store",
   "version": "1.0.7",
-  "description": "Install and update Novrin apps on Linux and Windows",
+  "description": "Install and update Novrin apps on Linux, Windows and Mac",
   "author": "BJTM Technologies",
   "homepage": "https://efunnuga-bamidele.github.io/novrin-store/",
   "license": "UNLICENSED",
@@ -13,6 +13,7 @@
     "start": "npm run web && electron .",
     "dist:linux": "npm run web && electron-builder --linux AppImage --publish never",
     "dist:win": "npm run web && electron-builder --win nsis --x64 --publish never",
+    "dist:mac": "npm run web && electron-builder --mac --publish never",
     "test": "node --test test/*.test.js"
   },
   "build": {
@@ -23,6 +24,7 @@
       "main.js",
       "preload.js",
       "download.js",
+      "macos.js",
       "web/**",
       "build/icon.png",
       "package.json"
@@ -42,6 +44,15 @@
       "target": "nsis",
       "icon": "build/icon.png",
       "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] },
+        { "target": "zip", "arch": ["arm64", "x64"] }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.utilities",
+      "identity": null
     },
     "nsis": {
       "oneClick": true,

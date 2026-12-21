@@ -11,7 +11,7 @@ const DL_ICON = '<svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.6-3.6L18 10l-6 
 
 const state = { catalog: null, category: "All", query: "", installed: {}, busy: {} };
 const $ = (s) => document.querySelector(s);
-// Set by the Novrin Store desktop app (Linux/Windows). On the website it is undefined and nothing below changes.
+// Set by the Novrin Store desktop app (Linux/Windows/Mac). On the website it is undefined and nothing below changes.
 const DESKTOP = window.novrin || null;
 const BASE = DESKTOP ? DESKTOP.siteUrl : location.href;
 
@@ -342,7 +342,7 @@ function helpView() {
     </ol>
     <p>Android always asks the user to allow at least one app to install apps from outside Google Play. Only device-owner or system apps can skip that step entirely. Novrin Store keeps it to a single, one-time approval.</p>
     <h3>On Windows, Linux and macOS</h3>
-    <p>The easiest way is <a href="#/app/novrin-store"><b>Novrin Store for PC</b></a>: install it once and it installs, opens and updates every app for you, checking for updates when you sign in. On Linux it puts apps in your app menu; on Windows it adds them to the Start menu (apps with their own installer open that installer).</p>
+    <p>The easiest way is <a href="#/app/novrin-store"><b>Novrin Store for PC</b></a>: install it once and it installs, opens and updates every app for you, checking for updates when you sign in. On Linux it puts apps in your app menu; on Windows it adds them to the Start menu; on a Mac it puts them in Applications › Novrin in your home folder (apps with their own installer open that installer).</p>
     <p>You can also download a file from an app's page. Linux AppImages need to be made executable once (<code>chmod +x</code>, or right-click → Properties → “Allow executing”).</p>
     <h3>Where files come from</h3>
     <p>Builds are served from GitHub Releases or Google Drive. Every Android build lists its SHA-256 fingerprint, and the store app checks it before installing.</p>
