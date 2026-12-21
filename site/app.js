@@ -14,6 +14,9 @@ const $ = (s) => document.querySelector(s);
 // Set by the Novrin Store desktop app (Linux/Windows/Mac). On the website it is undefined and nothing below changes.
 const DESKTOP = window.novrin || null;
 const BASE = DESKTOP ? DESKTOP.siteUrl : location.href;
+// Timings and curves (motion.js). Motion is decoration: with motion.js missing the page still works.
+const MOTION = window.motion || null;
+const calm = () => !MOTION || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -224,13 +227,28 @@ function isNewer(latest, current) {
 function updatesAvailable() {
   return shelf().filter((a) => state.installed[a.id] && isNewer(a.releases[DESKTOP.platform]?.versionName, state.installed[a.id].version));
 }
-function desktopActions(app) {
+const TICK = '<svg viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg>';
+/** The bar's share for a progress label: the percentage when given; full while installing. */
+function shareOf(label) {
+  const p = MOTION ? MOTION.progressOf(label) : null;
+  return p ?? (/^Installing/.test(label || "") ? 1 : 0);
+}
+/** An install/update in progress: a pill that fills as the download goes, then a tick when done. */
+function progressPill(b) {
+  if (b.done) {
+    const delay = MOTION ? MOTION.elapsedDelay(b.at, Date.now()) : "0ms";
+    return `<span class="btn prog complete" style="--p:1"><span class="fill"></span><span class="lbl"><span class="tick" style="animation-delay:${delay}">${TICK}</span>Done</span></span>`;
+  }
+  const p = shareOf(b.label);
+  return `<span class="btn prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p * 100)}" style="--p:${p}"><span class="fill"></span><span class="lbl">${esc(b.label)}</span></span>`;
+}
+function desktopActions(app, settle) {
   const r = app.releases[DESKTOP.platform];
   const inst = state.installed[app.id];
   const busy = state.busy[app.id];
   const id = esc(app.id);
   let html;
-  if (busy) html = `<span class="btn disabled">${esc(busy.label)}</span>`;
+  if (busy) html = progressPill(busy);
   else if (!r) {
     const where = Object.keys(app.releases).map((p) => PLATFORMS[p]?.label).filter(Boolean).join(", ");
     html = `<span class="btn disabled">${where ? `For ${esc(where)}` : "Coming soon"}</span>`;
@@ -243,7 +261,7 @@ function desktopActions(app) {
       + (inst.canOpen ? `<button class="btn ${upd ? "ghost" : ""}" data-act="open" data-id="${id}">Open</button>` : (upd ? "" : `<span class="btn disabled">Installed</span>`))
       + (inst.canUninstall ? `<button class="btn ghost" data-act="uninstall" data-id="${id}">Uninstall</button>` : "");
   }
-  return `<span class="desk-actions" data-actions-for="${id}">${html}</span>`;
+  return `<span class="desk-actions${settle ? " settle" : ""}" data-actions-for="${id}">${html}</span>`;
 }
 function selfUpdateBanner() {
   if (!DESKTOP) return "";
@@ -251,7 +269,7 @@ function selfUpdateBanner() {
   if (!r || !isNewer(r.versionName, DESKTOP.version)) return "";
   const busy = state.busy["novrin-store"];
   return `<div class="banner"><div><b>Novrin Store ${esc(r.versionName)} is available</b><span>You have ${esc(DESKTOP.version)}.</span></div>
-    ${busy ? `<span class="btn disabled">${esc(busy.label)}</span>` : `<button class="btn" data-act="self-update">Update now</button>`}</div>`;
+    ${busy ? progressPill(busy) : `<button class="btn" data-act="self-update">Update now</button>`}</div>`;
 }
 function installedView() {
   const mine = shelf().filter((a) => state.installed[a.id]);
@@ -287,7 +305,10 @@ function toast(msg, isError) {
   t.className = `toast ${isError ? "err" : ""}`;
   t.textContent = msg;
   document.body.appendChild(t);
-  setTimeout(() => t.remove(), isError ? 9000 : 4000);
+  setTimeout(() => {
+    t.classList.add("out");
+    setTimeout(() => t.remove(), MOTION ? MOTION.TIMING.toastOut.ms : 0);
+  }, isError ? 9000 : 4000);
 }
 async function desktopAct(act, id) {
   try {
@@ -310,14 +331,43 @@ async function desktopAct(act, id) {
     render(true);
   }
 }
+/** Redraw one app's buttons. A running bar is updated in place, so it eases to the new share. */
+function swapActions(id, settle) {
+  const app = state.catalog.apps.find((a) => a.id === id);
+  if (!app) return;
+  const b = state.busy[id];
+  document.querySelectorAll(`[data-actions-for="${CSS.escape(id)}"]`).forEach((el) => {
+    const pill = el.querySelector(".prog:not(.complete)");
+    if (pill && b && !b.done) {
+      const p = shareOf(b.label);
+      pill.style.setProperty("--p", p);
+      pill.setAttribute("aria-valuenow", Math.round(p * 100));
+      pill.querySelector(".lbl").textContent = b.label;
+    } else if (pill && b?.done) {
+      pill.classList.add("complete");
+      pill.removeAttribute("role");
+      pill.style.setProperty("--p", 1);
+      pill.querySelector(".lbl").innerHTML = `<span class="tick">${TICK}</span>Done`;
+    } else {
+      el.outerHTML = desktopActions(app, settle && !calm());
+    }
+  });
+}
 function initDesktop() {
   document.documentElement.classList.add("desktop");
-  DESKTOP.onProgress((p) => {
-    if (p.done) delete state.busy[p.id]; else state.busy[p.id] = p;
-    document.querySelectorAll(`[data-actions-for="${CSS.escape(p.id)}"]`).forEach((el) => {
+  DESKTOP.onProgress(async (p) => {
+    if (p.done) {
+      if (!state.busy[p.id]) return;
+      // "done" also ends a failed run, so the tick shows only when the new version is in place.
+      state.installed = await DESKTOP.installed();
       const app = state.catalog.apps.find((a) => a.id === p.id);
-      if (app) el.outerHTML = desktopActions(app);
-    });
+      const want = app?.releases[DESKTOP.platform]?.versionName;
+      if (want && state.installed[p.id]?.version === want) {
+        state.busy[p.id] = { done: true, at: Date.now() };
+        setTimeout(() => { delete state.busy[p.id]; swapActions(p.id, true); }, MOTION ? MOTION.TIMING.doneHold.ms : 0);
+      } else delete state.busy[p.id];
+    } else state.busy[p.id] = p;
+    swapActions(p.id, false);
     if (p.id === "novrin-store") render(true);
   });
   DESKTOP.onInstalledChanged(async () => { state.installed = await DESKTOP.installed(); render(true); });
@@ -356,6 +406,38 @@ function helpView() {
 
 /* ---------- router ---------- */
 
+/** Cards and panels rise in one after another on a fresh page; a redraw in place (keepScroll) stays still. */
+const ENTERING = ".feature, .tile, .listing, .inst-row, .panel, .promo, .banner, .detail-head > div, .section > h2, .help";
+let lastRoute = null;
+function animateIn(view, route, keepScroll) {
+  if (keepScroll || calm()) { view.classList.remove("in", "page"); lastRoute = route; return; }
+  view.querySelectorAll(ENTERING).forEach((el, i) => el.style.setProperty("--i", Math.min(i, MOTION.STAGGER_CAP)));
+  view.classList.add("in");
+  if (lastRoute !== null && route !== lastRoute) {
+    view.classList.remove("page");
+    void view.offsetWidth; // restart the page animation
+    view.classList.add("page");
+  }
+  lastRoute = route;
+}
+/** A category or search change: cards that stay slide to their new place (FLIP), new ones rise in. */
+function renderFiltered() {
+  const view = $("#view");
+  const key = (el) => el.getAttribute("href");
+  const before = new Map();
+  if (!calm()) view.querySelectorAll(".grid .listing").forEach((el) => { if (!before.has(key(el))) before.set(key(el), el.getBoundingClientRect()); });
+  render();
+  if (!before.size) return;
+  const easing = MOTION.cssEasing(MOTION.TIMING.flip.ease);
+  const seen = new Set();
+  const kept = [...view.querySelectorAll(".grid .listing")].filter((el) => before.has(key(el)) && !seen.has(key(el)) && seen.add(key(el)));
+  kept.forEach((el) => { el.dataset.kept = ""; }); // first, so their entrance doesn't skew the measurement
+  kept.forEach((el) => {
+    const { dx, dy } = MOTION.flipFrom(before.get(key(el)), el.getBoundingClientRect());
+    if (dx || dy) el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: MOTION.TIMING.flip.ms, easing });
+  });
+}
+
 function render(keepScroll) {
   const h = location.hash.replace(/^#\/?/, "");
   const view = $("#view");
@@ -377,6 +459,7 @@ function render(keepScroll) {
     tabs();
     view.innerHTML = homeView();
   }
+  animateIn(view, h, keepScroll);
   if (keepScroll) window.scrollTo(0, y);
 }
 
@@ -430,11 +513,11 @@ async function init() {
     if (!b) return;
     state.category = b.dataset.cat;
     if (location.hash.startsWith("#/app") || location.hash === "#/help" || location.hash === "#/installed") location.hash = "#/";
-    render();
+    renderFiltered();
   });
   $("#q").addEventListener("input", (e) => {
     state.query = e.target.value;
-    if (location.hash.startsWith("#/app") || location.hash === "#/help" || location.hash === "#/installed") location.hash = "#/"; else render();
+    if (location.hash.startsWith("#/app") || location.hash === "#/help" || location.hash === "#/installed") location.hash = "#/"; else renderFiltered();
   });
   window.addEventListener("hashchange", render);
   render();
