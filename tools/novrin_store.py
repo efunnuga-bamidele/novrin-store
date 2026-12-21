@@ -50,10 +50,12 @@ PLATFORM_BY_EXT = [
     (re.compile(r"\.(exe|msi|msix|appx)$", re.I), "windows"),
     (re.compile(r"\.(appimage|deb|rpm|flatpak)$", re.I), "linux"),
     (re.compile(r"\.(dmg|pkg)$", re.I), "macos"),
-    # Before the Windows rule: "darwin" contains "win".
-    (re.compile(r"(?<![a-z])(mac(os)?|osx|darwin)(?![a-z]).*\.zip$", re.I), "macos"),
-    (re.compile(r"win(dows)?.*\.zip$", re.I), "windows"),
+    (re.compile(r"win(dows)?.*\.zip$", re.I), "windows"),  # after MAC_ZIP in platform_of: "darwin" contains "win"
 ]
+# A .zip is a Mac build when its name has one of these words and none of WIN_WORD ("tool-win64-mac.zip" is ambiguous).
+MAC_WORD = re.compile(r"(?<![a-z])(mac(os)?|osx|darwin|universal)(?![a-z])", re.I)
+WIN_WORD = re.compile(r"(?<![a-z])win(dows|32|64)?(?![a-z])", re.I)
+_warned = set()
 SKIP_ASSET = re.compile(r"(sha256|checksums?|\.txt$|\.json$|\.ps1$|\.sig$|\.idsig$|\.asc$)", re.I)
 
 
@@ -130,6 +132,14 @@ def download(url, dest, token=None):
 def platform_of(name):
     if SKIP_ASSET.search(name):
         return None
+    if name.lower().endswith(".zip") and MAC_WORD.search(name):
+        if not WIN_WORD.search(name):
+            return "macos"
+        if name not in _warned:
+            _warned.add(name)
+            print(f"warning: skipped {name}: its name says both Mac and Windows. Rename it (e.g. -mac- or -win-) "
+                  f"or publish it with --platform.", file=sys.stderr)
+        return None
     for rx, plat in PLATFORM_BY_EXT:
         if rx.search(name):
             return plat
@@ -154,6 +164,21 @@ def describe_apk(path):
     return info
 
 
+MAC_ARCH_WORD = re.compile(r"(?<![a-z0-9])(universal|arm64|aarch64|x64|x86[_-]64|intel)(?![a-z0-9])", re.I)
+
+
+def mac_rank(name):
+    """The catalog holds one Mac file per app: universal before arm64 before Intel, then .dmg before .zip."""
+    n = name.lower()
+    arch = 0 if "universal" in n else 1 if re.search(r"arm64|aarch64", n) else 2
+    return arch, {".dmg": 0, ".zip": 1}.get(n[n.rfind("."):], 2)
+
+
+def same_mac_build(cands):
+    """True when the files differ only in architecture and .dmg/.zip, i.e. they are one app."""
+    return len({MAC_ARCH_WORD.sub("", c["name"].lower()).rsplit(".", 1)[0] for c in cands}) == 1
+
+
 def pick_asset(rel, src, shared):
     """The file in this release for the listing's platform, or None if the release has none for it.
     A repo with one app follows renames: when the release has a single file for the platform, it is used
@@ -162,6 +187,8 @@ def pick_asset(rel, src, shared):
     cands = [a for a in rel.get("assets", []) if platform_of(a["name"]) == src["platform"]]
     rx = re.compile(src.get("asset", "."), re.I)
     named = [a for a in cands if rx.search(a["name"])]
+    if src["platform"] == "macos":
+        named.sort(key=lambda a: mac_rank(a["name"]))
     if named:
         return named[0]
     if shared or not cands:
@@ -456,6 +483,11 @@ def link_release(args):
             by_plat[plat] = cands[0]
             continue
         scored = sorted(((sum(w in c["name"].lower() for w in words), c) for c in cands), key=lambda t: -t[0])
+        top = [c for s, c in scored if s == scored[0][0]]
+        if plat == "macos" and len(top) > 1 and same_mac_build(top):
+            # One Mac app in several builds (universal/arm64/x64, .dmg/.zip): the catalog holds one of them.
+            by_plat[plat] = min(top, key=lambda c: mac_rank(c["name"]))
+            continue
         if scored[0][0] == 0 or scored[0][0] == scored[1][0]:
             raise StoreError(
                 f"Release {rel['tag_name']} has several {plat} files ({', '.join(c['name'] for c in cands)}) and none "

@@ -1,5 +1,6 @@
 """Tests for publishing renamed builds and editing listings. Run: python3 -m unittest tools/test_novrin_store.py"""
 import argparse
+import io
 import json
 import sys
 import tempfile
@@ -11,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import novrin_store as ns  # noqa: E402
 
 
-class StoreTest(unittest.TestCase):
+class StoreFixture(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         d = Path(self.tmp.name)
@@ -43,6 +44,8 @@ class StoreTest(unittest.TestCase):
     def catalog_showing(self, file_name):
         return {"apps": [{"id": "chat", "releases": {"linux": {"fileName": file_name}}}]}
 
+
+class StoreTest(StoreFixture):
     def test_renamed_file_updates_the_accepted_name(self):
         with mock.patch.object(ns, "build", return_value=self.catalog_showing(self.file.name)):
             self.publish()
@@ -111,8 +114,8 @@ class PlatformTest(unittest.TestCase):
     """Mac builds (as electron-builder names them) are listed as macOS, not Windows or nothing."""
 
     def test_mac_files(self):
-        for name in ("NovrinStore-1.0.8-mac-arm64.dmg", "NovrinStore-1.0.8-mac-x64.zip", "NovrinVPN-macOS-1.0.zip",
-                     "Tool-1.0-darwin-arm64.zip", "App-osx.zip", "Installer.pkg"):
+        for name in ("NovrinStore-1.0.8-mac-universal.dmg", "NovrinStore-1.0.8-mac-universal.zip", "NovrinVPN-macOS-1.0.zip",
+                     "Tool-1.0-darwin-arm64.zip", "App-osx.zip", "Installer.pkg", "Tool-1.0-universal.zip"):
             self.assertEqual(ns.platform_of(name), "macos", name)
 
     def test_other_files_are_unchanged(self):
@@ -121,11 +124,44 @@ class PlatformTest(unittest.TestCase):
                            ("NovrinStore-1.0.7-linux-x86_64.AppImage", "linux")):
             self.assertEqual(ns.platform_of(name), plat, name)
 
+    def test_a_zip_naming_both_mac_and_windows_is_skipped_with_a_warning(self):
+        for name in ("tool-win64-mac.zip", "App-1.0-windows-macos.zip"):
+            with mock.patch("sys.stderr", new_callable=io.StringIO) as err:
+                self.assertIsNone(ns.platform_of(name), name)
+            self.assertIn(f"skipped {name}", err.getvalue())
+
     def test_a_mac_release_is_followed_by_its_asset_pattern(self):
-        src = {"platform": "macos", "kind": "github", "repo": "novrin-store", "asset": "^NovrinStore-.*-mac-arm64\\.dmg$"}
-        r = rel("desktop-v1.0.8", "NovrinStore-1.0.8-mac-arm64.dmg", "NovrinStore-1.0.8-mac-x64.dmg",
-                "NovrinStore-1.0.8-mac-arm64.zip", "NovrinStore-1.0.8-win-x64.exe")
-        self.assertEqual(ns.pick_asset(r, src, shared=False)["name"], "NovrinStore-1.0.8-mac-arm64.dmg")
+        src = {"platform": "macos", "kind": "github", "repo": "novrin-store",
+               "asset": ns.asset_pattern("NovrinStore-1.0.8-mac-universal.dmg")}
+        r = rel("desktop-v1.0.9", "NovrinStore-1.0.9-mac-arm64.dmg", "NovrinStore-1.0.9-mac-universal.zip",
+                "NovrinStore-1.0.9-mac-universal.dmg", "NovrinStore-1.0.9-win-x64.exe")
+        self.assertEqual(ns.pick_asset(r, src, shared=False)["name"], "NovrinStore-1.0.9-mac-universal.dmg")
+
+
+class LinkMacReleaseTest(StoreFixture):
+    """Linking a release with several builds of one Mac app keeps one Mac file instead of failing the whole link."""
+
+    def link(self, *names):
+        r = rel("v1.0.9", *names)
+        with mock.patch.object(ns, "gh_api", return_value=r), mock.patch.object(ns, "github_token", return_value=None), \
+                mock.patch.object(ns, "build"), mock.patch("sys.stdout", new_callable=io.StringIO) as out:
+            ns.link_release(argparse.Namespace(url="https://github.com/me/aevora-chat/releases/tag/v1.0.9", app="chat",
+                                               version=None, notes=None, deploy=False, force=True))
+        return {s["platform"]: s for s in json.loads(self.apps.read_text())["apps"][0]["sources"]}, out.getvalue()
+
+    def test_universal_is_preferred_then_dmg(self):
+        srcs, out = self.link("AevoraChat-1.0.9-mac-arm64.zip", "AevoraChat-1.0.9-mac-universal.zip",
+                              "AevoraChat-1.0.9-mac-universal.dmg", "AevoraChat-1.0.9-x86_64.AppImage")
+        self.assertIn("linked macos: aevora-chat release v1.0.9 / AevoraChat-1.0.9-mac-universal.dmg", out)
+        self.assertIn("linux", srcs)
+
+    def test_without_universal_arm64_is_preferred(self):
+        _, out = self.link("AevoraChat-1.0.9-mac-x64.dmg", "AevoraChat-1.0.9-mac-arm64.dmg")
+        self.assertIn("/ AevoraChat-1.0.9-mac-arm64.dmg", out)
+
+    def test_two_different_mac_apps_are_still_refused(self):
+        with self.assertRaisesRegex(ns.StoreError, "several macos files"):
+            self.link("Alpha-1.0.9-mac-universal.dmg", "Beta-1.0.9-mac-universal.dmg")
 
 
 if __name__ == "__main__":

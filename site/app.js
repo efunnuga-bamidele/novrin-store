@@ -135,11 +135,16 @@ function homeView() {
     <section class="section"><h2>All apps<small>${apps.length} apps</small></h2><div class="grid">${apps.map(listing).join("")}</div></section>`;
 }
 
+// A Mac app can come as a .dmg, .zip or .pkg; say which.
+function fileKind(p, r) {
+  return p === "macos" ? (/\.(\w+)$/.exec(r.fileName || "")?.[1] || PLATFORMS.macos.ext).toUpperCase() : PLATFORMS[p].ext;
+}
+
 function downloadRow(app, p, r) {
   const isWeb = p === "web";
   const sub = isWeb ? "Runs in your browser" : [r.versionName && `v${r.versionName}`, fmtSize(r.size)].filter(Boolean).map(esc).join(" · ");
   const guide = r.installGuide ? `<span>Needs setup: <a href="${esc(safeUrl(r.installGuide))}" target="_blank" rel="noopener">read the guide</a></span>` : "";
-  return `<div class="dl"><div class="pi">${platSvg(p)}</div><div class="t"><b>${PLATFORMS[p].label}${isWeb ? "" : " · " + PLATFORMS[p].ext}</b><span title="${esc(r.fileName || "")}">${sub}</span>${guide}</div>
+  return `<div class="dl"><div class="pi">${platSvg(p)}</div><div class="t"><b>${PLATFORMS[p].label}${isWeb ? "" : " · " + esc(fileKind(p, r))}</b><span title="${esc(r.fileName || "")}">${sub}</span>${guide}</div>
     <a class="btn ghost" href="${esc(safeUrl(r.url))}" ${isWeb ? 'target="_blank" rel="noopener"' : "rel=\"noopener\""}>${isWeb ? "Open" : DL_ICON + "Download"}</a></div>`;
 }
 
