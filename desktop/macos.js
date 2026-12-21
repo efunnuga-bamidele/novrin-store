@@ -60,10 +60,98 @@ async function stageMacApp(file, dir, run = runTool) {
   }
 }
 
-/** Installs the .app from file as dest (e.g. ~/Applications/Novrin/Name.app), replacing any older copy. */
-async function installMacApp(file, dest, run = runTool) {
-  const { staging, app } = await stageMacApp(file, path.dirname(dest), run);
+const ARCH_NAMES = { arm64: "Apple Silicon", x86_64: "Intel" };
+
+/** Reads one key from the bundle's Info.plist. */
+async function plistValue(appPath, key, run) {
+  return String(await run("plutil", ["-extract", key, "raw", "-o", "-", path.join(appPath, "Contents", "Info.plist")])).trim();
+}
+
+/**
+ * Refuses a bundle this Mac can't run (its main executable lacks this Mac's architecture) or, when bundleId is
+ * given, a bundle that isn't that app. arch is Node's process.arch; an x64 copy under Rosetta asks for x86_64.
+ */
+async function checkMacApp(appPath, { name, arch = process.arch, bundleId } = {}, run = runTool) {
+  const label = name || path.basename(appPath, ".app");
+  if (bundleId) {
+    const id = await plistValue(appPath, "CFBundleIdentifier", run).catch(() => "");
+    if (id !== bundleId) throw new Error(`The download isn't ${label} (it is ${id || "an unknown app"}).`);
+  }
+  const exe = path.join(appPath, "Contents", "MacOS", await plistValue(appPath, "CFBundleExecutable", run));
+  const archs = String(await run("lipo", ["-archs", exe])).trim().split(/\s+/).filter(Boolean);
+  // lipo can name variants (arm64e, x86_64h); group them by family.
+  const families = [...new Set(archs.map((x) => (x.startsWith("arm64") ? "arm64" : x.startsWith("x86_64") ? "x86_64" : x)))];
+  if (families.includes(arch === "arm64" ? "arm64" : "x86_64")) return archs;
+  const only = families.length === 1 && ARCH_NAMES[families[0]];
+  throw new Error(only ? `This version of ${label} is for ${only} Macs only.`
+    : `This version of ${label} doesn't run on this Mac (it is built for ${archs.join(", ") || "no known Mac"}).`);
+}
+
+/** stageMacApp, then checkMacApp on the result; the staging folder is removed if the check fails. */
+async function stageCheckedApp(file, dir, opts = {}, run = runTool) {
+  const staged = await stageMacApp(file, dir, run);
   try {
+    await checkMacApp(staged.app, opts, run);
+    return staged;
+  } catch (e) {
+    await fsp.rm(staged.staging, { recursive: true, force: true });
+    throw e;
+  }
+}
+
+/** Whether a running process's executable lives inside the bundle appPath. */
+async function appIsRunning(appPath, run = runTool) {
+  let real;
+  try { real = await fsp.realpath(appPath); } catch { return false; }
+  const prefix = `${real}/`.toLowerCase(); // APFS is case-insensitive by default; a false "running" only delays an update
+  const out = String(await run("ps", ["-axo", "comm="]));
+  return out.split("\n").some((line) => line.trim().toLowerCase().startsWith(prefix));
+}
+
+/** True when a and b are the same file or folder on disk (e.g. two spellings on a case-insensitive volume). */
+async function samePlace(a, b) {
+  try {
+    const [x, y] = await Promise.all([fsp.stat(a), fsp.stat(b)]);
+    return x.ino === y.ino && x.dev === y.dev;
+  } catch { return false; }
+}
+
+/**
+ * After an app was installed as dest, removes its previous copy prevPath unless that is dest itself under another
+ * spelling ("Novrin Chat.app" vs "Novrin chat.app" on a case-insensitive volume). Returns whether it removed it.
+ */
+async function removeOldCopy(prevPath, dest) {
+  if (!prevPath || await samePlace(prevPath, dest) || !fs.existsSync(prevPath)) return false;
+  await fsp.rm(prevPath, { recursive: true, force: true });
+  return true;
+}
+
+/** A comparable key for a path that may not exist yet: its folder resolved on disk, the whole lowercased. */
+function placeKey(p) {
+  let dir = path.resolve(path.dirname(p));
+  try { dir = fs.realpathSync.native(dir); } catch { /* not created yet */ }
+  return path.join(dir, path.basename(p)).toLowerCase();
+}
+
+/** The id of another installed app (records: id -> { exec }) that already lives at dest, or null. */
+function ownerOf(dest, records, selfId) {
+  const key = placeKey(dest);
+  for (const [id, rec] of Object.entries(records || {})) {
+    if (id !== selfId && rec?.exec && placeKey(rec.exec) === key) return id;
+  }
+  return null;
+}
+
+/**
+ * Installs the .app from file as dest (e.g. ~/Applications/Novrin/Name.app), replacing any older copy.
+ * opts: name (for messages), arch (defaults to this Mac's). Refuses an app built for another Mac, and refuses to
+ * replace a copy that is running.
+ */
+async function installMacApp(file, dest, run = runTool, opts = {}) {
+  const name = opts.name || path.basename(dest, ".app");
+  const { staging, app } = await stageCheckedApp(file, path.dirname(dest), { ...opts, name }, run);
+  try {
+    if (await appIsRunning(dest, run)) throw new Error(`Quit ${name} first, then update.`);
     await fsp.rm(`${dest}.old`, { recursive: true, force: true });
     if (fs.existsSync(dest)) await fsp.rename(dest, `${dest}.old`);
     await fsp.rename(app, dest);
@@ -72,6 +160,20 @@ async function installMacApp(file, dest, run = runTool) {
     await fsp.rm(staging, { recursive: true, force: true });
   }
   return dest;
+}
+
+const SELF_ID = "org.novrin.store.desktop";
+
+/** Stages a Novrin Store update next to the running bundle, checked to be Novrin Store for this Mac. */
+async function stageSelfUpdate(file, bundle, run = runTool, opts = {}) {
+  try {
+    return await stageCheckedApp(file, path.dirname(bundle), { name: "Novrin Store", bundleId: SELF_ID, ...opts }, run);
+  } catch (e) {
+    if (e.code === "EACCES" || e.code === "EPERM") {
+      throw new Error("Novrin Store can't update itself in this folder. Move it to Applications in your home folder, or update it from the website.");
+    }
+    throw e;
+  }
 }
 
 function openMacApp(appPath, run = runTool) {
@@ -94,4 +196,7 @@ function scheduleSwap(pid, current, staged, staging) {
   return child;
 }
 
-module.exports = { runTool, findApp, stageMacApp, installMacApp, openMacApp, scheduleSwap };
+module.exports = {
+  runTool, findApp, stageMacApp, checkMacApp, stageCheckedApp, appIsRunning, removeOldCopy, ownerOf, installMacApp,
+  stageSelfUpdate, openMacApp, scheduleSwap,
+};

@@ -24,7 +24,7 @@ jobs:
             file: "*.exe"
           - os: macos-latest
             script: dist:mac
-            file: "*.dmg dist/*-mac-*.zip"
+            file: "*-mac-universal.dmg dist/*-mac-universal.zip"
     runs-on: ${{ matrix.os }}
     defaults:
       run:

@@ -6,14 +6,15 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
-const { installMacApp, openMacApp, scheduleSwap } = require("../macos");
+const { installMacApp, openMacApp, scheduleSwap, removeOldCopy, ownerOf, stageSelfUpdate } = require("../macos");
 
 function tmpDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), "novrin-mac-"));
 }
 
 // Acts like the real tools: a "disk image" or "zip" is a file whose text becomes the app's Info.plist.
-function fakeTools(appName = "Fake App.app") {
+// plutil answers with bundleId / the executable "Fake App", lipo with archs, ps with the lines in running.
+function fakeTools(appName = "Fake App.app", { archs = "x86_64 arm64", bundleId = "org.example.fake", running = [] } = {}) {
   const calls = [];
   const mounted = new Set();
   const makeApp = (dir, file) => {
@@ -35,6 +36,15 @@ function fakeTools(appName = "Fake App.app") {
       makeApp(args[3], args[2]);
     } else if (cmd === "ditto") {
       fs.cpSync(args[0], args[1], { recursive: true, verbatimSymlinks: true });
+    } else if (cmd === "plutil") {
+      assert.ok(fs.existsSync(args.at(-1)), "plutil read a missing Info.plist");
+      return args[1] === "CFBundleIdentifier" ? `${bundleId}\n` : "Fake App\n";
+    } else if (cmd === "lipo") {
+      assert.strictEqual(path.basename(args[1]), "Fake App");
+      assert.strictEqual(path.basename(path.dirname(args[1])), "MacOS");
+      return `${archs}\n`;
+    } else if (cmd === "ps") {
+      return running.map((l) => `${l}\n`).join("");
     } else if (cmd !== "open") throw new Error(`unexpected ${cmd}`);
   };
   return { run, calls, mounted };
@@ -90,6 +100,121 @@ test("a download without an app is refused, the image is still detached, and not
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("an app built only for another kind of Mac is refused, and the installed copy and folder are left as they were", async () => {
+  const dir = tmpDir();
+  try {
+    const dest = path.join(dir, "Novrin", "Novrin Chat.app");
+    const v1 = path.join(dir, "v1.zip");
+    fs.writeFileSync(v1, "v1");
+    await installMacApp(v1, dest, fakeTools().run, { name: "Novrin Chat", arch: "x64" });
+    const v2 = path.join(dir, "v2.zip");
+    fs.writeFileSync(v2, "v2");
+    await assert.rejects(installMacApp(v2, dest, fakeTools(undefined, { archs: "arm64" }).run, { name: "Novrin Chat", arch: "x64" }),
+      /This version of Novrin Chat is for Apple Silicon Macs only\./);
+    await assert.rejects(installMacApp(v2, dest, fakeTools(undefined, { archs: "x86_64" }).run, { name: "Novrin Chat", arch: "arm64" }),
+      /for Intel Macs only/);
+    assert.strictEqual(fs.readFileSync(path.join(dest, "Contents", "Info.plist"), "utf8"), "v1");
+    assert.deepStrictEqual(fs.readdirSync(path.dirname(dest)), ["Novrin Chat.app"], "staging files were left behind");
+    // lipo names variants such as arm64e; they run on Apple Silicon.
+    await installMacApp(v2, dest, fakeTools(undefined, { archs: "arm64e" }).run, { name: "Novrin Chat", arch: "arm64" });
+    assert.strictEqual(fs.readFileSync(path.join(dest, "Contents", "Info.plist"), "utf8"), "v2");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a running app isn't replaced: the update says to quit it first and changes nothing", async () => {
+  const dir = tmpDir();
+  try {
+    const dest = path.join(dir, "Novrin", "Novrin Chat.app");
+    const v1 = path.join(dir, "v1.zip");
+    fs.writeFileSync(v1, "v1");
+    await installMacApp(v1, dest, fakeTools().run);
+    const v2 = path.join(dir, "v2.zip");
+    fs.writeFileSync(v2, "v2");
+    const exe = path.join(fs.realpathSync(dest), "Contents", "MacOS", "Fake App");
+    const tools = fakeTools(undefined, { running: ["/usr/libexec/other", exe] });
+    await assert.rejects(installMacApp(v2, dest, tools.run, { name: "Novrin Chat" }), /Quit Novrin Chat first, then update\./);
+    assert.strictEqual(fs.readFileSync(path.join(dest, "Contents", "Info.plist"), "utf8"), "v1");
+    assert.deepStrictEqual(fs.readdirSync(path.dirname(dest)), ["Novrin Chat.app"]);
+    // Another app whose path merely starts the same way doesn't count.
+    await installMacApp(v2, dest, fakeTools(undefined, { running: [`${fs.realpathSync(dest)} Helper.app/Contents/MacOS/x`] }).run);
+    assert.strictEqual(fs.readFileSync(path.join(dest, "Contents", "Info.plist"), "utf8"), "v2");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a rename that only changes letter case keeps the new copy; a real rename removes the old one", async () => {
+  const dir = tmpDir();
+  try {
+    fs.writeFileSync(path.join(dir, "probe"), "");
+    const caseless = fs.existsSync(path.join(dir, "PROBE")); // macOS's default; on a case-sensitive disk these are two apps
+    const zip = path.join(dir, "v1.zip");
+    fs.writeFileSync(zip, "v1");
+    const dest = path.join(dir, "Novrin", "Novrin chat.app");
+    await installMacApp(zip, dest, fakeTools().run);
+    if (caseless) {
+      assert.strictEqual(await removeOldCopy(path.join(dir, "Novrin", "Novrin Chat.app"), dest), false);
+      assert.ok(fs.existsSync(path.join(dest, "Contents", "Info.plist")), "the just-installed app was deleted");
+    }
+    const old = path.join(dir, "Novrin", "Aevora Chat.app");
+    fs.mkdirSync(old);
+    assert.strictEqual(await removeOldCopy(old, dest), true);
+    assert.ok(!fs.existsSync(old) && fs.existsSync(dest));
+    assert.strictEqual(await removeOldCopy(undefined, dest), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("an app folder another installed app owns (names differing only in case) is found", () => {
+  const dir = tmpDir();
+  try {
+    const records = { chat: { exec: path.join(dir, "Novrin", "Novrin chat.app") }, web: { exec: null } };
+    assert.strictEqual(ownerOf(path.join(dir, "Novrin", "Novrin Chat.app"), records, "chat2"), "chat");
+    assert.strictEqual(ownerOf(path.join(dir, "Novrin", "Novrin Chat.app"), records, "chat"), null, "an app's own folder is fine");
+    assert.strictEqual(ownerOf(path.join(dir, "Novrin", "Novrin Notes.app"), records, "notes"), null);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a self-update must be Novrin Store for this Mac; a refused one leaves no staging folder", async () => {
+  const dir = tmpDir();
+  try {
+    const bundle = path.join(dir, "Novrin Store.app");
+    fs.mkdirSync(bundle);
+    const zip = path.join(dir, "u.zip");
+    fs.writeFileSync(zip, "u");
+    await assert.rejects(stageSelfUpdate(zip, bundle, fakeTools().run), /isn't Novrin Store/);
+    await assert.rejects(stageSelfUpdate(zip, bundle, fakeTools(undefined, { bundleId: "org.novrin.store.desktop", archs: "x86_64" }).run,
+      { arch: "arm64" }), /This version of Novrin Store is for Intel Macs only\./);
+    assert.deepStrictEqual(fs.readdirSync(dir).sort(), ["Novrin Store.app", "u.zip"]);
+    const ok = await stageSelfUpdate(zip, bundle, fakeTools(undefined, { bundleId: "org.novrin.store.desktop" }).run);
+    assert.ok(fs.existsSync(ok.app));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a self-update into a folder the store can't write to says how to fix it",
+  { skip: (process.getuid?.() === 0 || process.platform === "win32") && "root or Windows ignore folder permissions" }, async () => {
+    const dir = tmpDir();
+    const locked = path.join(dir, "locked");
+    try {
+      fs.mkdirSync(path.join(locked, "Novrin Store.app"), { recursive: true });
+      const zip = path.join(dir, "u.zip");
+      fs.writeFileSync(zip, "u");
+      fs.chmodSync(locked, 0o555);
+      await assert.rejects(stageSelfUpdate(zip, path.join(locked, "Novrin Store.app"), fakeTools().run),
+        /can't update itself in this folder\. Move it to Applications in your home folder, or update it from the website\./);
+    } finally {
+      fs.chmodSync(locked, 0o755);
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 
 test("opening an app goes through open -a", async () => {
   const tools = fakeTools();

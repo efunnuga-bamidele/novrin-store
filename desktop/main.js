@@ -205,11 +205,27 @@ async function installZip(a, rel, file) {
   return { exec: exe, files };
 }
 
+const macDest = (a) => path.join(APPS_DIR, `${safeName(a.name)}.app`);
+
+/** Before downloading: refuse a Mac install that would overwrite another app's folder or a running copy. */
+async function checkMacTarget(a, prev) {
+  const dest = macDest(a);
+  const other = mac.ownerOf(dest, installedDb.get(), a.id);
+  if (other) {
+    const otherName = catalog?.apps.find((x) => x.id === other)?.name || other;
+    throw new Error(`${a.name} would be installed as ${path.basename(dest)}, which ${otherName} already uses. Uninstall ${otherName} first.`);
+  }
+  for (const p of new Set([dest, prev?.exec].filter(Boolean))) {
+    if (await mac.appIsRunning(p)) throw new Error(`Quit ${a.name} first, then update.`);
+  }
+}
+
 async function installMacApp(a, rel, file, prev) {
-  const dest = path.join(APPS_DIR, `${safeName(a.name)}.app`);
-  await mac.installMacApp(file, dest);
-  // The app's name in the store changed since the last install: don't leave the old copy behind.
-  if (prev?.kind === "macapp" && prev.exec && prev.exec !== dest) await fsp.rm(prev.exec, { recursive: true, force: true });
+  const dest = macDest(a);
+  await mac.installMacApp(file, dest, undefined, { name: a.name });
+  // The app's name in the store changed since the last install: don't leave the old copy behind
+  // (unless the "old" path is the new copy under another spelling on a case-insensitive disk).
+  if (prev?.kind === "macapp") await mac.removeOldCopy(prev.exec, dest);
   return { exec: dest, files: [dest] };
 }
 
@@ -235,6 +251,7 @@ async function install(id, { quiet = false } = {}) {
     if (!rel) throw new Error(`${a.name} isn't available for ${{ windows: "Windows", macos: "Mac" }[PLATFORM] || "Linux"}.`);
     if (rel.installGuide) throw new Error(`${a.name} needs a few setup steps. Use "How to install".`);
     const kind = kindOf(rel.fileName);
+    if (kind === "macapp") await checkMacTarget(a, installedDb.get()[id]);
     progress(id, "Starting…");
     tmp = tempPath(rel.fileName);
     const sha = await download(id, rel, tmp);
@@ -329,8 +346,12 @@ async function selfUpdate() {
       throw new Error("Move Novrin Store to your Applications folder, open it from there, and try again.");
     }
     progress("novrin-store", "Installing…");
-    const { staging, app: staged } = await mac.stageMacApp(tmp, path.dirname(bundle));
-    await fsp.rm(path.dirname(tmp), { recursive: true, force: true });
+    let staged, staging;
+    try {
+      ({ staging, app: staged } = await mac.stageSelfUpdate(tmp, bundle));
+    } finally {
+      await fsp.rm(path.dirname(tmp), { recursive: true, force: true });
+    }
     mac.scheduleSwap(process.pid, bundle, staged, staging);
     app.exit(0);
   } else {
@@ -361,6 +382,8 @@ async function checkUpdates() {
   const manual = [];
   for (const p of pending) {
     if (auto && SILENT_KINDS.has(p.rec.kind) && kindOf(p.rel.fileName) === p.rec.kind) {
+      // A Mac app in use isn't replaced under it: leave the update for the next check.
+      if (p.rec.kind === "macapp" && await mac.appIsRunning(p.rec.exec).catch(() => true)) continue;
       try { await install(p.a.id, { quiet: true }); continue; } catch { /* fall through to a notification */ }
     }
     manual.push(p);
