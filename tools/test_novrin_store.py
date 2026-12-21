@@ -107,5 +107,26 @@ class SharedReleaseTest(unittest.TestCase):
         self.assertFalse(any(w in "novrinkids-windows-v0.2.2.zip" for w in words))
 
 
+class PlatformTest(unittest.TestCase):
+    """Mac builds (as electron-builder names them) are listed as macOS, not Windows or nothing."""
+
+    def test_mac_files(self):
+        for name in ("NovrinStore-1.0.8-mac-arm64.dmg", "NovrinStore-1.0.8-mac-x64.zip", "NovrinVPN-macOS-1.0.zip",
+                     "Tool-1.0-darwin-arm64.zip", "App-osx.zip", "Installer.pkg"):
+            self.assertEqual(ns.platform_of(name), "macos", name)
+
+    def test_other_files_are_unchanged(self):
+        for name, plat in (("NovrinKids-windows-v0.2.2.zip", "windows"), ("emacs-win64.zip", "windows"),
+                           ("NovrinStore-1.0.8-mac-arm64.dmg.blockmap", None), ("source.zip", None),
+                           ("NovrinStore-1.0.7-linux-x86_64.AppImage", "linux")):
+            self.assertEqual(ns.platform_of(name), plat, name)
+
+    def test_a_mac_release_is_followed_by_its_asset_pattern(self):
+        src = {"platform": "macos", "kind": "github", "repo": "novrin-store", "asset": "^NovrinStore-.*-mac-arm64\\.dmg$"}
+        r = rel("desktop-v1.0.8", "NovrinStore-1.0.8-mac-arm64.dmg", "NovrinStore-1.0.8-mac-x64.dmg",
+                "NovrinStore-1.0.8-mac-arm64.zip", "NovrinStore-1.0.8-win-x64.exe")
+        self.assertEqual(ns.pick_asset(r, src, shared=False)["name"], "NovrinStore-1.0.8-mac-arm64.dmg")
+
+
 if __name__ == "__main__":
     unittest.main()

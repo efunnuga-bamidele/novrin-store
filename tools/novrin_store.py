@@ -50,6 +50,8 @@ PLATFORM_BY_EXT = [
     (re.compile(r"\.(exe|msi|msix|appx)$", re.I), "windows"),
     (re.compile(r"\.(appimage|deb|rpm|flatpak)$", re.I), "linux"),
     (re.compile(r"\.(dmg|pkg)$", re.I), "macos"),
+    # Before the Windows rule: "darwin" contains "win".
+    (re.compile(r"(?<![a-z])(mac(os)?|osx|darwin)(?![a-z]).*\.zip$", re.I), "macos"),
     (re.compile(r"win(dows)?.*\.zip$", re.I), "windows"),
 ]
 SKIP_ASSET = re.compile(r"(sha256|checksums?|\.txt$|\.json$|\.ps1$|\.sig$|\.idsig$|\.asc$)", re.I)
@@ -437,7 +439,7 @@ def link_release(args):
         raise StoreError(f"No release {'tag ' + tag if tag else '(latest)'} in {owner}/{repo}. Is it published (not a draft)?")
     assets = [a for a in rel.get("assets", []) if platform_of(a["name"]) and (not dl_asset or a["name"] == urllib.parse.unquote(dl_asset))]
     if not assets:
-        raise StoreError(f"Release {rel['tag_name']} in {repo} has no installable files (.apk, .exe, .msi, .AppImage, .deb, .rpm, .dmg).")
+        raise StoreError(f"Release {rel['tag_name']} in {repo} has no installable files (.apk, .exe, .msi, .AppImage, .deb, .rpm, .dmg, .zip).")
     by_plat = {}
     for a in assets:
         by_plat.setdefault(platform_of(a["name"]), []).append(a)
