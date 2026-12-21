@@ -124,7 +124,8 @@ test("an app built only for another kind of Mac is refused, and the installed co
   }
 });
 
-test("a running app isn't replaced: the update says to quit it first and changes nothing", async () => {
+// The running check compares POSIX paths, which only exist on the Mac this installer runs on.
+test("a running app isn't replaced: the update says to quit it first and changes nothing", { skip: process.platform === "win32" }, async () => {
   const dir = tmpDir();
   try {
     const dest = path.join(dir, "Novrin", "Novrin Chat.app");
