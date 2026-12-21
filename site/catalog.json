@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-21T21:49:44Z",
+  "generatedAt": "2026-12-21T22:09:38Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -36,15 +36,15 @@
           "targetSdk": 35
         },
         "linux": {
-          "fileName": "NovrinStore-1.0.7-linux-x86_64.AppImage",
-          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/desktop-v1.0.7/NovrinStore-1.0.7-linux-x86_64.AppImage",
-          "size": 108545919,
-          "versionName": "1.0.7",
-          "releasedAt": "2026-12-13T19:22:02Z",
-          "releaseNotes": "Novrin Store for Linux and Windows. Install it once; it installs and updates Novrin apps on your PC.",
+          "fileName": "NovrinStore-1.0.8-linux-x86_64.AppImage",
+          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/desktop-v1.0.8/NovrinStore-1.0.8-linux-x86_64.AppImage",
+          "size": 110132829,
+          "versionName": "1.0.8",
+          "releasedAt": "2026-12-21T22:08:45Z",
+          "releaseNotes": "Novrin Store for Linux, Windows and Mac. Install it once; it installs and updates Novrin apps on your PC.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.0.7",
-          "sha256": "615ea2a00814b27a9fe89079577412cde6e929ae985a922ec35670609b49b258"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.0.8",
+          "sha256": "39896ead9bbbc750d102e41b9abe982e1b75923a5126f869a58287c4d9a8a21a"
         },
         "windows": {
           "fileName": "NovrinStore-1.0.7-win-x64.exe",
@@ -58,7 +58,7 @@
           "sha256": "4b24245e88907d09f9f0675e38b90b9774add046266e5dcd2af6561939c0d04e"
         }
       },
-      "updatedAt": "2026-12-13T21:08:35Z"
+      "updatedAt": "2026-12-21T22:08:45Z"
     },
     {
       "id": "novrin-memory-guard",
