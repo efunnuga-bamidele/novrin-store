@@ -212,7 +212,7 @@ struct Toast: Equatable, Identifiable { let id = UUID(); let text: String; let i
                 guard let swap = try await service.prepareSelfUpdate(running: version, bundle: bundle, bundleID: Bundle(url: bundle)?.bundleIdentifier ?? "org.novrin.store.desktop") else { return say("Novrin Store is up to date.") }
                 if Task.isCancelled { swap.discard(); return await service.stay() }
                 isReplacing = true
-                do { try mac.restart(swap) { [weak self] in self?.stay(swap); self?.say("Novrin Store couldn't restart. Try the update again.", isError: true) } } catch { stay(swap); throw error }
+                do { try mac.restart(swap) { self.stay(swap); self.say("Novrin Store couldn't restart. Try the update again.", isError: true) } } catch { stay(swap); throw error }
             } catch { if !(error is CancellationError) { say(Self.text(error), isError: true) } }
         }
         jobs[id] = job
