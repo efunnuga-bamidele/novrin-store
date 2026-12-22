@@ -22,7 +22,7 @@ import Testing
         pack.executableURL = URL(filePath: "/usr/bin/ditto"); pack.arguments = ["-c", "-k", made.path, zip.path]
         pack.terminationHandler = { _ in ended.signal() }
         try pack.run(); ended.wait()
-        service = StoreService(places: Places(home: root, applications: root.appending(path: "System"), support: AppFolder(url: root.appending(path: "support"))),
+        service = StoreService(places: Places(home: root, applications: root.appending(path: "System"), support: AppFolder(url: root.appending(path: "support")), temporary: root.appending(path: "temporary")),
                                machine: Machine(running: { [] }, isAppleSilicon: true, system: .init(majorVersion: 15, minorVersion: 0, patchVersion: 0)),
                                site: URL(string: "https://store.example/")!, fetch: { _, file, _, _ in
             if hold { try await Task.sleep(for: .seconds(60)) }
@@ -75,6 +75,11 @@ import Testing
         let job = try #require(m.install(app))
         #expect(m.updateStore() == nil && m.toast?.isError == true)
         m.stop(); await job.value
+        // And the other way round
+        let update = try #require(m.updateStore())
+        #expect(m.install(app) == nil && m.busy["chat"] == nil && m.toast?.isError == true)
+        #expect(await m.check(asked: false) == nil)
+        m.stop(); await update.value
     }
     @Test func listsAndLinks() async throws {
         let d = try Desk(); _ = try await d.load(); let m = d.model!

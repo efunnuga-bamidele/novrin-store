@@ -49,9 +49,16 @@ import SwiftUI
                 guard !launch.isTrial else { return }
                 if on { if !LoginItem.isOn, !LoginItem.needsApproval { try LoginItem.set(true) } } else if LoginItem.isOn || LoginItem.needsApproval { try LoginItem.set(false) }
             },
-            restart: { [weak self] swap in
-                try swap.schedule(after: getpid())
-                self?.quit()
+            restart: { [weak self] swap, failed in
+                // An open question would keep the app from quitting. Its answer becomes Cancel.
+                if let window = self?.window, let sheet = window.attachedSheet { window.endSheet(sheet, returnCode: .alertSecondButtonReturn) }
+                let swapper = try swap.schedule(after: getpid())
+                RunLoop.main.perform(inModes: [.common]) {
+                    MainActor.assumeIsolated {
+                        NSApp.terminate(nil)
+                        swapper.terminate(); failed() // still here
+                    }
+                }
             })
         model = StoreModel(service: service, mac: mac, site: launch.site, version: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0")
         // Never cancelled: quitting waits for its last word.
@@ -76,7 +83,7 @@ import SwiftUI
         if !launch.isTrial, model.settings.checkAtLogin, Bundle.main.bundlePath.contains("/Applications/"), !LoginItem.isOn, !LoginItem.needsApproval { try? LoginItem.set(true) }
         if !inBackground { try? await Task.sleep(for: .seconds(5)) }
         while !Task.isCancelled {
-            if let report = await model.check(asked: false), !(NSApp.isActive && window?.isVisible == true) { await notices?.show(report) }
+            if let report = await model.check(asked: false), !(NSApp.isActive && window?.isVisible == true) { Task { await notices?.show(report) } }
             if window == nil {
                 // Opened at login: its work is done. A notice that was clicked opens it again.
                 try? await Task.sleep(for: .seconds(15))
@@ -111,7 +118,7 @@ import SwiftUI
         if model.isReplacing { return .terminateNow }
         model.stop(); jobs.forEach { $0.cancel() }
         Task {
-            while model.isWorking { try? await Task.sleep(for: .milliseconds(100)) }
+            while model.isWorking || model.isChecking { try? await Task.sleep(for: .milliseconds(100)) }
             sender.reply(toApplicationShouldTerminate: true)
         }
         return .terminateLater

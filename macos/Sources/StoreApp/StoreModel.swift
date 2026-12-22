@@ -9,7 +9,7 @@ struct MacActions: Sendable {
     var confirm: @MainActor @Sendable (_ question: String, _ detail: String, _ button: String) async -> Bool = { _, _, _ in false }
     var openAtLogin: @MainActor @Sendable (Bool) throws -> Void = { _ in }
     /// The new copy is ready; quit so that it can take this one's place.
-    var restart: @MainActor @Sendable (Swap) throws -> Void = { _ in }
+    var restart: @MainActor @Sendable (_ swap: Swap, _ failed: @escaping @MainActor @Sendable () -> Void) throws -> Void = { _, _ in }
 }
 
 enum Busy: Equatable { case stage(Stage), done }
@@ -45,6 +45,7 @@ struct Toast: Equatable, Identifiable { let id = UUID(); let text: String; let i
     private(set) var isReplacing = false
     /// What the person started, so that quitting can stop it.
     private var jobs: [String: Task<Void, Never>] = [:]
+    private var checking: Task<UpdateReport?, Never>?
     private var lastRefresh = Date.distantPast
 
     init(service: StoreService, mac: MacActions, site: URL, version: String, bundle: URL = Bundle.main.bundleURL) {
@@ -73,6 +74,7 @@ struct Toast: Equatable, Identifiable { let id = UUID(); let text: String; let i
     // MARK: Loading
 
     func start() async {
+        await service.tidy()
         settings = await service.settings()
         await refresh(asked: true, quietly: true)
     }
@@ -134,6 +136,7 @@ struct Toast: Equatable, Identifiable { let id = UUID(); let text: String; let i
     }
     @discardableResult func install(_ app: StoreApp) -> Task<Void, Never>? {
         guard jobs[app.id] == nil, busy[app.id] == nil || busy[app.id] == .done else { return nil }
+        guard jobs[Catalog.storeID] == nil, !isReplacing else { say("Novrin Store is updating itself. Try again in a moment.", isError: true); return nil }
         busy[app.id] = .stage(.starting)
         let job = Task {
             do {
@@ -173,9 +176,14 @@ struct Toast: Equatable, Identifiable { let id = UUID(); let text: String; let i
 
     /// Nil when the store could not be reached.
     @discardableResult func check(asked: Bool) async -> UpdateReport? {
-        guard !isChecking else { return nil }
+        guard !isChecking, jobs[Catalog.storeID] == nil, !isReplacing else { return nil }
         isChecking = true
-        defer { isChecking = false }
+        defer { isChecking = false; checking = nil }
+        let job = Task { await runCheck(asked: asked) }
+        checking = job
+        return await job.value
+    }
+    private func runCheck(asked: Bool) async -> UpdateReport? {
         do {
             let report = try await service.checkUpdates(running: version)
             if let fresh = await service.catalog { show(fresh) }
@@ -188,13 +196,13 @@ struct Toast: Equatable, Identifiable { let id = UUID(); let text: String; let i
             }
             return report
         } catch {
-            if asked { say(Self.text(error), isError: true) }
+            if asked, !Task.isCancelled { say(Self.text(error), isError: true) }
             return nil
         }
     }
     @discardableResult func updateStore() -> Task<Void, Never>? {
         let id = Catalog.storeID
-        guard jobs[id] == nil else { return nil }
+        guard jobs[id] == nil, !isReplacing else { return nil }
         // The new copy would take the place of this one in the middle of it.
         guard !isWorking else { say("Wait for the other apps to finish first.", isError: true); return nil }
         busy[id] = .stage(.starting)
@@ -202,16 +210,20 @@ struct Toast: Equatable, Identifiable { let id = UUID(); let text: String; let i
             defer { jobs[id] = nil; busy[id] = nil }
             do {
                 guard let swap = try await service.prepareSelfUpdate(running: version, bundle: bundle, bundleID: Bundle(url: bundle)?.bundleIdentifier ?? "org.novrin.store.desktop") else { return say("Novrin Store is up to date.") }
-                if Task.isCancelled { return swap.discard() }
+                if Task.isCancelled { swap.discard(); return await service.stay() }
                 isReplacing = true
-                do { try mac.restart(swap) } catch { isReplacing = false; swap.discard(); throw error }
+                do { try mac.restart(swap) { [weak self] in self?.stay(swap); self?.say("Novrin Store couldn't restart. Try the update again.", isError: true) } } catch { stay(swap); throw error }
             } catch { if !(error is CancellationError) { say(Self.text(error), isError: true) } }
         }
         jobs[id] = job
         return job
     }
+    private func stay(_ swap: Swap) {
+        isReplacing = false; swap.discard()
+        Task { await service.stay() }
+    }
     /// Stops downloads. An app that is being put in place is finished.
-    func stop() { jobs.values.forEach { $0.cancel() } }
+    func stop() { jobs.values.forEach { $0.cancel() }; checking?.cancel() }
 
     // MARK: Settings
 

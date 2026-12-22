@@ -11,15 +11,15 @@ struct Launch: Sendable {
 
     init(environment: [String: String] = ProcessInfo.processInfo.environment) {
         var home = URL(filePath: NSHomeDirectory()), applications = URL(filePath: "/Applications"), site = URL(string: "https://efunnuga-bamidele.github.io/novrin-store/")!
-        var support = URL.applicationSupportDirectory.appending(path: "Novrin Store"), isTrial = false
+        var support = URL.applicationSupportDirectory.appending(path: "Novrin Store"), temporary = FileManager.default.temporaryDirectory.appending(path: "novrin-store"), isTrial = false
         #if DEBUG
         // `build-app.sh` looks for this name: a release build has none of it.
         if let made = environment["NOVRIN_STORE_TRIAL_HOME"], !made.isEmpty {
-            home = URL(filePath: made); applications = home.appending(path: "System Applications"); support = home.appending(path: "Support"); isTrial = true
+            home = URL(filePath: made); applications = home.appending(path: "System Applications"); support = home.appending(path: "Support"); temporary = home.appending(path: "Temporary"); isTrial = true
         }
         if let other = environment["NOVRIN_STORE_TRIAL_SITE"].flatMap(URL.init) { site = other }
         #endif
-        places = Places(home: home, applications: applications, support: AppFolder(url: support))
+        places = Places(home: home, applications: applications, support: AppFolder(url: support), temporary: temporary)
         self.site = site; self.isTrial = isTrial
     }
 

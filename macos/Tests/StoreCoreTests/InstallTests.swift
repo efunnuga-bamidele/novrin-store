@@ -21,7 +21,7 @@ import Testing
         try await f.use(f.publish("chat", "Novrin Chat", "1.0", dmg: true))
         _ = try await f.service.install("chat")
         #expect(f.version(f.folder.appending(path: "Novrin Chat.app")) == "1.0")
-        #expect(f.names(FileManager.default.temporaryDirectory).filter { $0.hasPrefix("novrin-image-") }.isEmpty)
+        #expect(f.names(f.places.temporary).isEmpty)
     }
     @Test func aWrongChecksumOrNoneInstallsNothing() async throws {
         let f = try Fixture()
@@ -114,6 +114,58 @@ import Testing
         #expect(f.names(f.applications) == ["Novrin VPN.app"])
         #expect(try await f.service.installed()["vpn"]?.isOurs == true)
     }
+    @Test func aRenameNeverReplacesAStrangersApp() async throws {
+        let f = try Fixture()
+        try await f.use(f.publish("chat", "Aevora Chat", "1.0", bundle: "org.novrin.chat"))
+        _ = try await f.service.install("chat")
+        let stranger = try f.makeApp("Novrin Chat", at: f.folder, id: "com.other.chat", version: "7")
+        try await f.use(f.publish("chat", "Novrin Chat", "1.1", bundle: "org.novrin.chat"))
+        await #expect(throws: StoreError.self) { try await f.service.install("chat") }
+        // Nor one that can't be read
+        try Data("?".utf8).write(to: stranger.appending(path: "Contents/Info.plist"))
+        await #expect(throws: StoreError.self) { try await f.service.install("chat") }
+        #expect(f.names(f.folder) == ["Aevora Chat.app", "Novrin Chat.app"])
+        #expect(try Data(contentsOf: stranger.appending(path: "Contents/Info.plist")) == Data("?".utf8))
+    }
+    @Test func aRecordAboutAStrangersAppIsForgotten() async throws {
+        let f = try Fixture()
+        let slack = try f.makeApp("Slack", at: f.applications, id: "com.other.slack", version: "0.1")
+        try await f.use(f.publish("chat", "Novrin Chat", "1.0"))
+        try f.places.support.write(JSONEncoder().encode(["chat": Record(version: "0.1", kind: "macapp", exec: slack.path)]), to: "installed.json")
+        await #expect(throws: StoreError.self) { try await f.service.uninstall("chat", trash: { _ in Issue.record("removed") }) }
+        try f.places.support.write(JSONEncoder().encode(["chat": Record(version: "0.1", kind: "macapp", exec: slack.path)]), to: "installed.json")
+        _ = try await f.service.install("chat")
+        #expect(f.version(slack) == "0.1")
+        // The store's own copy was swapped for another app by hand.
+        let mine = f.folder.appending(path: "Novrin Chat.app")
+        try FileManager.default.removeItem(at: mine)
+        try f.makeApp("Novrin Chat", at: f.folder, id: "org.novrin.other", version: "0.1")
+        await #expect(throws: StoreError.self) { try await f.service.uninstall("chat", trash: { _ in Issue.record("removed") }) }
+    }
+    @Test func anAppOpenedDuringTheDownloadStays() async throws {
+        let f = try Fixture()
+        try await f.use(f.publish("chat", "Aevora Chat", "1.0", bundle: "org.novrin.chat"))
+        _ = try await f.service.install("chat")
+        try await f.use(f.publish("chat", "Novrin Chat", "1.1", bundle: "org.novrin.chat"))
+        f.meanwhile = { f.run(f.folder.path + "/Aevora Chat.app/Contents/MacOS/Main") }
+        await #expect(throws: StoreError("Quit Novrin Chat first, then update.")) { try await f.service.install("chat") }
+        #expect(f.names(f.folder) == ["Aevora Chat.app"])
+    }
+    @Test func leftoversOfACutOffInstallAreCleared() async throws {
+        let f = try Fixture(), files = FileManager.default, id = UUID().uuidString
+        for path in [".novrin-staging-\(id)/X.app", ".novrin-staging-\(UUID().uuidString)/old.app", ".novrin-staging-notes"] {
+            try files.createDirectory(at: f.applications.appending(path: path), withIntermediateDirectories: true)
+        }
+        let mount = f.places.temporary.appending(path: "image-\(id)")
+        for folder in [mount, f.places.temporary.appending(path: "download-\(id)/x")] { try files.createDirectory(at: folder, withIntermediateDirectories: true) }
+        _ = try f.publish("chat", "Novrin Chat", "1.0", dmg: true)
+        let image = try #require(f.names(f.root.appending(path: "made")).first { $0.hasSuffix(".dmg") })
+        try f.tool("/usr/bin/hdiutil", "attach", "-nobrowse", "-readonly", "-mountpoint", mount.path, f.root.appending(path: "made/\(image)").path)
+        #expect(f.names(mount).contains("Novrin Chat.app"))
+        await f.service.tidy()
+        #expect(f.names(f.places.temporary).isEmpty)
+        #expect(f.names(f.applications).count == 2 && !f.names(f.applications).contains(".novrin-staging-\(id)"))
+    }
     @Test func uninstallMovesTheAppToTheTrash() async throws {
         let f = try Fixture(), trash = f.root.appending(path: "trash.app")
         try await f.use(f.publish("chat", "Novrin Chat", "1.0"))
@@ -202,6 +254,15 @@ import Testing
         let second = try await f.service.update(from: catalog, running: "9.0")
         #expect(second.updated.isEmpty && second.waiting.map(\.id) == ["busy", "byhand"] && second.store == nil)
     }
+    @Test func whatIsRemovedDuringACheckStaysRemoved() async throws {
+        let f = try Fixture(), trash = f.root.appending(path: "gone.app")
+        try await f.use(f.publish("a", "A", "1.0"), f.publish("b", "B", "1.0"))
+        _ = try await f.service.install("a"); _ = try await f.service.install("b")
+        f.meanwhile = { try await f.service.uninstall("b", trash: { try FileManager.default.moveItem(at: $0, to: trash) }) }
+        let report = try await f.service.update(from: JSONSerialization.data(withJSONObject: ["apps": [f.publish("a", "A", "1.1"), f.publish("b", "B", "1.1")]]), running: "1.0")
+        #expect(report.updated.map(\.id) == ["a"] && report.waiting.isEmpty)
+        #expect(f.names(f.folder) == ["A.app"])
+    }
     @Test func theStoreOnlyReplacesItselfWithItself() async throws {
         let f = try Fixture()
         let me = try f.makeApp("Novrin Store", at: f.applications, id: "org.novrin.store.desktop", version: "1.0")
@@ -214,6 +275,9 @@ import Testing
         await #expect(throws: StoreError.self) { try await prepare(f.publish("novrin-store", "Novrin Store", "1.1", bundle: "org.novrin.store.desktop"), at: URL(filePath: "/Volumes/Novrin Store/Novrin Store.app")) }
 
         let swap = try #require(try await prepare(f.publish("novrin-store", "Novrin Store", "1.1", bundle: "org.novrin.store.desktop")))
+        // The new copy waits for this one to quit: nothing may begin now.
+        try await f.use(f.publish("chat", "Novrin Chat", "1.0"))
+        await #expect(throws: StoreError.self) { try await f.service.install("chat") }
         let running = Process()
         running.executableURL = URL(filePath: "/bin/sleep"); running.arguments = ["1"]
         try running.run()

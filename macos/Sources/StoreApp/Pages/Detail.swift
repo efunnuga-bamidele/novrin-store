@@ -94,6 +94,6 @@ private struct Shot: View {
         Group {
             if let image = pictures.image(url) { Image(nsImage: image).resizable().aspectRatio(contentMode: .fit) } else { Color.white.opacity(0.08).frame(width: 420) }
         }
-        .frame(height: 260).clipShape(.rect(cornerRadius: 14)).task { await pictures.load(url, side: 1200) }.accessibilityHidden(true)
+        .frame(height: 260).clipShape(.rect(cornerRadius: 14)).onAppear { pictures.load(url, side: 1200) }.accessibilityHidden(true)
     }
 }

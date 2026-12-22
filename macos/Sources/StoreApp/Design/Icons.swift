@@ -12,13 +12,16 @@ import SwiftUI
 
     func url(_ path: String?) -> URL? { path.flatMap { Web.link($0, base: site) } }
     func image(_ url: URL) -> NSImage? { images[url] }
-    func load(_ url: URL, side: Int) async {
+    func load(_ url: URL, side: Int) {
         // A picture that failed is tried again, but not for every view that wants it.
         guard images[url] == nil, asked[url].map({ Date().timeIntervalSince($0) > 20 }) ?? true else { return }
         asked[url] = Date()
+        // Not the view's task: a page that goes away must not leave the next one without the picture.
+        Task {
         guard let (data, response) = try? await URLSession.shared.data(from: url), (response as? HTTPURLResponse)?.statusCode == 200,
               let image = await Self.decode(data, side) else { return }
         images[url] = NSImage(cgImage: image, size: .zero)
+        }
     }
     @concurrent private static func decode(_ data: Data, _ side: Int) async -> CGImage? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
@@ -46,7 +49,7 @@ struct AppIcon: View {
             }
         }
         .frame(width: side, height: side).clipShape(shape)
-        .task(id: url) { if let url { await pictures.load(url, side: 288) } }
+        .onChange(of: url, initial: true) { if let url { pictures.load(url, side: 288) } }
         .accessibilityHidden(true)
     }
 }

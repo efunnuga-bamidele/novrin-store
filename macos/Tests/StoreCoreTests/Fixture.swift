@@ -8,6 +8,8 @@ final class Fixture: @unchecked Sendable {
     let root: URL, home: URL, applications: URL
     private let lock = NSLock()
     private var served: [String: URL] = [:], open: [String] = [], stages: [String] = []
+    /// Runs once, while the next download is under way.
+    var meanwhile: (@Sendable () async throws -> Void)?
     private(set) var service: StoreService!
 
     init(silicon: Bool = true, fetch: StoreService.Fetch? = nil) throws {
@@ -18,12 +20,14 @@ final class Fixture: @unchecked Sendable {
         service = StoreService(places: places, machine: machine, site: URL(string: "https://store.example/")!, fetch: fetch ?? { [weak self] url, file, _, progress in
             guard let from = self?.locked({ $0.served[url.lastPathComponent] }) else { throw StoreError("Download failed (HTTP 404).") }
             progress(50)
+            let step = self?.locked { f in defer { f.meanwhile = nil }; return f.meanwhile }
+            try await step?()
             try FileManager.default.copyItem(at: from, to: file)
         }, watch: { [weak self] id, stage in self?.locked { $0.stages.append("\(id) \(stage.map { "\($0)" } ?? "done")") } })
     }
     deinit { try? FileManager.default.removeItem(at: root) }
 
-    var places: Places { Places(home: home, applications: applications, support: AppFolder(url: root.appending(path: "support"))) }
+    var places: Places { Places(home: home, applications: applications, support: AppFolder(url: root.appending(path: "support")), temporary: root.appending(path: "temporary")) }
     var folder: URL { places.apps }
     func locked<T>(_ body: (Fixture) -> T) -> T { lock.withLock { body(self) } }
     func run(_ program: String?) { lock.withLock { open = program.map { [$0] } ?? [] } }

@@ -97,12 +97,12 @@ enum MacApps {
     }
 
     /// Copies the app out of a .dmg or .zip into `folder`.
-    static func unpack(_ file: URL, into folder: URL) async throws -> URL {
+    static func unpack(_ file: URL, into folder: URL, temporary: URL) async throws -> URL {
         if file.pathExtension.lowercased() == "zip" {
             try await run("/usr/bin/ditto", ["-x", "-k", file.path, folder.path])
             return try find(in: folder)
         }
-        let mount = FileManager.default.temporaryDirectory.appending(path: "novrin-image-\(UUID().uuidString)")
+        let mount = temporary.appending(path: "image-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: mount, withIntermediateDirectories: true)
         defer { rmdir(mount.path) } // only when empty: never into an image that is still open
         try await run("/usr/bin/hdiutil", ["attach", "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", mount.path, file.path])
