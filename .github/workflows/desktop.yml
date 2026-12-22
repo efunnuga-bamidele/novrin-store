@@ -1,4 +1,4 @@
-# Builds Novrin Store for desktop (Linux AppImage, Windows installer, Mac .dmg/.zip) and attaches them to a
+# Builds Novrin Store for desktop (Linux AppImage, Windows installer) and attaches them to a
 # 'desktop-vX.Y.Z' release. The version comes from desktop/package.json; tag to match it:
 #   git tag desktop-v1.0.0 && git push origin desktop-v1.0.0
 name: Desktop store
@@ -22,9 +22,6 @@ jobs:
           - os: windows-latest
             script: dist:win
             file: "*.exe"
-          - os: macos-latest
-            script: dist:mac
-            file: "*-mac-universal.dmg dist/*-mac-universal.zip"
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -54,6 +51,26 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Novrin Store for desktop ${TAG#desktop-v}" \
             --notes "Novrin Store for Linux, Windows and Mac. Install it once; it installs and updates Novrin apps on your PC." || true
           gh release upload "$TAG" dist/${{ matrix.file }} --clobber
+
+  # Only a check: the Mac app (macos/, in Swift) people get is signed and added afterwards with
+  # macos/scripts/attach-to-release.sh.
+  macos:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: macos
+    steps:
+      - uses: actions/checkout@v4
+      - name: The Mac version is the desktop version
+        run: |
+          [ "$(cat VERSION)" = "$(node -p 'require("../desktop/package.json").version')" ] || { echo "::error::macos/VERSION and desktop/package.json differ"; exit 1; }
+      - name: Get novrin-kit, which the app builds on
+        working-directory: .
+        run: |
+          git clone https://github.com/efunnuga-bamidele/novrin-kit ../novrin-kit
+          git -C ../novrin-kit checkout --detach 7b2c7011645ba85e0b883d45fb2cc3dd92cd6f44
+      - name: Test, and build the app
+        run: scripts/test.sh && scripts/build-app.sh
 
   refresh-store:
     needs: build

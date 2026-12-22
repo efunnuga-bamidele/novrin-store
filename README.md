@@ -189,13 +189,15 @@ The Publisher opens in its own app window (`publisher/electron`, using the Elect
 - Every download is checked against the catalog's size (and SHA-256 when listed) before installing.
 - It checks for updates at sign-in and every 6 hours. Updates that need no clicks (AppImage, zip, Mac .dmg/.zip) install automatically; others show a notification. It updates itself the same way.
 
-**Releasing a new version:** raise `version` in `desktop/package.json`, commit, then tag it:
+**Releasing a new version:** raise `version` in `desktop/package.json` (and `package-lock.json`) and `macos/VERSION` to the same number, commit, then tag it:
 
 ```bash
-git tag desktop-v1.0.1 && git push origin desktop-v1.0.1
+git tag desktop-v1.1.1 && git push origin desktop-v1.1.1
 ```
 
-GitHub builds the Linux AppImage, the Windows installer and the Mac `.dmg`/`.zip` for Apple silicon (`arm64`) and Intel (`x64`) (`.github/workflows/desktop.yml`), attaches them to the release, and refreshes the store. To try it locally: `cd desktop && npm install && npm start` (`npm run dist:mac` builds the Mac files into `desktop/dist/`).
+GitHub builds the Linux AppImage and the Windows installer (`.github/workflows/desktop.yml`), attaches them to the release, and refreshes the store. To try it locally: `cd desktop && npm install && npm start`.
+
+The Mac store is a native Swift app in `macos/`, for macOS 14 or later on Apple silicon and Intel. It builds on [novrin-kit](https://github.com/efunnuga-bamidele/novrin-kit), cloned next to this repository: `cd macos && scripts/test.sh && scripts/build-app.sh`. Once GitHub has made the release, add the signed `.dmg` from the Mac that holds the signing identity: `NOVRIN_SIGN=IDENTITY macos/scripts/attach-to-release.sh`.
 
 **First open on a Mac:** the Mac build isn't signed with an Apple Developer ID, so the first time you open Novrin Store macOS says it's from an unidentified developer. Right-click (or Control-click) the app → **Open** → **Open**, once. On newer macOS, where that isn't offered, open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. Apps the store installs afterwards open without this warning.
 
