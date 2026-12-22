@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-22T15:35:59Z",
+  "generatedAt": "2026-12-22T15:40:06Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,60 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-shield",
+      "name": "Novrin Shield",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "",
+      "description": "",
+      "icon": "icons/novrin-shield.png?v=1797189717",
+      "accent": "#3554d1",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-shield",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "novrin-shield-1.4.0-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.4.0/novrin-shield-1.4.0-1.noarch.rpm",
+          "size": 150770,
+          "versionName": "1.4.0",
+          "releasedAt": "2026-12-22T15:38:29Z",
+          "releaseNotes": "- **Mac**: rebuilt in native Swift, with the same look, scans, quarantine and settings. It needs macOS 14 or later.\n  - Scans run one at a time, Stop works at once, and a scan you stop no longer replaces the last result.\n  - Deleting a file from quarantine asks first.\n  - Only a check-up you ask for moves through the areas; the half-hourly one is silent. Coming back from System Settings checks again.\n  - A new download is scanned once, and files that arrive together are scanned together.\n  - Quitting no longer breaks off an installation of ClamAV.\n\n\nSHA-256:\n\n```\n6ef94224a521e1b4805998f078b040fc838f84810b6a8cc3dbc13e07b071ded8  novrin-shield-1.4.0-1.noarch.rpm\n110e18d34f00a99aa1b836f375ad018368895efb28c657f8a4b61876cc495cd3  novrin-shield-1.4.0.apk\n```\n\nMac, SHA-256:\n\n```\na49867d94988d2b464747bdaf59210d5745510802061445fee1dd076346da109  novrin-shield-1.4.0-universal.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.4.0",
+          "sha256": "6ef94224a521e1b4805998f078b040fc838f84810b6a8cc3dbc13e07b071ded8"
+        },
+        "android": {
+          "fileName": "novrin-shield-1.4.0.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.4.0/novrin-shield-1.4.0.apk",
+          "size": 23074573,
+          "versionName": "1.4.0",
+          "releasedAt": "2026-12-22T15:38:29Z",
+          "releaseNotes": "- **Mac**: rebuilt in native Swift, with the same look, scans, quarantine and settings. It needs macOS 14 or later.\n  - Scans run one at a time, Stop works at once, and a scan you stop no longer replaces the last result.\n  - Deleting a file from quarantine asks first.\n  - Only a check-up you ask for moves through the areas; the half-hourly one is silent. Coming back from System Settings checks again.\n  - A new download is scanned once, and files that arrive together are scanned together.\n  - Quitting no longer breaks off an installation of ClamAV.\n\n\nSHA-256:\n\n```\n6ef94224a521e1b4805998f078b040fc838f84810b6a8cc3dbc13e07b071ded8  novrin-shield-1.4.0-1.noarch.rpm\n110e18d34f00a99aa1b836f375ad018368895efb28c657f8a4b61876cc495cd3  novrin-shield-1.4.0.apk\n```\n\nMac, SHA-256:\n\n```\na49867d94988d2b464747bdaf59210d5745510802061445fee1dd076346da109  novrin-shield-1.4.0-universal.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.4.0",
+          "sha256": "110e18d34f00a99aa1b836f375ad018368895efb28c657f8a4b61876cc495cd3",
+          "packageName": "org.novrin.shield",
+          "versionCode": 10400,
+          "minSdk": 29,
+          "targetSdk": 35
+        },
+        "macos": {
+          "fileName": "novrin-shield-1.4.0-universal.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.4.0/novrin-shield-1.4.0-universal.dmg",
+          "size": 3136289,
+          "versionName": "1.4.0",
+          "releasedAt": "2026-12-22T15:38:29Z",
+          "releaseNotes": "- **Mac**: rebuilt in native Swift, with the same look, scans, quarantine and settings. It needs macOS 14 or later.\n  - Scans run one at a time, Stop works at once, and a scan you stop no longer replaces the last result.\n  - Deleting a file from quarantine asks first.\n  - Only a check-up you ask for moves through the areas; the half-hourly one is silent. Coming back from System Settings checks again.\n  - A new download is scanned once, and files that arrive together are scanned together.\n  - Quitting no longer breaks off an installation of ClamAV.\n\n\nSHA-256:\n\n```\n6ef94224a521e1b4805998f078b040fc838f84810b6a8cc3dbc13e07b071ded8  novrin-shield-1.4.0-1.noarch.rpm\n110e18d34f00a99aa1b836f375ad018368895efb28c657f8a4b61876cc495cd3  novrin-shield-1.4.0.apk\n```\n\nMac, SHA-256:\n\n```\na49867d94988d2b464747bdaf59210d5745510802061445fee1dd076346da109  novrin-shield-1.4.0-universal.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.4.0",
+          "sha256": "a49867d94988d2b464747bdaf59210d5745510802061445fee1dd076346da109"
+        }
+      },
+      "updatedAt": "2026-12-22T15:38:29Z"
     },
     {
       "id": "novrin-pdf",
@@ -279,60 +333,6 @@
         }
       },
       "updatedAt": "2026-12-21T22:43:44Z"
-    },
-    {
-      "id": "novrin-shield",
-      "name": "Novrin Shield",
-      "developer": "BJTM Technologies",
-      "category": "System",
-      "tagline": "",
-      "description": "",
-      "icon": "icons/novrin-shield.png?v=1797189717",
-      "accent": "#3554d1",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-shield",
-      "screenshots": [],
-      "releases": {
-        "linux": {
-          "fileName": "novrin-shield-1.3.0-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.3.0/novrin-shield-1.3.0-1.noarch.rpm",
-          "size": 150504,
-          "versionName": "1.3.0",
-          "releasedAt": "2026-12-21T22:27:04Z",
-          "releaseNotes": "- **Mac**: a menu-bar app (Electron, Apple Silicon and Intel) with the security score, ClamAV scans with quarantine, firewall and stealth switches, and encrypted DNS through a Quad9 profile. Built as a `.dmg` by the release workflow and tested in CI. There is no USB protection on Mac.\n- The Mac window moves like the Linux widget: a check-up that lights each area in turn, a score ring that counts up and animated switches.\n\n\nSHA-256:\n\n```\n7d85290a36e4f85fda110e5d343fffcb83bf2d9a925ddc0b1ba2c3952d1e8b48  novrin-shield-1.3.0-1.noarch.rpm\nf15fdf40d8dfa1032cf457bac6352ef1b19ad40c20429fe43621ea603e058bcc  novrin-shield-1.3.0.apk\nd5ea0a86f64aa31f6b1cb81ee4a4d8448aed6f646554ee16341f82f640cc20b4  novrin-shield-1.3.0-universal.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.3.0",
-          "sha256": "7d85290a36e4f85fda110e5d343fffcb83bf2d9a925ddc0b1ba2c3952d1e8b48"
-        },
-        "android": {
-          "fileName": "novrin-shield-1.3.0.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.3.0/novrin-shield-1.3.0.apk",
-          "size": 23074573,
-          "versionName": "1.3.0",
-          "releasedAt": "2026-12-21T22:27:04Z",
-          "releaseNotes": "- **Mac**: a menu-bar app (Electron, Apple Silicon and Intel) with the security score, ClamAV scans with quarantine, firewall and stealth switches, and encrypted DNS through a Quad9 profile. Built as a `.dmg` by the release workflow and tested in CI. There is no USB protection on Mac.\n- The Mac window moves like the Linux widget: a check-up that lights each area in turn, a score ring that counts up and animated switches.\n\n\nSHA-256:\n\n```\n7d85290a36e4f85fda110e5d343fffcb83bf2d9a925ddc0b1ba2c3952d1e8b48  novrin-shield-1.3.0-1.noarch.rpm\nf15fdf40d8dfa1032cf457bac6352ef1b19ad40c20429fe43621ea603e058bcc  novrin-shield-1.3.0.apk\nd5ea0a86f64aa31f6b1cb81ee4a4d8448aed6f646554ee16341f82f640cc20b4  novrin-shield-1.3.0-universal.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.3.0",
-          "sha256": "f15fdf40d8dfa1032cf457bac6352ef1b19ad40c20429fe43621ea603e058bcc",
-          "packageName": "org.novrin.shield",
-          "versionCode": 10300,
-          "minSdk": 29,
-          "targetSdk": 35
-        },
-        "macos": {
-          "fileName": "novrin-shield-1.3.0-universal.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-shield/releases/download/v1.3.0/novrin-shield-1.3.0-universal.dmg",
-          "size": 206578294,
-          "versionName": "1.3.0",
-          "releasedAt": "2026-12-21T22:27:04Z",
-          "releaseNotes": "- **Mac**: a menu-bar app (Electron, Apple Silicon and Intel) with the security score, ClamAV scans with quarantine, firewall and stealth switches, and encrypted DNS through a Quad9 profile. Built as a `.dmg` by the release workflow and tested in CI. There is no USB protection on Mac.\n- The Mac window moves like the Linux widget: a check-up that lights each area in turn, a score ring that counts up and animated switches.\n\n\nSHA-256:\n\n```\n7d85290a36e4f85fda110e5d343fffcb83bf2d9a925ddc0b1ba2c3952d1e8b48  novrin-shield-1.3.0-1.noarch.rpm\nf15fdf40d8dfa1032cf457bac6352ef1b19ad40c20429fe43621ea603e058bcc  novrin-shield-1.3.0.apk\nd5ea0a86f64aa31f6b1cb81ee4a4d8448aed6f646554ee16341f82f640cc20b4  novrin-shield-1.3.0-universal.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-shield/releases/tag/v1.3.0",
-          "sha256": "d5ea0a86f64aa31f6b1cb81ee4a4d8448aed6f646554ee16341f82f640cc20b4"
-        }
-      },
-      "updatedAt": "2026-12-21T22:27:04Z"
     },
     {
       "id": "aevora-kids",

@@ -520,5 +520,15 @@
     "label": null,
     "sha256": "faa90c5c489f652347d73e8f2d3f2b89291890ceff2c0c694c8837f8c4f38c96",
     "size": 37603166
+  },
+  "gh:922421111:2026-12-22T15:38:29Z": {
+    "packageName": "org.novrin.shield",
+    "versionCode": 10400,
+    "versionName": "1.4.0",
+    "minSdk": 29,
+    "targetSdk": 35,
+    "label": null,
+    "sha256": "110e18d34f00a99aa1b836f375ad018368895efb28c657f8a4b61876cc495cd3",
+    "size": 23074573
   }
 }
