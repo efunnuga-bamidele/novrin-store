@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-22T14:48:05Z",
+  "generatedAt": "2026-12-22T15:17:02Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -41,7 +41,7 @@
           "size": 110489638,
           "versionName": "1.1.0",
           "releasedAt": "2026-12-22T14:46:45Z",
-          "releaseNotes": "Novrin Store for Linux, Windows and Mac. Install it once; it installs and updates Novrin apps on your PC.",
+          "releaseNotes": "Novrin Store for Linux, Windows and Mac. Install it once; it installs and updates Novrin apps on your PC.\n\nMac, SHA-256:\n\n```\n3b1b1cafe05d7e9f5dcdc1595029452fd6a1df79cabc6ddedb80f744674f2087  NovrinStore-1.1.0-mac-universal.dmg\n```",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.1.0",
           "sha256": "463f119fd1cec597b24b4a6f91081abbaae5e23fbce69c9fd925e1e4cde65316"
@@ -52,24 +52,78 @@
           "size": 104972524,
           "versionName": "1.1.0",
           "releasedAt": "2026-12-22T14:46:45Z",
-          "releaseNotes": "Novrin Store for Linux, Windows and Mac. Install it once; it installs and updates Novrin apps on your PC.",
+          "releaseNotes": "Novrin Store for Linux, Windows and Mac. Install it once; it installs and updates Novrin apps on your PC.\n\nMac, SHA-256:\n\n```\n3b1b1cafe05d7e9f5dcdc1595029452fd6a1df79cabc6ddedb80f744674f2087  NovrinStore-1.1.0-mac-universal.dmg\n```",
           "source": "github",
           "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.1.0",
           "sha256": "a3e317cdce2f296b7ffe37f62d2bb794671539f7d84a0521d8073da958a2319d"
         },
         "macos": {
-          "fileName": "NovrinStore-1.0.8-mac-universal.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/desktop-v1.0.8/NovrinStore-1.0.8-mac-universal.dmg",
-          "size": 207230148,
-          "versionName": "1.0.8",
-          "releasedAt": "2026-12-21T22:22:51Z",
-          "releaseNotes": "Novrin Store for Linux, Windows and Mac. Install it once; it installs and updates Novrin apps on your PC.",
+          "fileName": "NovrinStore-1.1.0-mac-universal.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-store/releases/download/desktop-v1.1.0/NovrinStore-1.1.0-mac-universal.dmg",
+          "size": 1978273,
+          "versionName": "1.1.0",
+          "releasedAt": "2026-12-22T14:46:45Z",
+          "releaseNotes": "Novrin Store for Linux, Windows and Mac. Install it once; it installs and updates Novrin apps on your PC.\n\nMac, SHA-256:\n\n```\n3b1b1cafe05d7e9f5dcdc1595029452fd6a1df79cabc6ddedb80f744674f2087  NovrinStore-1.1.0-mac-universal.dmg\n```",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.0.8",
-          "sha256": "a98c5cf1eb16f3d901a6e9104eee9eeca6edcffec9c8d425fd3f45c2d55ecd6b"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-store/releases/tag/desktop-v1.1.0",
+          "sha256": "3b1b1cafe05d7e9f5dcdc1595029452fd6a1df79cabc6ddedb80f744674f2087"
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-vpn",
+      "name": "Novrin VPN",
+      "developer": "BJTM Technologies",
+      "category": "Communication",
+      "tagline": "One app for NordVPN and Surfshark on Novrin.",
+      "description": "One app for NordVPN and Surfshark on Novrin. It lives in the system tray as a Plasma widget and opens as a window from the Start menu.\n\nNordVPN: connect to the fastest server or a chosen country, through NordVPN's own app (installed by Novrin; not a dependency of this package).\nSurfshark: Surfshark has no command line on Linux, so import one WireGuard .conf file from your Surfshark account (Manual setup, WireGuard). Its key reaches every Surfshark location, which come from Surfshark's public server list. The private key is never printed.\nOne VPN at a time: connecting one disconnects the other first.\nKill switch: blocks the internet if the VPN drops. For NordVPN it uses NordVPN's own; for Surfshark an nftables table loaded by a small root helper behind polkit, put back at boot before the network starts.\nOpen Wi-Fi: optionally connects the last VPN you used when an open Wi-Fi network comes up, waiting until a hotel or café sign-in page is done (when the kill switch is off).",
+      "icon": "icons/novrin-vpn.png?v=1797187930",
+      "accent": "#3554d1",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-vpn",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "novrin-vpn-2.2.0-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.2.0/novrin-vpn-2.2.0-1.noarch.rpm",
+          "size": 151262,
+          "versionName": "2.2.0",
+          "releasedAt": "2026-12-22T15:14:16Z",
+          "releaseNotes": "- **Mac**: the app is now native (Swift) instead of Electron: a much smaller download, less memory,\n  and the globe rests while nobody can see it. The animations, words and settings stay the same.\n  - It needs macOS 14 or later.\n  - Your profiles, settings and a connected tunnel carry over. The first time you connect, macOS asks for your\n    Mac password once, so the app can read the earlier version's key: choose Always Allow.\n  - Quitting while a change is under way finishes the change first.\n  - The files that run with administrator rights are checked against fingerprints inside the app before they run, so\n    changing those files alone no longer gets them run.\n  - A profile whose name differs only in capitals from a saved one is refused instead of replacing it.\n\n\nSHA-256:\n\n```\n880865860163c8534ed80e3ceabf28e19258225bc2d01d72929e3acec8bda345  novrin-vpn-2.2.0-1.noarch.rpm\nfaa90c5c489f652347d73e8f2d3f2b89291890ceff2c0c694c8837f8c4f38c96  novrin-vpn-2.2.0.apk\n```\n\nMac, SHA-256:\n\n```\na4191aca20091babd32db8079af3a7e6e1cf32190e660ab343d64996e8c65e71  novrin-vpn-2.2.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.2.0",
+          "sha256": "880865860163c8534ed80e3ceabf28e19258225bc2d01d72929e3acec8bda345"
+        },
+        "android": {
+          "fileName": "novrin-vpn-2.2.0.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.2.0/novrin-vpn-2.2.0.apk",
+          "size": 37603166,
+          "versionName": "2.2.0",
+          "releasedAt": "2026-12-22T15:14:16Z",
+          "releaseNotes": "- **Mac**: the app is now native (Swift) instead of Electron: a much smaller download, less memory,\n  and the globe rests while nobody can see it. The animations, words and settings stay the same.\n  - It needs macOS 14 or later.\n  - Your profiles, settings and a connected tunnel carry over. The first time you connect, macOS asks for your\n    Mac password once, so the app can read the earlier version's key: choose Always Allow.\n  - Quitting while a change is under way finishes the change first.\n  - The files that run with administrator rights are checked against fingerprints inside the app before they run, so\n    changing those files alone no longer gets them run.\n  - A profile whose name differs only in capitals from a saved one is refused instead of replacing it.\n\n\nSHA-256:\n\n```\n880865860163c8534ed80e3ceabf28e19258225bc2d01d72929e3acec8bda345  novrin-vpn-2.2.0-1.noarch.rpm\nfaa90c5c489f652347d73e8f2d3f2b89291890ceff2c0c694c8837f8c4f38c96  novrin-vpn-2.2.0.apk\n```\n\nMac, SHA-256:\n\n```\na4191aca20091babd32db8079af3a7e6e1cf32190e660ab343d64996e8c65e71  novrin-vpn-2.2.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.2.0",
+          "sha256": "faa90c5c489f652347d73e8f2d3f2b89291890ceff2c0c694c8837f8c4f38c96",
+          "packageName": "org.novrin.vpn",
+          "versionCode": 20200,
+          "minSdk": 29,
+          "targetSdk": 35
+        },
+        "macos": {
+          "fileName": "novrin-vpn-2.2.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.2.0/novrin-vpn-2.2.0-arm64.dmg",
+          "size": 3977232,
+          "versionName": "2.2.0",
+          "releasedAt": "2026-12-22T15:14:16Z",
+          "releaseNotes": "- **Mac**: the app is now native (Swift) instead of Electron: a much smaller download, less memory,\n  and the globe rests while nobody can see it. The animations, words and settings stay the same.\n  - It needs macOS 14 or later.\n  - Your profiles, settings and a connected tunnel carry over. The first time you connect, macOS asks for your\n    Mac password once, so the app can read the earlier version's key: choose Always Allow.\n  - Quitting while a change is under way finishes the change first.\n  - The files that run with administrator rights are checked against fingerprints inside the app before they run, so\n    changing those files alone no longer gets them run.\n  - A profile whose name differs only in capitals from a saved one is refused instead of replacing it.\n\n\nSHA-256:\n\n```\n880865860163c8534ed80e3ceabf28e19258225bc2d01d72929e3acec8bda345  novrin-vpn-2.2.0-1.noarch.rpm\nfaa90c5c489f652347d73e8f2d3f2b89291890ceff2c0c694c8837f8c4f38c96  novrin-vpn-2.2.0.apk\n```\n\nMac, SHA-256:\n\n```\na4191aca20091babd32db8079af3a7e6e1cf32190e660ab343d64996e8c65e71  novrin-vpn-2.2.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.2.0",
+          "sha256": "a4191aca20091babd32db8079af3a7e6e1cf32190e660ab343d64996e8c65e71"
+        }
+      },
+      "updatedAt": "2026-12-22T15:14:16Z"
     },
     {
       "id": "aevora-launcher",
@@ -197,60 +251,6 @@
         }
       },
       "updatedAt": "2026-12-21T22:43:44Z"
-    },
-    {
-      "id": "novrin-vpn",
-      "name": "Novrin VPN",
-      "developer": "BJTM Technologies",
-      "category": "Communication",
-      "tagline": "One app for NordVPN and Surfshark on Novrin.",
-      "description": "One app for NordVPN and Surfshark on Novrin. It lives in the system tray as a Plasma widget and opens as a window from the Start menu.\n\nNordVPN: connect to the fastest server or a chosen country, through NordVPN's own app (installed by Novrin; not a dependency of this package).\nSurfshark: Surfshark has no command line on Linux, so import one WireGuard .conf file from your Surfshark account (Manual setup, WireGuard). Its key reaches every Surfshark location, which come from Surfshark's public server list. The private key is never printed.\nOne VPN at a time: connecting one disconnects the other first.\nKill switch: blocks the internet if the VPN drops. For NordVPN it uses NordVPN's own; for Surfshark an nftables table loaded by a small root helper behind polkit, put back at boot before the network starts.\nOpen Wi-Fi: optionally connects the last VPN you used when an open Wi-Fi network comes up, waiting until a hotel or café sign-in page is done (when the kill switch is off).",
-      "icon": "icons/novrin-vpn.png?v=1797187930",
-      "accent": "#3554d1",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-vpn",
-      "screenshots": [],
-      "releases": {
-        "linux": {
-          "fileName": "novrin-vpn-2.1.0-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.1.0/novrin-vpn-2.1.0-1.noarch.rpm",
-          "size": 150606,
-          "versionName": "2.1.0",
-          "releasedAt": "2026-12-21T22:43:26Z",
-          "releaseNotes": "- **New**: Novrin VPN for Mac (Apple Silicon), from the Novrin Store or the release's `.dmg`.\n  - Lives in the menu bar and opens as a window. Import your server's `.conf` (file picker or\n    drag it onto the window); the profile is encrypted with a key in your Keychain and the\n    private key is never shown.\n  - Connect, Disconnect and \"Reconnect to my last profile\". The WireGuard tools are bundled; connecting\n    and kill-switch changes ask for your administrator password.\n  - **Kill switch** with macOS's pf firewall: only the tunnel, your server and the local network\n    get through, no DNS leaves the Mac outside the tunnel, and it stays on after a restart until\n    you turn it off.\n  - Not on Mac: \"Add a device\" (acting as the server) and connecting on open Wi-Fi. After a\n    network change, disconnect and connect again. Quitting the app leaves a connected tunnel up.\n  - The first open needs Open Anyway in System Settings, Privacy & Security.\n- The Mac window moves like the Linux app: turning globe, ripples and a progress ring while it connects.\n- The administrator helper runs from a root-owned copy in /Library/Application Support/Novrin VPN, with a clean environment; a kill switch that can't take effect at startup stays set and shows a warning with Try again.\n\n\nSHA-256:\n\n```\n6ccc123d801653106fc3b2db2a850909418b8ef98e4b51bd8e65aeb8cdea6c48  novrin-vpn-2.1.0-1.noarch.rpm\n2f5b5dcf102a895e71ba982a622376b37fb3987e4dfb49779e354875abaec6d5  novrin-vpn-2.1.0.apk\nff808e012b6212f75fa0ac7d467e3a0fde7d18e9395f246738df60e3e2f8bc5a  novrin-vpn-2.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.1.0",
-          "sha256": "6ccc123d801653106fc3b2db2a850909418b8ef98e4b51bd8e65aeb8cdea6c48"
-        },
-        "android": {
-          "fileName": "novrin-vpn-2.1.0.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.1.0/novrin-vpn-2.1.0.apk",
-          "size": 37603166,
-          "versionName": "2.1.0",
-          "releasedAt": "2026-12-21T22:43:26Z",
-          "releaseNotes": "- **New**: Novrin VPN for Mac (Apple Silicon), from the Novrin Store or the release's `.dmg`.\n  - Lives in the menu bar and opens as a window. Import your server's `.conf` (file picker or\n    drag it onto the window); the profile is encrypted with a key in your Keychain and the\n    private key is never shown.\n  - Connect, Disconnect and \"Reconnect to my last profile\". The WireGuard tools are bundled; connecting\n    and kill-switch changes ask for your administrator password.\n  - **Kill switch** with macOS's pf firewall: only the tunnel, your server and the local network\n    get through, no DNS leaves the Mac outside the tunnel, and it stays on after a restart until\n    you turn it off.\n  - Not on Mac: \"Add a device\" (acting as the server) and connecting on open Wi-Fi. After a\n    network change, disconnect and connect again. Quitting the app leaves a connected tunnel up.\n  - The first open needs Open Anyway in System Settings, Privacy & Security.\n- The Mac window moves like the Linux app: turning globe, ripples and a progress ring while it connects.\n- The administrator helper runs from a root-owned copy in /Library/Application Support/Novrin VPN, with a clean environment; a kill switch that can't take effect at startup stays set and shows a warning with Try again.\n\n\nSHA-256:\n\n```\n6ccc123d801653106fc3b2db2a850909418b8ef98e4b51bd8e65aeb8cdea6c48  novrin-vpn-2.1.0-1.noarch.rpm\n2f5b5dcf102a895e71ba982a622376b37fb3987e4dfb49779e354875abaec6d5  novrin-vpn-2.1.0.apk\nff808e012b6212f75fa0ac7d467e3a0fde7d18e9395f246738df60e3e2f8bc5a  novrin-vpn-2.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.1.0",
-          "sha256": "2f5b5dcf102a895e71ba982a622376b37fb3987e4dfb49779e354875abaec6d5",
-          "packageName": "org.novrin.vpn",
-          "versionCode": 20100,
-          "minSdk": 29,
-          "targetSdk": 35
-        },
-        "macos": {
-          "fileName": "novrin-vpn-2.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/download/v2.1.0/novrin-vpn-2.1.0-arm64.dmg",
-          "size": 114335158,
-          "versionName": "2.1.0",
-          "releasedAt": "2026-12-21T22:43:26Z",
-          "releaseNotes": "- **New**: Novrin VPN for Mac (Apple Silicon), from the Novrin Store or the release's `.dmg`.\n  - Lives in the menu bar and opens as a window. Import your server's `.conf` (file picker or\n    drag it onto the window); the profile is encrypted with a key in your Keychain and the\n    private key is never shown.\n  - Connect, Disconnect and \"Reconnect to my last profile\". The WireGuard tools are bundled; connecting\n    and kill-switch changes ask for your administrator password.\n  - **Kill switch** with macOS's pf firewall: only the tunnel, your server and the local network\n    get through, no DNS leaves the Mac outside the tunnel, and it stays on after a restart until\n    you turn it off.\n  - Not on Mac: \"Add a device\" (acting as the server) and connecting on open Wi-Fi. After a\n    network change, disconnect and connect again. Quitting the app leaves a connected tunnel up.\n  - The first open needs Open Anyway in System Settings, Privacy & Security.\n- The Mac window moves like the Linux app: turning globe, ripples and a progress ring while it connects.\n- The administrator helper runs from a root-owned copy in /Library/Application Support/Novrin VPN, with a clean environment; a kill switch that can't take effect at startup stays set and shows a warning with Try again.\n\n\nSHA-256:\n\n```\n6ccc123d801653106fc3b2db2a850909418b8ef98e4b51bd8e65aeb8cdea6c48  novrin-vpn-2.1.0-1.noarch.rpm\n2f5b5dcf102a895e71ba982a622376b37fb3987e4dfb49779e354875abaec6d5  novrin-vpn-2.1.0.apk\nff808e012b6212f75fa0ac7d467e3a0fde7d18e9395f246738df60e3e2f8bc5a  novrin-vpn-2.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vpn/releases/tag/v2.1.0",
-          "sha256": "ff808e012b6212f75fa0ac7d467e3a0fde7d18e9395f246738df60e3e2f8bc5a"
-        }
-      },
-      "updatedAt": "2026-12-21T22:43:26Z"
     },
     {
       "id": "novrin-shield",
@@ -612,17 +612,6 @@
       "repoUrl": "https://github.com/efunnuga-bamidele/aurora-pos-releases",
       "screenshots": [],
       "releases": {
-        "windows": {
-          "fileName": "Aurora-POS-Setup-2.5.1.exe",
-          "url": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/download/v2.5.1/Aurora-POS-Setup-2.5.1.exe",
-          "size": 112914534,
-          "versionName": "2.5.1",
-          "releasedAt": "2026-11-23T18:18:25Z",
-          "releaseNotes": "What's new\r\n\r\n- The order list scrolls to each item as you add it, and lights it up for a moment\r\n- The order list gets more of the screen (a button switches between normal, wide and extra wide)\r\n- Slimmer rows show more items at once; long names wrap on phones\r\n- Includes everything from 2.5.0 (automatic backup, notification bell, Android in-app updates)\r\n\r\nFiles: Aurora-POS-Setup-2.5.1.exe (Windows) and Aurora-POS.apk (Android). No database change in this version.",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/tag/v2.5.1",
-          "sha256": "86f1005431b0f7931c319a87fda8f313d8e97a64949b20a0f83c835e6cc05325"
-        },
         "android": {
           "fileName": "Aurora-POS.apk",
           "url": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/download/v2.5.1/Aurora-POS.apk",
