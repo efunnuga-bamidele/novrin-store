@@ -141,6 +141,36 @@ import Testing
         try FileManager.default.removeItem(at: mine)
         try f.makeApp("Novrin Chat", at: f.folder, id: "org.novrin.other", version: "0.1")
         await #expect(throws: StoreError.self) { try await f.service.uninstall("chat", trash: { _ in Issue.record("removed") }) }
+        await #expect(throws: StoreError.self) { try await f.service.install("chat") }
+        #expect(InstalledBundle(mine)?.id == "org.novrin.other")
+    }
+    @Test func anotherNovrinAppPutThereByHandStays() async throws {
+        let f = try Fixture()
+        let other = try f.makeApp("Novrin Chat", at: f.applications, id: "org.novrin.other", version: "0.1")
+        try await f.use(f.publish("chat", "Novrin Chat", "1.0"))
+        await #expect(throws: StoreError.self) { try await f.service.install("chat") }
+        #expect(InstalledBundle(other)?.id == "org.novrin.other" && f.names(f.applications) == ["Novrin Chat.app"])
+    }
+    @Test func anAppOfTheStoreMayChangeItsID() async throws {
+        let f = try Fixture()
+        try await f.use(f.publish("chat", "Novrin Chat", "1.0"))
+        _ = try await f.service.install("chat")
+        try await f.use(f.publish("chat", "Novrin Chat", "1.1", bundle: "org.novrin.chat.mac"))
+        #expect(try await f.service.install("chat") == .updated(version: "1.1"))
+        #expect(InstalledBundle(f.folder.appending(path: "Novrin Chat.app"))?.id == "org.novrin.chat.mac")
+    }
+    @Test func tidyingLeavesNewWorkAndLinksAlone() async throws {
+        let f = try Fixture(), files = FileManager.default, temporary = f.places.temporary
+        let old = temporary.appending(path: "image-\(UUID().uuidString)"), link = temporary.appending(path: "image-\(UUID().uuidString)")
+        let new = [temporary.appending(path: "download-\(UUID().uuidString)"), f.applications.appending(path: ".novrin-staging-\(UUID().uuidString)")]
+        try files.createDirectory(at: old, withIntermediateDirectories: true)
+        try files.createDirectory(at: f.applications, withIntermediateDirectories: true)
+        try files.createSymbolicLink(at: link, withDestinationURL: f.applications)
+        await f.service.tidy { image in
+            #expect(image.lastPathComponent == old.lastPathComponent)
+            for folder in new { try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
+        }
+        #expect(!files.fileExists(atPath: old.path) && new.allSatisfy { files.fileExists(atPath: $0.path) })
     }
     @Test func anAppOpenedDuringTheDownloadStays() async throws {
         let f = try Fixture()
@@ -262,6 +292,24 @@ import Testing
         let report = try await f.service.update(from: JSONSerialization.data(withJSONObject: ["apps": [f.publish("a", "A", "1.1"), f.publish("b", "B", "1.1")]]), running: "1.0")
         #expect(report.updated.map(\.id) == ["a"] && report.waiting.isEmpty)
         #expect(f.names(f.folder) == ["A.app"])
+    }
+    @Test func whatIsMovedAwayDuringItsOwnUpdateStaysAway() async throws {
+        let f = try Fixture(), app = f.folder.appending(path: "A.app"), trash = f.root.appending(path: "gone.app")
+        try await f.use(f.publish("a", "A", "1.0"))
+        _ = try await f.service.install("a")
+        f.meanwhile = { try FileManager.default.moveItem(at: app, to: trash) }
+        let report = try await f.service.update(from: JSONSerialization.data(withJSONObject: ["apps": [f.publish("a", "A", "1.1")]]), running: "1.0")
+        #expect(report.updated.isEmpty && report.waiting.isEmpty && f.names(f.folder).isEmpty)
+    }
+    @Test func afterAFailedRestartEverythingWorksAgain() async throws {
+        let f = try Fixture()
+        let store = try f.makeApp("Novrin Store", at: f.applications, id: "org.novrin.store.desktop", version: "1.0")
+        let list = try JSONSerialization.data(withJSONObject: ["apps": [f.publish("novrin-store", "Novrin Store", "2.0", bundle: "org.novrin.store.desktop"), f.publish("chat", "Novrin Chat", "1.0")]])
+        let swap = try #require(await f.service.prepareSelfUpdate(from: list, running: "1.0", bundle: store, bundleID: "org.novrin.store.desktop"))
+        await #expect(throws: StoreError.self) { try await f.service.install("chat") }
+        swap.discard(); await f.service.stay()
+        #expect(try await f.service.install("chat") == .installed(version: "1.0"))
+        #expect(f.names(f.applications) == ["Novrin Store.app"] && f.version(store) == "1.0")
     }
     @Test func theStoreOnlyReplacesItselfWithItself() async throws {
         let f = try Fixture()

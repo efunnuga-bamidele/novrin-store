@@ -92,18 +92,24 @@ public actor StoreService {
     }
 
     /// Clears what an install that was cut off (a crash, a power cut) left behind. Before anything else is started.
-    public func tidy() async {
+    public func tidy() async { await tidy { try? await MacApps.run("/usr/bin/hdiutil", ["detach", $0.path, "-force"]) } }
+    func tidy(detach: @Sendable (URL) async -> Void) async {
         let files = FileManager.default
         func inside(_ folder: URL, _ start: String) -> [URL] {
             ((try? files.contentsOfDirectory(atPath: folder.path)) ?? []).filter { $0.hasPrefix(start) && UUID(uuidString: String($0.dropFirst(start.count))) != nil }.map { folder.appending(path: $0) }
+                // A real folder, not a link to one
+                .filter { (try? files.attributesOfItem(atPath: $0.path))?[.type] as? FileAttributeType == .typeDirectory }
         }
-        for image in inside(places.temporary, "image-") {
-            try? await MacApps.run("/usr/bin/hdiutil", ["detach", image.path, "-force"])
+        // All of it before the first wait: what an install makes meanwhile is not a leftover.
+        let images = inside(places.temporary, "image-"), downloads = inside(places.temporary, "download-")
+        let stagings = ([places.apps] + places.others).flatMap { inside($0, ".novrin-staging-") }
+        for image in images {
+            await detach(image)
             rmdir(image.path)
         }
-        for folder in inside(places.temporary, "download-") { try? files.removeItem(at: folder) }
+        for folder in downloads { try? files.removeItem(at: folder) }
         // One with an old copy in it may hold the only one there is.
-        for folder in ([places.apps] + places.others).flatMap({ inside($0, ".novrin-staging-") }) where !MacApps.exists(folder.appending(path: "old.app")) { try? files.removeItem(at: folder) }
+        for folder in stagings where !MacApps.exists(folder.appending(path: "old.app")) { try? files.removeItem(at: folder) }
     }
 
     // MARK: Catalog
@@ -177,7 +183,9 @@ public actor StoreService {
 
     public var isWorking: Bool { !working.isEmpty }
 
-    public func install(_ id: String) async throws -> Outcome {
+    public func install(_ id: String) async throws -> Outcome { try await install(id, asked: true) }
+    /// Unasked, only an app that is still there is updated.
+    private func install(_ id: String, asked: Bool) async throws -> Outcome {
         guard working[id] == nil else { throw StoreError("Already working on this app.") }
         guard !isLeaving else { throw StoreError("Novrin Store is updating itself. Try again in a moment.") }
         working[id] = .some(nil)
@@ -216,7 +224,9 @@ public actor StoreService {
         // The download took a while: look again at what is about to be replaced.
         let newID = InstalledBundle(new)?.id, old = before?.app
         let isOwnPlace = old.map { MacApps.same($0, target) } == true
-        if MacApps.exists(target), InstalledBundle(target)?.id != (isOwnPlace ? beforeID : newID) { throw StoreError("Another app is already at \(target.path). Move it away first.") }
+        if !asked, old.map(MacApps.exists) != true { throw CancellationError() }
+        // The id of an app may change, but only for one the store put there: one put there by hand could be another app.
+        if MacApps.exists(target), InstalledBundle(target)?.id != (isOwnPlace && before?.isOurs == true ? beforeID : newID) { throw StoreError("Another app is already at \(target.path). Move it away first.") }
         for place in [target, old].compactMap({ $0 }) where MacApps.isRunning(place, on: machine) { throw StoreError("Quit \(app.name) first, then update.") }
         try MacApps.put(new, at: target)
         record.bundle = newID
@@ -317,7 +327,8 @@ public actor StoreService {
             if auto, there.isOurs, app.mac?.kind == .macapp {
                 // An app in use is left for the next check.
                 if working[id] != nil || there.app.map({ MacApps.isRunning($0, on: machine) }) == true { continue }
-                if (try? await install(id)) != nil { report.updated.append(item); continue }
+                if (try? await install(id, asked: false)) != nil { report.updated.append(item); continue }
+                if try installed()[id] == nil { continue } // removed meanwhile
             }
             report.waiting.append(item)
         }

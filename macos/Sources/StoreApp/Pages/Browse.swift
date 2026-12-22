@@ -38,9 +38,11 @@ struct DiscoverPage: View {
                         AppGrid(apps: mac)
                     }
                 }
-                VStack(alignment: .leading, spacing: 6) {
-                    SectionTitle("Recently updated")
-                    row { ForEach(Array(catalog.recent.prefix(12).enumerated()), id: \.element.id) { place, app in AppTile(app: app).rise(place + 3) } }
+                if !catalog.recent.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        SectionTitle("Recently updated")
+                        row { ForEach(Array(catalog.recent.prefix(12).enumerated()), id: \.element.id) { place, app in AppTile(app: app).rise(place + 3) } }
+                    }
                 }
                 let games = catalog.shelf.filter { $0.category == "Games" }
                 if !games.isEmpty {
