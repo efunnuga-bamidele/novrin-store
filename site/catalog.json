@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-22T15:17:02Z",
+  "generatedAt": "2026-12-22T15:35:21Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-pdf",
+      "name": "Novrin PDF",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Read, mark, sign and put together PDFs",
+      "description": "Search, highlight, comment, draw, fill in forms and place your signature. Reorder, combine and split pages, add pictures or scans, then print or export. It never goes online: your files stay on your Mac. A signature here is a picture of your name, not a digital certificate.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-pdf.png",
+      "accent": "#3fa9ff",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-pdf",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-pdf-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-pdf/releases/download/v0.1.0/novrin-pdf-0.1.0-arm64.dmg",
+          "size": 2541423,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T15:35:04Z",
+          "releaseNotes": "First version. Read, mark, sign and put together PDFs on your Mac.\n\n- Search, bookmarks and zoom. Highlight, underline, notes, drawing and text.\n- Fill in forms, and place a signature you drew or typed.\n- Reorder, turn, delete, combine and split pages, and add pictures or scans.\n- Export pictures, text, a flat copy or a copy with a password, and print.\n- The app never goes online. Your files stay on your Mac.\n\n**Good to know**\n- A signature here is a picture of your name, not a digital certificate. PDFs that carry a real certificate are never overwritten: your changes go into another file.\n\n**Before you install**\n- Early version. Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n75b70466fcab9ae49214d0fa2eed5e06ffd76c66e195af965b72640d0221199e  novrin-pdf-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-pdf/releases/tag/v0.1.0",
+          "sha256": "75b70466fcab9ae49214d0fa2eed5e06ffd76c66e195af965b72640d0221199e"
+        }
+      },
+      "updatedAt": "2026-12-22T15:35:04Z"
     },
     {
       "id": "novrin-vpn",
@@ -612,6 +640,17 @@
       "repoUrl": "https://github.com/efunnuga-bamidele/aurora-pos-releases",
       "screenshots": [],
       "releases": {
+        "windows": {
+          "fileName": "Aurora-POS-Setup-2.5.1.exe",
+          "url": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/download/v2.5.1/Aurora-POS-Setup-2.5.1.exe",
+          "size": 112914534,
+          "versionName": "2.5.1",
+          "releasedAt": "2026-11-23T18:18:25Z",
+          "releaseNotes": "What's new\r\n\r\n- The order list scrolls to each item as you add it, and lights it up for a moment\r\n- The order list gets more of the screen (a button switches between normal, wide and extra wide)\r\n- Slimmer rows show more items at once; long names wrap on phones\r\n- Includes everything from 2.5.0 (automatic backup, notification bell, Android in-app updates)\r\n\r\nFiles: Aurora-POS-Setup-2.5.1.exe (Windows) and Aurora-POS.apk (Android). No database change in this version.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/tag/v2.5.1",
+          "sha256": "86f1005431b0f7931c319a87fda8f313d8e97a64949b20a0f83c835e6cc05325"
+        },
         "android": {
           "fileName": "Aurora-POS.apk",
           "url": "https://github.com/efunnuga-bamidele/aurora-pos-releases/releases/download/v2.5.1/Aurora-POS.apk",
