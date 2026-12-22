@@ -1,3 +1,3 @@
 import StoreApp
 
-//Host.run()
+Host.run()

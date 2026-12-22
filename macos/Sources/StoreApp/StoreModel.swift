@@ -36,9 +36,13 @@ struct Toast: Equatable, Identifiable { let id = UUID(); let text: String; let i
     var detail: String?
     var query = ""
     var category: String?
-    /// Rises when the search field should take the keyboard.
+    /// Rises when the search field should take the keyboard. The page that shows it takes the request once.
     private(set) var searchAsked = 0
+    @ObservationIgnored private var searchTaken = 0
+    func takeSearch() -> Bool { defer { searchTaken = searchAsked }; return searchTaken < searchAsked }
 
+    /// The new copy of the store waits for this one to quit.
+    private(set) var isReplacing = false
     /// What the person started, so that quitting can stop it.
     private var jobs: [String: Task<Void, Never>] = [:]
     private var lastRefresh = Date.distantPast
@@ -199,7 +203,8 @@ struct Toast: Equatable, Identifiable { let id = UUID(); let text: String; let i
             do {
                 guard let swap = try await service.prepareSelfUpdate(running: version, bundle: bundle, bundleID: Bundle(url: bundle)?.bundleIdentifier ?? "org.novrin.store.desktop") else { return say("Novrin Store is up to date.") }
                 if Task.isCancelled { return swap.discard() }
-                do { try mac.restart(swap) } catch { swap.discard(); throw error }
+                isReplacing = true
+                do { try mac.restart(swap) } catch { isReplacing = false; swap.discard(); throw error }
             } catch { if !(error is CancellationError) { say(Self.text(error), isError: true) } }
         }
         jobs[id] = job
