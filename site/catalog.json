@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-22T15:40:06Z",
+  "generatedAt": "2026-12-22T16:13:31Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,45 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-memory-guard",
+      "name": "Novrin Memory Guard",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "Steps in before your PC runs out of memory",
+      "description": "Memory Guard watches your PC's memory and steps in before the desktop stalls. When memory gets short it pauses background work such as file indexing and resumes it once things calm down. When memory is nearly full it names the apps using the most, with a button to close one. It keeps a log, so any slowdown can be explained later. For Novrin on the desktop; it never closes anything on its own.",
+      "icon": "icons/novrin-memory-guard.png",
+      "accent": "#3fa9ff",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard",
+      "screenshots": [],
+      "releases": {
+        "linux": {
+          "fileName": "novrin-memory-guard-1.3.0-1.noarch.rpm",
+          "url": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/download/v1.3.0/novrin-memory-guard-1.3.0-1.noarch.rpm",
+          "size": 104472,
+          "versionName": "1.3.0",
+          "releasedAt": "2026-12-22T16:11:39Z",
+          "releaseNotes": "- Mac: Memory Guard now looks after the whole Mac, in a new window with a colour and a glass emblem for each section.\n  - **Smart Care** checks everything in one go and cleans only what you tick.\n  - **Junk Cleanup**: app and browser caches, logs, developer leftovers, Mail attachment copies and the Trash.\n  - **Protection**: browsing history and cookies, app permissions, and a shortcut to Novrin Shield for malware scans.\n  - **Performance**: background items with switches, login items and upkeep tasks.\n  - **Applications**: uninstall an app with its data, find leftovers of deleted apps, check for updates.\n  - **My Clutter**: duplicates, similar photos, large and old files, old downloads.\n  - **Space Lens**: a map of what fills your home folder.\n- Mac: a menu-bar monitor shows memory, processor, disk, battery and network.\n- Nothing is removed until you confirm. Personal files and apps go to the Trash; only caches, logs, browsing data and\n  the Trash itself are deleted for good. One copy of every duplicate always stays.\n- The memory check-up, warnings and log are unchanged, under Memory. Linux has no changes in this version.\n\n\nSHA-256:\n\n```\n323f1de5d7a62772f77faa0ffe37b5a59d63b86e3fa5731ce8b38722357ce654  novrin-memory-guard-1.3.0-1.noarch.rpm\n```\n\nMac, SHA-256:\n\n```\ne30fe18e4445eca34de59e742232a36ea252ea59208b517d30617dc8d053bb25  novrin-memory-guard-1.3.0-universal.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/tag/v1.3.0",
+          "sha256": "323f1de5d7a62772f77faa0ffe37b5a59d63b86e3fa5731ce8b38722357ce654"
+        },
+        "macos": {
+          "fileName": "novrin-memory-guard-1.3.0-universal.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/download/v1.3.0/novrin-memory-guard-1.3.0-universal.dmg",
+          "size": 3791816,
+          "versionName": "1.3.0",
+          "releasedAt": "2026-12-22T16:11:39Z",
+          "releaseNotes": "- Mac: Memory Guard now looks after the whole Mac, in a new window with a colour and a glass emblem for each section.\n  - **Smart Care** checks everything in one go and cleans only what you tick.\n  - **Junk Cleanup**: app and browser caches, logs, developer leftovers, Mail attachment copies and the Trash.\n  - **Protection**: browsing history and cookies, app permissions, and a shortcut to Novrin Shield for malware scans.\n  - **Performance**: background items with switches, login items and upkeep tasks.\n  - **Applications**: uninstall an app with its data, find leftovers of deleted apps, check for updates.\n  - **My Clutter**: duplicates, similar photos, large and old files, old downloads.\n  - **Space Lens**: a map of what fills your home folder.\n- Mac: a menu-bar monitor shows memory, processor, disk, battery and network.\n- Nothing is removed until you confirm. Personal files and apps go to the Trash; only caches, logs, browsing data and\n  the Trash itself are deleted for good. One copy of every duplicate always stays.\n- The memory check-up, warnings and log are unchanged, under Memory. Linux has no changes in this version.\n\n\nSHA-256:\n\n```\n323f1de5d7a62772f77faa0ffe37b5a59d63b86e3fa5731ce8b38722357ce654  novrin-memory-guard-1.3.0-1.noarch.rpm\n```\n\nMac, SHA-256:\n\n```\ne30fe18e4445eca34de59e742232a36ea252ea59208b517d30617dc8d053bb25  novrin-memory-guard-1.3.0-universal.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/tag/v1.3.0",
+          "sha256": "e30fe18e4445eca34de59e742232a36ea252ea59208b517d30617dc8d053bb25"
+        }
+      },
+      "updatedAt": "2026-12-22T16:11:39Z"
     },
     {
       "id": "novrin-shield",
@@ -294,45 +333,6 @@
         }
       },
       "updatedAt": "2026-12-22T08:19:41Z"
-    },
-    {
-      "id": "novrin-memory-guard",
-      "name": "Novrin Memory Guard",
-      "developer": "BJTM Technologies",
-      "category": "System",
-      "tagline": "Steps in before your PC runs out of memory",
-      "description": "Memory Guard watches your PC's memory and steps in before the desktop stalls. When memory gets short it pauses background work such as file indexing and resumes it once things calm down. When memory is nearly full it names the apps using the most, with a button to close one. It keeps a log, so any slowdown can be explained later. For Novrin on the desktop; it never closes anything on its own.",
-      "icon": "icons/novrin-memory-guard.png",
-      "accent": "#3fa9ff",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard",
-      "screenshots": [],
-      "releases": {
-        "linux": {
-          "fileName": "novrin-memory-guard-1.2.0-1.noarch.rpm",
-          "url": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/download/v1.2.0/novrin-memory-guard-1.2.0-1.noarch.rpm",
-          "size": 103479,
-          "versionName": "1.2.0",
-          "releasedAt": "2026-12-21T22:43:44Z",
-          "releaseNotes": "- Memory Guard for Mac: a menu-bar app (Electron, Apple Silicon and Intel .dmg files) that watches\n  macOS's own memory pressure level plus free memory and swap. Five tiles: memory, apps, swap, safety\n  and history.\n- It lists the apps using the most memory, grouped by app, with Quit after you confirm. It never\n  quits anything by itself, never offers terminals or system apps, and never touches other users'\n  processes.\n- Warnings for low memory, growing apps and per-app budgets, each with Mute. The log is kept in\n  `~/Library/Application Support/Novrin Memory Guard/`.\n- Unlike the Linux version, it does not pause background work (macOS has no safe equivalent for a\n  normal app), says \"Quit\" instead of \"Close\", and uses the macOS pressure level instead of PSI.\n- The app is signed ad hoc, so macOS asks you to open it once from Privacy & Security.\n- The Mac window moves like the Linux widget: a check-up that lights each tile in turn, an animated memory gauge, moving app bars and a 7-day memory graph.\n\n\nSHA-256:\n\n```\n8b2c4af220f3f8365f1e4e0a2687320dc1d259efaa0a15aee586cd359687314d  novrin-memory-guard-1.2.0-1.noarch.rpm\n26c37720ebbab3b5c51249ed909aa1ce620ad94b46cc6650ac61b4f0b718217c  novrin-memory-guard-1.2.0-universal.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/tag/v1.2.0",
-          "sha256": "8b2c4af220f3f8365f1e4e0a2687320dc1d259efaa0a15aee586cd359687314d"
-        },
-        "macos": {
-          "fileName": "novrin-memory-guard-1.2.0-universal.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/download/v1.2.0/novrin-memory-guard-1.2.0-universal.dmg",
-          "size": 224349633,
-          "versionName": "1.2.0",
-          "releasedAt": "2026-12-21T22:43:44Z",
-          "releaseNotes": "- Memory Guard for Mac: a menu-bar app (Electron, Apple Silicon and Intel .dmg files) that watches\n  macOS's own memory pressure level plus free memory and swap. Five tiles: memory, apps, swap, safety\n  and history.\n- It lists the apps using the most memory, grouped by app, with Quit after you confirm. It never\n  quits anything by itself, never offers terminals or system apps, and never touches other users'\n  processes.\n- Warnings for low memory, growing apps and per-app budgets, each with Mute. The log is kept in\n  `~/Library/Application Support/Novrin Memory Guard/`.\n- Unlike the Linux version, it does not pause background work (macOS has no safe equivalent for a\n  normal app), says \"Quit\" instead of \"Close\", and uses the macOS pressure level instead of PSI.\n- The app is signed ad hoc, so macOS asks you to open it once from Privacy & Security.\n- The Mac window moves like the Linux widget: a check-up that lights each tile in turn, an animated memory gauge, moving app bars and a 7-day memory graph.\n\n\nSHA-256:\n\n```\n8b2c4af220f3f8365f1e4e0a2687320dc1d259efaa0a15aee586cd359687314d  novrin-memory-guard-1.2.0-1.noarch.rpm\n26c37720ebbab3b5c51249ed909aa1ce620ad94b46cc6650ac61b4f0b718217c  novrin-memory-guard-1.2.0-universal.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-memory-guard/releases/tag/v1.2.0",
-          "sha256": "26c37720ebbab3b5c51249ed909aa1ce620ad94b46cc6650ac61b4f0b718217c"
-        }
-      },
-      "updatedAt": "2026-12-21T22:43:44Z"
     },
     {
       "id": "aevora-kids",
