@@ -42,13 +42,18 @@ public enum Download {
     }
 }
 
-/// One download. The session calls it on one serial queue; `start` runs before the first call.
+/// One download. The session calls it on one serial queue. A task stopped before it began may end before `start`.
 private final class Job: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
     private let file: URL, expected: Int64?, progress: @Sendable (Int) -> Void
-    private var answer: CheckedContinuation<Void, any Error>?, failure: (any Error)?, last = -1
+    private var failure: (any Error)?, last = -1
+    private let lock = NSLock()
+    private var answer: CheckedContinuation<Void, any Error>?, result: Result<Void, any Error>?
 
     init(_ file: URL, _ expected: Int64?, _ progress: @escaping @Sendable (Int) -> Void) { self.file = file; self.expected = expected; self.progress = progress }
-    func start(_ task: URLSessionDownloadTask, _ answer: CheckedContinuation<Void, any Error>) { self.answer = answer; task.resume() }
+    func start(_ task: URLSessionDownloadTask, _ answer: CheckedContinuation<Void, any Error>) {
+        let early = lock.withLock { if result == nil { self.answer = answer }; return result }
+        if let early { answer.resume(with: early) } else { task.resume() }
+    }
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData: Int64, totalBytesWritten got: Int64, totalBytesExpectedToWrite whole: Int64) {
         let whole = whole > 0 ? whole : expected ?? 0
@@ -63,9 +68,10 @@ private final class Job: NSObject, URLSessionDownloadDelegate, @unchecked Sendab
         } catch { failure = error }
     }
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
-        if let error = failure ?? error {
-            answer?.resume(throwing: (error as? URLError)?.code == .cancelled ? CancellationError() : error)
-        } else { answer?.resume() }
-        answer = nil
+        let end: Result<Void, any Error> = if let error = failure ?? error {
+            .failure((error as? URLError)?.code == .cancelled ? CancellationError() : error)
+        } else { .success(()) }
+        let waiting = lock.withLock { result = end; defer { answer = nil }; return answer }
+        waiting?.resume(with: end)
     }
 }

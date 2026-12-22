@@ -50,4 +50,15 @@ private final class Stub: URLProtocol, @unchecked Sendable {
         task.cancel()
         await #expect(throws: CancellationError.self) { try await task.value }
     }
+    @Test func aDownloadStoppedBeforeItBeganStillEnds() async {
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let file = folder.appending(path: "f"), setup = stubbed
+        for _ in 0..<200 {
+            let task = Task {
+                withUnsafeCurrentTask { $0?.cancel() }
+                try await Download.fetch(URL(string: "https://x.example/slow")!, to: file, configuration: setup) { _ in }
+            }
+            await #expect(throws: CancellationError.self) { try await task.value }
+        }
+    }
 }

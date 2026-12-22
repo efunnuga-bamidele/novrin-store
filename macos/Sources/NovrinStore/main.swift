@@ -1,3 +1,3 @@
-//import StoreApp
+import StoreApp
 
 //Host.run()

@@ -69,7 +69,8 @@ public actor StoreService {
 
     private let places: Places, machine: Machine, site: URL, fetch: Fetch, watch: Watch
     private let records: JSONStore<[String: Record]>, settingsFile: JSONStore<Settings>
-    private var catalog: Catalog?
+    /// The list as it was last loaded.
+    public private(set) var catalog: Catalog?
     /// The apps being worked on, and where each one goes.
     private var working: [String: URL?] = [:]
 
@@ -280,6 +281,7 @@ public actor StoreService {
         let auto = settings().autoUpdate
         for (id, there) in try installed().sorted(by: { $0.key < $1.key }) {
             guard let app = catalog.app(id), let new = Self.update(app, there) else { continue }
+            try Task.checkCancellation()
             let item = UpdateReport.Item(id: id, name: app.name, version: new)
             if auto, there.isOurs, app.mac?.kind == .macapp {
                 // An app in use is left for the next check.
