@@ -431,6 +431,150 @@
           "asset": "^novrin\\-pdf\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-home",
+      "name": "Novrin Home",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "See how your home server is doing",
+      "description": "Shows how long your Linux home server has been on, its disks, temperatures, apps and services, VPN devices, backups and alerts. Nothing goes to a cloud: everything is measured and kept on your server.\n\nInstall the small server program first: novrin-home-server on the app's GitHub release page (github.com/efunnuga-bamidele/novrin-home/releases). Then pair this app with the code it shows. Use it at home or through your VPN; do not open its port to the internet.\n\nEarly version. Mac: Apple silicon (M1 or newer) and macOS 14 or later. It is not signed, so macOS blocks it the first time (open it once, then System Settings > Privacy & Security > Open Anyway), and Windows warns about an unknown publisher. It was tested with made-up servers only, and the Windows and Linux apps have not been opened on a real PC yet.",
+      "icon": "icons/novrin-home.png",
+      "accent": "#3a9a94",
+      "featured": false,
+      "repo": "novrin-home",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-home",
+          "asset": "^novrin\\-home\\-.*\\.dmg$"
+        },
+        {
+          "platform": "windows",
+          "kind": "github",
+          "repo": "novrin-home",
+          "asset": "^NovrinHome\\-.*\\.exe$"
+        },
+        {
+          "platform": "linux",
+          "kind": "github",
+          "repo": "novrin-home",
+          "asset": "^NovrinHome\\-.*\\.AppImage$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-remote",
+      "name": "Novrin Remote",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "See, control and wake your own computers",
+      "description": "See the screen of another computer of yours, use its mouse and keyboard, and wake it when it sleeps, at home or through your VPN. Everything goes directly from one to the other, encrypted; there is no account and no cloud. Being seen is off until you turn it on, only devices paired with a code get in, and a sign with a Disconnect button stays on the screen.\n\nA device that may control can do nearly everything you can do on that computer: pair only devices of your own. It can lock a computer, not unlock it. On Windows a held key can stay pressed when an administrator window opens. On Linux, typing at the computer does not win over the other device.\n\nEarly version. Mac: Apple silicon (M1 or newer) and macOS 14 or later. It is not signed, so macOS blocks it the first time (open it once, then System Settings > Privacy & Security > Open Anyway), and Windows warns about an unknown publisher. The systems were tested against each other on one Mac, not between real computers, and the Windows and Linux apps have not been opened on a real PC yet.",
+      "icon": "icons/novrin-remote.png",
+      "accent": "#ec4899",
+      "featured": false,
+      "repo": "novrin-remote",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-remote",
+          "asset": "^novrin\\-remote\\-.*\\.dmg$"
+        },
+        {
+          "platform": "windows",
+          "kind": "github",
+          "repo": "novrin-remote",
+          "asset": "^NovrinRemote\\-.*\\.exe$"
+        },
+        {
+          "platform": "linux",
+          "kind": "github",
+          "repo": "novrin-remote",
+          "asset": "^NovrinRemote\\-.*\\.AppImage$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-solar",
+      "name": "Novrin Solar",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Plan an off-grid solar system",
+      "description": "Works out the panels, battery, inverter, charge controller, cables and fuses for an off-grid or backup solar system. It never goes online.\n\nThe result is an estimate for planning. A qualified electrician must check the design, the protection and the earthing.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-solar.png",
+      "accent": "#f5b83d",
+      "featured": false,
+      "repo": "novrin-solar",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-solar",
+          "asset": "^novrin\\-solar\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-snap",
+      "name": "Novrin Snap",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Screenshots and screen recording for the Mac",
+      "description": "Take pictures of an area, a window or the whole screen, mark them up with arrows, text, blur and cover, copy text from the screen, and record it with sound. Nothing leaves your Mac.\n\nUse Cover, not Blur, for passwords and numbers. macOS asks for the Screen & System Audio Recording permission. Recording needs macOS 15 or later.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-snap.png",
+      "accent": "#d0407f",
+      "featured": false,
+      "repo": "novrin-snap",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-snap",
+          "asset": "^novrin\\-snap\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-tile",
+      "name": "Novrin Tile",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Put windows side by side with a shortcut",
+      "description": "Puts windows into halves, thirds, quarters and your own zones, with shortcuts or by dragging. It lives in the menu bar and never goes online.\n\nIt needs the Accessibility permission, which macOS asks of any app that moves windows. Use one window app at a time.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-tile.png",
+      "accent": "#3a9a94",
+      "featured": false,
+      "repo": "novrin-tile",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-tile",
+          "asset": "^novrin\\-tile\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-convert",
+      "name": "Novrin Convert",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Convert pictures, sound, video and documents",
+      "description": "Drop files or whole folders, choose what you want, and press Convert. Pictures to JPG, PNG, HEIC, WebP, AVIF, PDF and more; videos to MP4, MOV, GIF or only the sound; sound to M4A, WAV, AIFF or FLAC; Office files, text and web pages to PDF. Originals are never changed, and it does not use the internet.\n\nIt cannot make MP3, or open MKV, WebM, WMV and WMA. Page breaks, headers and footers of Word files are not kept exactly.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-convert.png",
+      "accent": "#5aa65a",
+      "featured": false,
+      "repo": "novrin-convert",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-convert",
+          "asset": "^novrin\\-convert\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-22T17:40:18Z",
+  "generatedAt": "2026-12-22T21:07:25Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,218 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-solar",
+      "name": "Novrin Solar",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Plan an off-grid solar system",
+      "description": "Works out the panels, battery, inverter, charge controller, cables and fuses for an off-grid or backup solar system. It never goes online.\n\nThe result is an estimate for planning. A qualified electrician must check the design, the protection and the earthing.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-solar.png",
+      "accent": "#f5b83d",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-solar",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-solar-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-solar/releases/download/v0.1.0/novrin-solar-0.1.0-arm64.dmg",
+          "size": 2293750,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T21:05:47Z",
+          "releaseNotes": "First version. Works out the panels, battery, inverter, charge controller, cables and fuses for an off-grid or backup solar system. It never goes online.\n\n**The result is an estimate for planning. A qualified electrician must check the design, the protection and the earthing.**\n\n**Before you install**\n- Early version. Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n16518a65cdda5b83494f8de4611a1991c105feeba77cf5e43179086bfd508d8e  novrin-solar-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-solar/releases/tag/v0.1.0",
+          "sha256": "16518a65cdda5b83494f8de4611a1991c105feeba77cf5e43179086bfd508d8e"
+        }
+      },
+      "updatedAt": "2026-12-22T21:05:47Z"
+    },
+    {
+      "id": "novrin-convert",
+      "name": "Novrin Convert",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Convert pictures, sound, video and documents",
+      "description": "Drop files or whole folders, choose what you want, and press Convert. Pictures to JPG, PNG, HEIC, WebP, AVIF, PDF and more; videos to MP4, MOV, GIF or only the sound; sound to M4A, WAV, AIFF or FLAC; Office files, text and web pages to PDF. Originals are never changed, and it does not use the internet.\n\nIt cannot make MP3, or open MKV, WebM, WMV and WMA. Page breaks, headers and footers of Word files are not kept exactly.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-convert.png",
+      "accent": "#5aa65a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-convert",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-convert-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-convert/releases/download/v0.1.0/novrin-convert-0.1.0-arm64.dmg",
+          "size": 2419942,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T21:05:42Z",
+          "releaseNotes": "First version. Convert pictures, sound, video and documents on your Mac.\n\n- Drop files or whole folders, choose what you want, and press Convert.\n- Pictures to JPG, PNG, HEIC, WebP, AVIF, TIFF, GIF, BMP or PDF. Videos to MP4, MOV, GIF or only the sound. Sound to M4A, WAV, AIFF or FLAC. Office files, text and web pages to PDF.\n- Originals are never changed, and nothing is replaced. It does not use the internet.\n\n**Good to know**\n- It cannot make MP3, or open MKV, WebM, WMV and WMA.\n- Page breaks, headers and footers of Word files are not kept exactly.\n\n**Before you install**\n- Early version. Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nce30b5ad9fbccf9d2efec8e597af836d23ff603f82ecfde2fb212e166b5cbbab  novrin-convert-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-convert/releases/tag/v0.1.0",
+          "sha256": "ce30b5ad9fbccf9d2efec8e597af836d23ff603f82ecfde2fb212e166b5cbbab"
+        }
+      },
+      "updatedAt": "2026-12-22T21:05:42Z"
+    },
+    {
+      "id": "novrin-tile",
+      "name": "Novrin Tile",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Put windows side by side with a shortcut",
+      "description": "Puts windows into halves, thirds, quarters and your own zones, with shortcuts or by dragging. It lives in the menu bar and never goes online.\n\nIt needs the Accessibility permission, which macOS asks of any app that moves windows. Use one window app at a time.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-tile.png",
+      "accent": "#3a9a94",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-tile",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-tile-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-tile/releases/download/v0.1.0/novrin-tile-0.1.0-arm64.dmg",
+          "size": 2103548,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T21:05:32Z",
+          "releaseNotes": "First version. Puts windows into halves, thirds, quarters and your own zones.\n\n- Shortcuts for every place; all of them can be changed.\n- Draw your own zones, then hold Shift while dragging a window and let go over one.\n- Drag a window to an edge or corner of the screen.\n- It never goes online.\n\n**Good to know**\n- Use one window app at a time: two can take the same shortcuts.\n- macOS 15 and later have their own snapping at the edges. While that is on, Tile leaves the edges to it.\n\n**Before you install**\n- Early version. Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- Tile needs the Accessibility permission, which macOS asks of any app that moves windows.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n449da677e8fcc6d114eaa8dc2eac8ab65604a4a9b89f05f2d0c3940e59dcdb0f  novrin-tile-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-tile/releases/tag/v0.1.0",
+          "sha256": "449da677e8fcc6d114eaa8dc2eac8ab65604a4a9b89f05f2d0c3940e59dcdb0f"
+        }
+      },
+      "updatedAt": "2026-12-22T21:05:32Z"
+    },
+    {
+      "id": "novrin-snap",
+      "name": "Novrin Snap",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Screenshots and screen recording for the Mac",
+      "description": "Take pictures of an area, a window or the whole screen, mark them up with arrows, text, blur and cover, copy text from the screen, and record it with sound. Nothing leaves your Mac.\n\nUse Cover, not Blur, for passwords and numbers. macOS asks for the Screen & System Audio Recording permission. Recording needs macOS 15 or later.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-snap.png",
+      "accent": "#d0407f",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-snap",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-snap-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-snap/releases/download/v0.1.0/novrin-snap-0.1.0-arm64.dmg",
+          "size": 2267571,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T21:05:23Z",
+          "releaseNotes": "First version. Screenshots and screen recording for the Mac.\n\n- Pictures of an area, a window or the whole screen. A new picture is on the clipboard straight away and opens for marking up.\n- Arrows, boxes, text, highlighting, blur, cover and crop, with undo.\n- Copy text from any part of the screen.\n- Record an area, a window's place or the whole screen, with the Mac's sound and your voice if you want them.\n- Nothing leaves your Mac.\n\n**Good to know**\n- Use Cover, not Blur, for passwords and numbers: someone may still guess large blurred letters.\n\n**Before you install**\n- Early version. Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later. Recording needs macOS 15 or later.\n- macOS asks you to allow Snap under Privacy & Security > Screen & System Audio Recording.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n85b39d4805fcb1a18e55c9e3d619aa3b5efaaab69a614a022c898e71a05fa13e  novrin-snap-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-snap/releases/tag/v0.1.0",
+          "sha256": "85b39d4805fcb1a18e55c9e3d619aa3b5efaaab69a614a022c898e71a05fa13e"
+        }
+      },
+      "updatedAt": "2026-12-22T21:05:23Z"
+    },
+    {
+      "id": "novrin-remote",
+      "name": "Novrin Remote",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "See, control and wake your own computers",
+      "description": "See the screen of another computer of yours, use its mouse and keyboard, and wake it when it sleeps, at home or through your VPN. Everything goes directly from one to the other, encrypted; there is no account and no cloud. Being seen is off until you turn it on, only devices paired with a code get in, and a sign with a Disconnect button stays on the screen.\n\nA device that may control can do nearly everything you can do on that computer: pair only devices of your own. It can lock a computer, not unlock it. On Windows a held key can stay pressed when an administrator window opens. On Linux, typing at the computer does not win over the other device.\n\nEarly version. Mac: Apple silicon (M1 or newer) and macOS 14 or later. It is not signed, so macOS blocks it the first time (open it once, then System Settings > Privacy & Security > Open Anyway), and Windows warns about an unknown publisher. The systems were tested against each other on one Mac, not between real computers, and the Windows and Linux apps have not been opened on a real PC yet.",
+      "icon": "icons/novrin-remote.png",
+      "accent": "#ec4899",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-remote",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-remote-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-remote/releases/download/v0.1.0/novrin-remote-0.1.0-arm64.dmg",
+          "size": 2875170,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T20:10:56Z",
+          "releaseNotes": "First version. See, control and wake your own computers from another device, at home or through your VPN.\n\n| For | File |\n|---|---|\n| Mac | `novrin-remote-0.1.0-arm64.dmg` |\n| Windows | `NovrinRemote-0.1.0-win-x64.exe` |\n| Linux | `NovrinRemote-0.1.0-linux-x86_64.AppImage` |\n| Waker: wakes your computers while you are away (a Linux computer at home that is always on) | `novrin-remote-waker-0.1.0.tar.gz` |\n\nOn the computer you want to see, choose **This computer**, turn it on and show a code. On the other one choose **Add a computer** and type the address and the code.\n\n**Good to know**\n- Being seen is off until you turn it on. While somebody is connected, a sign with a Disconnect button is on the screen.\n- A device that may control can do nearly everything you can do on that computer. Pair only devices of your own.\n- Nothing goes to a cloud. Use it at home or through your VPN; do not open its port to the internet.\n- It can lock a computer, not unlock it. There is no sound and no sending of files.\n- Android: there is no download yet. The app can be built from `android`.\n\n**Before you install**\n- Early version. The systems were tested against each other on one Mac with made-up screens, not between real computers, and the Windows and Linux apps have not been opened on a real PC yet.\n- Windows: when a program that runs as administrator comes to the front while a key is held from the other device, that key (Ctrl, for example) can stay pressed until somebody presses it at the computer.\n- Linux: typing at the computer does not win over the other device. Disconnect always works.\n- Mac: needs Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- Windows: it is not signed, so Windows warns about an unknown publisher.\n\nMore in [known faults](https://github.com/efunnuga-bamidele/novrin-remote/blob/main/docs/",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-remote/releases/tag/v0.1.0",
+          "sha256": "bdfc870e2a7d329277e671e3248462c323907073186fce18513a5695ee5c9350"
+        },
+        "windows": {
+          "fileName": "NovrinRemote-0.1.0-win-x64.exe",
+          "url": "https://github.com/efunnuga-bamidele/novrin-remote/releases/download/v0.1.0/NovrinRemote-0.1.0-win-x64.exe",
+          "size": 102701152,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T20:10:56Z",
+          "releaseNotes": "First version. See, control and wake your own computers from another device, at home or through your VPN.\n\n| For | File |\n|---|---|\n| Mac | `novrin-remote-0.1.0-arm64.dmg` |\n| Windows | `NovrinRemote-0.1.0-win-x64.exe` |\n| Linux | `NovrinRemote-0.1.0-linux-x86_64.AppImage` |\n| Waker: wakes your computers while you are away (a Linux computer at home that is always on) | `novrin-remote-waker-0.1.0.tar.gz` |\n\nOn the computer you want to see, choose **This computer**, turn it on and show a code. On the other one choose **Add a computer** and type the address and the code.\n\n**Good to know**\n- Being seen is off until you turn it on. While somebody is connected, a sign with a Disconnect button is on the screen.\n- A device that may control can do nearly everything you can do on that computer. Pair only devices of your own.\n- Nothing goes to a cloud. Use it at home or through your VPN; do not open its port to the internet.\n- It can lock a computer, not unlock it. There is no sound and no sending of files.\n- Android: there is no download yet. The app can be built from `android`.\n\n**Before you install**\n- Early version. The systems were tested against each other on one Mac with made-up screens, not between real computers, and the Windows and Linux apps have not been opened on a real PC yet.\n- Windows: when a program that runs as administrator comes to the front while a key is held from the other device, that key (Ctrl, for example) can stay pressed until somebody presses it at the computer.\n- Linux: typing at the computer does not win over the other device. Disconnect always works.\n- Mac: needs Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- Windows: it is not signed, so Windows warns about an unknown publisher.\n\nMore in [known faults](https://github.com/efunnuga-bamidele/novrin-remote/blob/main/docs/",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-remote/releases/tag/v0.1.0",
+          "sha256": "10832ebfd9f7857708c648088577f1d77b6b80dd8b53a57837027d4f416ad966"
+        },
+        "linux": {
+          "fileName": "NovrinRemote-0.1.0-linux-x86_64.AppImage",
+          "url": "https://github.com/efunnuga-bamidele/novrin-remote/releases/download/v0.1.0/NovrinRemote-0.1.0-linux-x86_64.AppImage",
+          "size": 106913161,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T20:10:56Z",
+          "releaseNotes": "First version. See, control and wake your own computers from another device, at home or through your VPN.\n\n| For | File |\n|---|---|\n| Mac | `novrin-remote-0.1.0-arm64.dmg` |\n| Windows | `NovrinRemote-0.1.0-win-x64.exe` |\n| Linux | `NovrinRemote-0.1.0-linux-x86_64.AppImage` |\n| Waker: wakes your computers while you are away (a Linux computer at home that is always on) | `novrin-remote-waker-0.1.0.tar.gz` |\n\nOn the computer you want to see, choose **This computer**, turn it on and show a code. On the other one choose **Add a computer** and type the address and the code.\n\n**Good to know**\n- Being seen is off until you turn it on. While somebody is connected, a sign with a Disconnect button is on the screen.\n- A device that may control can do nearly everything you can do on that computer. Pair only devices of your own.\n- Nothing goes to a cloud. Use it at home or through your VPN; do not open its port to the internet.\n- It can lock a computer, not unlock it. There is no sound and no sending of files.\n- Android: there is no download yet. The app can be built from `android`.\n\n**Before you install**\n- Early version. The systems were tested against each other on one Mac with made-up screens, not between real computers, and the Windows and Linux apps have not been opened on a real PC yet.\n- Windows: when a program that runs as administrator comes to the front while a key is held from the other device, that key (Ctrl, for example) can stay pressed until somebody presses it at the computer.\n- Linux: typing at the computer does not win over the other device. Disconnect always works.\n- Mac: needs Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- Windows: it is not signed, so Windows warns about an unknown publisher.\n\nMore in [known faults](https://github.com/efunnuga-bamidele/novrin-remote/blob/main/docs/",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-remote/releases/tag/v0.1.0",
+          "sha256": "24683f39e92683fb9ed10315b605db32eb5117aedea923db05406894f64ac1c0"
+        }
+      },
+      "updatedAt": "2026-12-22T20:10:56Z"
+    },
+    {
+      "id": "novrin-home",
+      "name": "Novrin Home",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "See how your home server is doing",
+      "description": "Shows how long your Linux home server has been on, its disks, temperatures, apps and services, VPN devices, backups and alerts. Nothing goes to a cloud: everything is measured and kept on your server.\n\nInstall the small server program first: novrin-home-server on the app's GitHub release page (github.com/efunnuga-bamidele/novrin-home/releases). Then pair this app with the code it shows. Use it at home or through your VPN; do not open its port to the internet.\n\nEarly version. Mac: Apple silicon (M1 or newer) and macOS 14 or later. It is not signed, so macOS blocks it the first time (open it once, then System Settings > Privacy & Security > Open Anyway), and Windows warns about an unknown publisher. It was tested with made-up servers only, and the Windows and Linux apps have not been opened on a real PC yet.",
+      "icon": "icons/novrin-home.png",
+      "accent": "#3a9a94",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-home",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-home-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-home/releases/download/v0.1.0/novrin-home-0.1.0-arm64.dmg",
+          "size": 2568590,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T19:00:15Z",
+          "releaseNotes": "First version. See how your home server is doing: how long it has been on, disks, temperatures, apps and services, VPN devices, backups and alerts.\n\n| For | File |\n|---|---|\n| Home server (Linux with systemd) and the web page | `novrin-home-server-0.1.0.tar.gz` |\n| Mac | `novrin-home-0.1.0-arm64.dmg` |\n| Windows | `NovrinHome-0.1.0-win-x64.exe` |\n| Linux | `NovrinHome-0.1.0-linux-x86_64.AppImage` |\n\nInstall the server first: unpack it, run `sudo ./server/install.sh`, then `sudo novrin-home-server pair`, and type the address and code into the app.\n\n**Good to know**\n- Nothing goes to a cloud. Use it at home or through your VPN; do not open its port to the internet.\n- Android: there is no download yet. The app can be built from `android`.\n\n**Before you install**\n- Early version. It was tested with made-up servers only, and the Windows and Linux apps have not been opened on a real PC yet.\n- Mac: needs Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- Windows: it is not signed, so Windows warns about an unknown publisher.\n\nSHA-256:\n\n```\n34ab21f6f5a10e0c08ffd4fdcb70f4915ec0cb7606c8071aa9f83091904b7aa2  novrin-home-0.1.0-arm64.dmg\n9b2ec319b4e9d8e6fb6c1e0c34b71e9ddb4c106ba5b6955e811708957ed94798  NovrinHome-0.1.0-win-x64.exe\n031183f28e246087e2a998e5da32418ea8f9ff3fc17781e425b6ec10ed216639  NovrinHome-0.1.0-linux-x86_64.AppImage\nc55bc387a21b407a10894674204f801507187e813488074efd1eb95903ec770e  novrin-home-server-0.1.0.tar.gz\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-home/releases/tag/v0.1.0",
+          "sha256": "34ab21f6f5a10e0c08ffd4fdcb70f4915ec0cb7606c8071aa9f83091904b7aa2"
+        },
+        "windows": {
+          "fileName": "NovrinHome-0.1.0-win-x64.exe",
+          "url": "https://github.com/efunnuga-bamidele/novrin-home/releases/download/v0.1.0/NovrinHome-0.1.0-win-x64.exe",
+          "size": 102672861,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T19:00:15Z",
+          "releaseNotes": "First version. See how your home server is doing: how long it has been on, disks, temperatures, apps and services, VPN devices, backups and alerts.\n\n| For | File |\n|---|---|\n| Home server (Linux with systemd) and the web page | `novrin-home-server-0.1.0.tar.gz` |\n| Mac | `novrin-home-0.1.0-arm64.dmg` |\n| Windows | `NovrinHome-0.1.0-win-x64.exe` |\n| Linux | `NovrinHome-0.1.0-linux-x86_64.AppImage` |\n\nInstall the server first: unpack it, run `sudo ./server/install.sh`, then `sudo novrin-home-server pair`, and type the address and code into the app.\n\n**Good to know**\n- Nothing goes to a cloud. Use it at home or through your VPN; do not open its port to the internet.\n- Android: there is no download yet. The app can be built from `android`.\n\n**Before you install**\n- Early version. It was tested with made-up servers only, and the Windows and Linux apps have not been opened on a real PC yet.\n- Mac: needs Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- Windows: it is not signed, so Windows warns about an unknown publisher.\n\nSHA-256:\n\n```\n34ab21f6f5a10e0c08ffd4fdcb70f4915ec0cb7606c8071aa9f83091904b7aa2  novrin-home-0.1.0-arm64.dmg\n9b2ec319b4e9d8e6fb6c1e0c34b71e9ddb4c106ba5b6955e811708957ed94798  NovrinHome-0.1.0-win-x64.exe\n031183f28e246087e2a998e5da32418ea8f9ff3fc17781e425b6ec10ed216639  NovrinHome-0.1.0-linux-x86_64.AppImage\nc55bc387a21b407a10894674204f801507187e813488074efd1eb95903ec770e  novrin-home-server-0.1.0.tar.gz\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-home/releases/tag/v0.1.0",
+          "sha256": "9b2ec319b4e9d8e6fb6c1e0c34b71e9ddb4c106ba5b6955e811708957ed94798"
+        },
+        "linux": {
+          "fileName": "NovrinHome-0.1.0-linux-x86_64.AppImage",
+          "url": "https://github.com/efunnuga-bamidele/novrin-home/releases/download/v0.1.0/NovrinHome-0.1.0-linux-x86_64.AppImage",
+          "size": 106913333,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T19:00:15Z",
+          "releaseNotes": "First version. See how your home server is doing: how long it has been on, disks, temperatures, apps and services, VPN devices, backups and alerts.\n\n| For | File |\n|---|---|\n| Home server (Linux with systemd) and the web page | `novrin-home-server-0.1.0.tar.gz` |\n| Mac | `novrin-home-0.1.0-arm64.dmg` |\n| Windows | `NovrinHome-0.1.0-win-x64.exe` |\n| Linux | `NovrinHome-0.1.0-linux-x86_64.AppImage` |\n\nInstall the server first: unpack it, run `sudo ./server/install.sh`, then `sudo novrin-home-server pair`, and type the address and code into the app.\n\n**Good to know**\n- Nothing goes to a cloud. Use it at home or through your VPN; do not open its port to the internet.\n- Android: there is no download yet. The app can be built from `android`.\n\n**Before you install**\n- Early version. It was tested with made-up servers only, and the Windows and Linux apps have not been opened on a real PC yet.\n- Mac: needs Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- Windows: it is not signed, so Windows warns about an unknown publisher.\n\nSHA-256:\n\n```\n34ab21f6f5a10e0c08ffd4fdcb70f4915ec0cb7606c8071aa9f83091904b7aa2  novrin-home-0.1.0-arm64.dmg\n9b2ec319b4e9d8e6fb6c1e0c34b71e9ddb4c106ba5b6955e811708957ed94798  NovrinHome-0.1.0-win-x64.exe\n031183f28e246087e2a998e5da32418ea8f9ff3fc17781e425b6ec10ed216639  NovrinHome-0.1.0-linux-x86_64.AppImage\nc55bc387a21b407a10894674204f801507187e813488074efd1eb95903ec770e  novrin-home-server-0.1.0.tar.gz\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-home/releases/tag/v0.1.0",
+          "sha256": "031183f28e246087e2a998e5da32418ea8f9ff3fc17781e425b6ec10ed216639"
+        }
+      },
+      "updatedAt": "2026-12-22T19:00:15Z"
     },
     {
       "id": "novrin-memory-guard",
