@@ -500,5 +500,15 @@
     "label": null,
     "sha256": "f15fdf40d8dfa1032cf457bac6352ef1b19ad40c20429fe43621ea603e058bcc",
     "size": 23074573
+  },
+  "gh:920712386:2026-12-22T09:27:15Z": {
+    "packageName": "org.aevora.home",
+    "versionCode": 511764,
+    "versionName": "1.0.511764",
+    "minSdk": 29,
+    "targetSdk": 35,
+    "label": "Novrin",
+    "sha256": "aae883f4bb9d021b97e8a4e39d9bb913eff6f971caacc8bea8f819c76b2a0724",
+    "size": 27569564
   }
 }

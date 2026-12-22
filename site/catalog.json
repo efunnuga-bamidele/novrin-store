@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-22T08:20:31Z",
+  "generatedAt": "2026-12-22T09:28:22Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,38 @@
         }
       },
       "updatedAt": "2026-12-21T22:22:51Z"
+    },
+    {
+      "id": "aevora-launcher",
+      "name": "Novrin",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "Your home screen, your apps and your smart home in one place.",
+      "description": "The Novrin home screen for Android tablets and phones. Open your apps and tools from one side menu, and keep favourites and side panels close by. My Home shows your own Home Assistant dashboard, with its rooms, charts, buttons and live camera, and lets you add devices to it. Also has a lock screen look, standby, Steam Toolkit, backup and app updates. Built for the Galaxy Tab S9 FE and the POCO X7.",
+      "icon": "icons/aevora-launcher.png?v=1797192576",
+      "accent": "#7c5cff",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-android",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "Novrin-1.0.511764.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-android/releases/download/launcher-1.0.511764/Novrin-1.0.511764.apk",
+          "size": 27569564,
+          "versionName": "1.0.511764",
+          "releasedAt": "2026-12-22T09:27:16Z",
+          "releaseNotes": "What's new\n- My Home now shows your own Home Assistant dashboard: the same pages, groups, names, colours, charts and buttons.\n- Live camera, also full screen, with sound and turn buttons.\n- Add a device to My Home, or remove one. It is saved to your Home Assistant dashboard.\n- Novrin asks first before switching anything that looks like a door, gate, garage, lock or alarm.\n- New home screen and side menu, lock screen look and side panels.\n\nMy Home needs Home Assistant on your own network. If Novrin is already installed, install this over it: your settings stay.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-android/releases/tag/launcher-1.0.511764",
+          "sha256": "aae883f4bb9d021b97e8a4e39d9bb913eff6f971caacc8bea8f819c76b2a0724",
+          "packageName": "org.aevora.home",
+          "versionCode": 511764,
+          "minSdk": 29,
+          "targetSdk": 35
+        }
+      },
+      "updatedAt": "2026-12-22T09:27:16Z"
     },
     {
       "id": "novrin-toolbox",
@@ -445,38 +477,6 @@
         }
       },
       "updatedAt": "2026-12-13T19:44:05Z"
-    },
-    {
-      "id": "aevora-launcher",
-      "name": "Novrin",
-      "developer": "BJTM Technologies",
-      "category": "System",
-      "tagline": "The Novrin home screen and system layer.",
-      "description": "The Novrin launcher: My Home, Steam Toolkit, side sliders, standby, backup and app updates, built for the Galaxy Tab S9 FE and the POCO X7.",
-      "icon": "icons/aevora-launcher.png?v=1797192576",
-      "accent": "#7c5cff",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-android",
-      "screenshots": [],
-      "releases": {
-        "android": {
-          "fileName": "Novrin-1.0.499412.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-android/releases/download/launcher-1.0.499412/Novrin-1.0.499412.apk",
-          "size": 22490876,
-          "versionName": "1.0.499412",
-          "releasedAt": "2026-12-13T19:33:39Z",
-          "releaseNotes": "Built from fd43272. Install on the tablet or phone; the in-app updater compares the build number.",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-android/releases/tag/launcher-1.0.499412",
-          "sha256": "61a79a6a6d6fdd02004e603467e3853a579a5d8e8a83fa0cd23132d7a2cca9f3",
-          "packageName": "org.aevora.home",
-          "versionCode": 499412,
-          "minSdk": 29,
-          "targetSdk": 35
-        }
-      },
-      "updatedAt": "2026-12-13T19:33:39Z"
     },
     {
       "id": "aevora-echo",
