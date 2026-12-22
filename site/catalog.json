@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-22T15:35:21Z",
+  "generatedAt": "2026-12-22T15:35:59Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -79,7 +79,7 @@
       "tagline": "Read, mark, sign and put together PDFs",
       "description": "Search, highlight, comment, draw, fill in forms and place your signature. Reorder, combine and split pages, add pictures or scans, then print or export. It never goes online: your files stay on your Mac. A signature here is a picture of your name, not a digital certificate.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
       "icon": "icons/novrin-pdf.png",
-      "accent": "#3fa9ff",
+      "accent": "#e5484d",
       "featured": false,
       "iconUrl": null,
       "repoUrl": "https://github.com/efunnuga-bamidele/novrin-pdf",
