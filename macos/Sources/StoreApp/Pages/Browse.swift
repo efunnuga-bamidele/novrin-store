@@ -86,7 +86,7 @@ struct ListPage: View {
     private func chip(_ text: String, _ category: String?) -> some View {
         let isOn = model.category == category
         return Button { model.category = category } label: {
-            Text(text).font(.system(size: 13, weight: .medium)).padding(.horizontal, 15).frame(height: 30)
+            Text(text.count > 40 ? text.prefix(40) + "…" : text).font(.system(size: 13, weight: .medium)).padding(.horizontal, 15).frame(height: 30)
                 .background(.white.opacity(isOn ? 0.92 : 0.12), in: .capsule).foregroundStyle(isOn ? Tone.ink : .white).overlay(Capsule().strokeBorder(.white.opacity(0.14)))
         }
         .buttonStyle(Press(scale: 0.95)).animation(.lift, value: isOn).accessibilityAddTraits(isOn ? .isSelected : [])

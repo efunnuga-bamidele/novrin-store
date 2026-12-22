@@ -49,12 +49,13 @@ import SwiftUI
                 guard !launch.isTrial else { return }
                 if on { if !LoginItem.isOn, !LoginItem.needsApproval { try LoginItem.set(true) } } else if LoginItem.isOn || LoginItem.needsApproval { try LoginItem.set(false) }
             },
-            restart: { swap in
+            restart: { [weak self] swap in
                 try swap.schedule(after: getpid())
-                NSApp.terminate(nil)
+                self?.quit()
             })
         model = StoreModel(service: service, mac: mac, site: launch.site, version: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0")
-        jobs.append(Task { [weak self] in for await (id, stage) in stages { self?.model.progress(id, stage) } })
+        // Never cancelled: quitting waits for its last word.
+        Task { [weak self] in for await (id, stage) in stages { self?.model.progress(id, stage) } }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -79,7 +80,7 @@ import SwiftUI
             if window == nil {
                 // Opened at login: its work is done. A notice that was clicked opens it again.
                 try? await Task.sleep(for: .seconds(15))
-                if window == nil, !model.isWorking { return NSApp.terminate(nil) }
+                if window == nil, !model.isWorking { return quit() }
             }
             for _ in 0..<72 where !Task.isCancelled { // six hours, with a look at the list every five minutes
                 try? await Task.sleep(for: .seconds(300), tolerance: .seconds(20))
@@ -89,6 +90,9 @@ import SwiftUI
     }
 
     // MARK: Links, the Dock and quitting
+
+    /// Not straight from a task: quitting waits for work that needs the main queue, and the task would be holding it.
+    func quit() { RunLoop.main.perform(inModes: [.common]) { MainActor.assumeIsolated { NSApp.terminate(nil) } } }
 
     func application(_ application: NSApplication, open urls: [URL]) {
         guard let url = urls.last(where: { $0.scheme == "novrin" }) else { return }
@@ -135,7 +139,7 @@ import SwiftUI
         window?.contentView = nil; window?.delegate = nil; window = nil
         jobs.append(Task {
             while model.isWorking { try? await Task.sleep(for: .milliseconds(300)) }
-            if window == nil { NSApp.terminate(nil) }
+            if window == nil { quit() }
         })
     }
 

@@ -42,7 +42,7 @@ import StoreCore
         case "size": let n = rest.split(separator: " ").compactMap { Double($0) }; if n.count == 2 { app.window?.setContentSize(NSSize(width: n[0], height: n[1])) }
         case "scroll": scroll(app.window?.contentView, Double(rest) ?? 0)
         case "close": app.window?.performClose(nil)
-        case "quit": NSApp.terminate(nil)
+        case "quit": app.quit()
         default: break
         }
         write()
