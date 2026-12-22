@@ -371,6 +371,46 @@
           "asset": "^novrin\\-memory\\-guard\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-toolbox",
+      "name": "Novrin Toolbox",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Clipboard history and small tools for the Mac",
+      "description": "Small tools for the Mac in one menu-bar app. The first is Clip, a clipboard history: press Control + Command + V in any app, choose an item, and it is pasted. Copies that apps mark as secret, as password managers do, are not kept. Nothing leaves your Mac; the history is stored there unencrypted.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-toolbox.png",
+      "accent": "#3fa9ff",
+      "featured": false,
+      "repo": "novrin-toolbox",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-toolbox",
+          "asset": "^novrin\\-toolbox\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-launch",
+      "name": "Novrin Launch",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Open anything on the Mac from one search box",
+      "description": "Press Option + Space in any app to open apps, files, System Settings pages and your own quick actions. Launch also works out sums and converts units, and puts what you open most first. It never goes online itself: words go to a website only when you choose a web row.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-launch.png",
+      "accent": "#3fa9ff",
+      "featured": false,
+      "repo": "novrin-launch",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-launch",
+          "asset": "^novrin\\-launch\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }

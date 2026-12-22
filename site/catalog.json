@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-22T03:15:17Z",
+  "generatedAt": "2026-12-22T07:39:14Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,62 @@
         }
       },
       "updatedAt": "2026-12-21T22:22:51Z"
+    },
+    {
+      "id": "novrin-launch",
+      "name": "Novrin Launch",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Open anything on the Mac from one search box",
+      "description": "Press Option + Space in any app to open apps, files, System Settings pages and your own quick actions. Launch also works out sums and converts units, and puts what you open most first. It never goes online itself: words go to a website only when you choose a web row.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-launch.png",
+      "accent": "#3fa9ff",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-launch",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-launch-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-launch/releases/download/v0.1.0/novrin-launch-0.1.0-arm64.dmg",
+          "size": 2295993,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T07:38:55Z",
+          "releaseNotes": "First version. Open apps, files, settings and quick actions from one search box.\n\n- Press Option + Space in any app. If that shortcut is taken, Launch picks another and shows it.\n- Works out sums and units, such as `15% of 80` or `5 ft 6 in to cm`.\n- Quick actions: your own keywords for websites, files and Apple Shortcuts.\n- Launch never goes online itself. Words go to a website only when you choose a web row.\n\n**Before you install**\n- Early version. Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nae77bacf95492335d6178db63d72bf9146cb66bb8b6ce8631a0b7e33019119fa  novrin-launch-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-launch/releases/tag/v0.1.0",
+          "sha256": "ae77bacf95492335d6178db63d72bf9146cb66bb8b6ce8631a0b7e33019119fa"
+        }
+      },
+      "updatedAt": "2026-12-22T07:38:55Z"
+    },
+    {
+      "id": "novrin-toolbox",
+      "name": "Novrin Toolbox",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Clipboard history and small tools for the Mac",
+      "description": "Small tools for the Mac in one menu-bar app. The first is Clip, a clipboard history: press Control + Command + V in any app, choose an item, and it is pasted. Copies that apps mark as secret, as password managers do, are not kept. Nothing leaves your Mac; the history is stored there unencrypted.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-toolbox.png",
+      "accent": "#3fa9ff",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-toolbox",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-toolbox-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-toolbox/releases/download/v0.1.0/novrin-toolbox-0.1.0-arm64.dmg",
+          "size": 2116231,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-22T07:38:51Z",
+          "releaseNotes": "First version. Small tools for the Mac in one menu-bar app, starting with **Clip**, a clipboard history.\n\n- Press Control + Command + V in any app, choose an item, and it is pasted.\n- Copies that apps mark as secret, as password managers do, are not kept. You can also list apps to leave out.\n- The app never goes online. The history stays on your Mac and is not encrypted.\n\n**Before you install**\n- Early version. Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- Pasting straight into other apps needs the Accessibility permission. Without it, Clip copies the item and you press Command + V.\n\nSHA-256:\n\n```\nd65b4bd63335d9e9410bceeb125cef41612c7d2e830160dc73e3094ca8fe8020  novrin-toolbox-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-toolbox/releases/tag/v0.1.0",
+          "sha256": "d65b4bd63335d9e9410bceeb125cef41612c7d2e830160dc73e3094ca8fe8020"
+        }
+      },
+      "updatedAt": "2026-12-22T07:38:51Z"
     },
     {
       "id": "novrin-memory-guard",
