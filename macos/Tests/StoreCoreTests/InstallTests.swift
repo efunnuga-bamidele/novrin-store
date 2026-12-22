@@ -190,11 +190,25 @@ import Testing
         for folder in [mount, f.places.temporary.appending(path: "download-\(id)/x")] { try files.createDirectory(at: folder, withIntermediateDirectories: true) }
         _ = try f.publish("chat", "Novrin Chat", "1.0", dmg: true)
         let image = try #require(f.names(f.root.appending(path: "made")).first { $0.hasSuffix(".dmg") })
-        try f.tool("/usr/bin/hdiutil", "attach", "-nobrowse", "-readonly", "-mountpoint", mount.path, f.root.appending(path: "made/\(image)").path)
+        try await MacApps.attach(f.root.appending(path: "made/\(image)"), at: mount)
         #expect(f.names(mount).contains("Novrin Chat.app"))
         await f.service.tidy()
         #expect(f.names(f.places.temporary).isEmpty)
         #expect(f.names(f.applications).count == 2 && !f.names(f.applications).contains(".novrin-staging-\(id)"))
+    }
+    @Test func aDiskLeftAttachedWithoutItsVolumeIsEjected() async throws {
+        let f = try Fixture(), folder = f.places.temporary.appending(path: "download-\(UUID().uuidString)")
+        _ = try f.publish("chat", "Novrin Chat", "1.0", dmg: true)
+        let image = try #require(f.names(f.root.appending(path: "made")).first { $0.hasSuffix(".dmg") })
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try FileManager.default.moveItem(at: f.root.appending(path: "made/\(image)"), to: folder.appending(path: image))
+        // On a busy Mac macOS sometimes refuses the first time.
+        for _ in 0..<5 where await MacApps.disks(from: folder).isEmpty { try? f.tool("/usr/bin/hdiutil", "attach", "-nomount", "-readonly", folder.appending(path: image).path) }
+        let disks = await MacApps.disks(from: folder)
+        #expect(disks.count == 1)
+        await f.service.tidy()
+        // The file is gone with its folder; the disk must be too.
+        #expect(disks.allSatisfy { !FileManager.default.fileExists(atPath: $0) } && !FileManager.default.fileExists(atPath: folder.path))
     }
     @Test func uninstallMovesTheAppToTheTrash() async throws {
         let f = try Fixture(), trash = f.root.appending(path: "trash.app")

@@ -92,7 +92,7 @@ public actor StoreService {
     }
 
     /// Clears what an install that was cut off (a crash, a power cut) left behind. Before anything else is started.
-    public func tidy() async { await tidy { try? await MacApps.run("/usr/bin/hdiutil", ["detach", $0.path, "-force"]) } }
+    public func tidy() async { await tidy { _ = try? await MacApps.run("/usr/bin/hdiutil", ["detach", $0.path, "-force"]) } }
     func tidy(detach: @Sendable (URL) async -> Void) async {
         let files = FileManager.default
         func inside(_ folder: URL, _ start: String) -> [URL] {
@@ -107,7 +107,10 @@ public actor StoreService {
             await detach(image)
             rmdir(image.path)
         }
-        for folder in downloads { try? files.removeItem(at: folder) }
+        for folder in downloads {
+            await MacApps.eject(nil, from: folder)
+            try? files.removeItem(at: folder)
+        }
         // One with an old copy in it may hold the only one there is.
         for folder in stagings where !MacApps.exists(folder.appending(path: "old.app")) { try? files.removeItem(at: folder) }
     }

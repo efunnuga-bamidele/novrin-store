@@ -59,7 +59,8 @@ final class Fixture: @unchecked Sendable {
         let file = root.appending(path: "made/\(id)-\(version)-\(UUID().uuidString.prefix(6)).\(dmg ? "dmg" : "zip")")
         if dmg {
             try FileManager.default.createSymbolicLink(at: made.appending(path: "Applications"), withDestinationURL: URL(filePath: "/Applications"))
-            try tool("/usr/bin/hdiutil", "create", "-quiet", "-srcfolder", made.path, "-format", "UDZO", file.path)
+            // Not "create": it attaches a disk to fill it, and on a busy Mac leaves it attached.
+            try tool("/usr/bin/hdiutil", "makehybrid", "-hfs", "-o", file.path, made.path)
         } else { try tool("/usr/bin/ditto", "-c", "-k", "--keepParent", app.path, file.path) }
         return try publish(id, name, version, file: file, extra: extra)
     }

@@ -56,24 +56,26 @@ public struct InstalledBundle: Sendable, Equatable {
 
 /// Gets apps out of downloads and into place.
 enum MacApps {
-    /// Runs a tool to its end; it can't be asked questions.
-    static func run(_ tool: String, _ arguments: [String]) async throws {
-        try await withCheckedThrowingContinuation { (answer: CheckedContinuation<Void, any Error>) in
+    /// Runs a tool to its end; it can't be asked questions. Returns what it printed when `reading`.
+    @discardableResult static func run(_ tool: String, _ arguments: [String], reading: Bool = false) async throws -> Data {
+        try await withCheckedThrowingContinuation { (answer: CheckedContinuation<Data, any Error>) in
             DispatchQueue.global(qos: .userInitiated).async {
                 let process = Process(), pipe = Pipe()
                 process.executableURL = URL(filePath: tool)
                 process.arguments = arguments
                 process.standardInput = FileHandle.nullDevice // an image with a licence to accept fails instead of waiting
-                process.standardOutput = FileHandle.nullDevice
-                process.standardError = pipe
+                process.standardOutput = reading ? pipe : FileHandle.nullDevice
+                process.standardError = reading ? FileHandle.nullDevice : pipe
                 let ended = DispatchSemaphore(value: 0) // waitUntilExit can miss the end of a program
                 process.terminationHandler = { _ in ended.signal() }
                 do {
                     try process.run()
-                    let said = String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
+                    let said = pipe.fileHandleForReading.readDataToEndOfFile()
                     ended.wait()
-                    guard process.terminationStatus == 0 else { throw StoreError("The download couldn't be opened. \(said)") }
-                    answer.resume()
+                    guard process.terminationStatus == 0 else {
+                        throw StoreError("The download couldn't be opened. \(String(decoding: said, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines))")
+                    }
+                    answer.resume(returning: said)
                 } catch { answer.resume(throwing: error) }
             }
         }
@@ -105,15 +107,39 @@ enum MacApps {
         let mount = temporary.appending(path: "image-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: mount, withIntermediateDirectories: true)
         defer { rmdir(mount.path) } // only when empty: never into an image that is still open
-        try await run("/usr/bin/hdiutil", ["attach", "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", mount.path, file.path])
+        try await attach(file, at: mount)
         do {
             let source = try find(in: mount), copy = folder.appending(path: source.lastPathComponent)
             try await run("/usr/bin/ditto", [source.path, copy.path])
-            try? await run("/usr/bin/hdiutil", ["detach", mount.path, "-force"])
+            await eject(mount, from: file.deletingLastPathComponent())
             return copy
         } catch {
-            try? await run("/usr/bin/hdiutil", ["detach", mount.path, "-force"])
+            await eject(mount, from: file.deletingLastPathComponent())
             throw error
+        }
+    }
+    /// On a busy Mac this can fail half-way, with the disk attached but not mounted. Then it is ejected and tried once more.
+    static func attach(_ file: URL, at mount: URL) async throws {
+        let how = ["attach", "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", mount.path, file.path], folder = file.deletingLastPathComponent()
+        do { try await run("/usr/bin/hdiutil", how) } catch {
+            await eject(mount, from: folder)
+            do { try await run("/usr/bin/hdiutil", how) } catch { await eject(mount, from: folder); throw error }
+        }
+    }
+    /// Closes the image at `mount`, and any image file in `folder` that is still attached.
+    static func eject(_ mount: URL?, from folder: URL) async {
+        if let mount { _ = try? await run("/usr/bin/hdiutil", ["detach", mount.path, "-force"]) }
+        for disk in await disks(from: folder) { _ = try? await run("/usr/bin/hdiutil", ["detach", disk, "-force"]) }
+    }
+    /// The attached disks whose image file is in `folder`.
+    static func disks(from folder: URL) async -> [String] {
+        guard let real = realpath(folder.path, nil) else { return [] }
+        defer { free(real) }
+        let start = String(cString: real) + "/"
+        guard let data = try? await run("/usr/bin/hdiutil", ["info", "-plist"], reading: true),
+              let info = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any], let images = info["images"] as? [[String: Any]] else { return [] }
+        return images.filter { ($0["image-path"] as? String)?.hasPrefix(start) == true }.compactMap {
+            ($0["system-entities"] as? [[String: Any]])?.compactMap { $0["dev-entry"] as? String }.min { $0.count < $1.count } // the whole disk
         }
     }
 
