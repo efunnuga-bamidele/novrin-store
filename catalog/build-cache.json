@@ -530,5 +530,25 @@
     "label": null,
     "sha256": "110e18d34f00a99aa1b836f375ad018368895efb28c657f8a4b61876cc495cd3",
     "size": 23074573
+  },
+  "gh:946078007:2026-12-26T11:27:56Z": {
+    "packageName": "org.novrin.kids",
+    "versionCode": 400,
+    "versionName": "0.4.0",
+    "minSdk": 29,
+    "targetSdk": 37,
+    "label": null,
+    "sha256": "4304b8b9d4912ab0229040f29b8c5ff414bbeeee6d7d8de82b313900f744e322",
+    "size": 27850479
+  },
+  "gh:946078012:2026-12-26T11:27:56Z": {
+    "packageName": "org.novrin.parent",
+    "versionCode": 400,
+    "versionName": "0.4.0",
+    "minSdk": 29,
+    "targetSdk": 37,
+    "label": null,
+    "sha256": "c8855a324cce474d4fefc7d2d8502321dd3a0dab988509aef7b5014e52303d98",
+    "size": 29589612
   }
 }
