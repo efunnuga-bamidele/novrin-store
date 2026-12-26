@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-26T14:50:39Z",
+  "generatedAt": "2026-12-26T16:42:54Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -86,34 +86,34 @@
       "screenshots": [],
       "releases": {
         "android": {
-          "fileName": "NovrinKids-Android-v0.4.1.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.4.1/NovrinKids-Android-v0.4.1.apk",
-          "size": 27866867,
-          "versionName": "0.4.1",
-          "releasedAt": "2026-12-26T14:46:38Z",
-          "releaseNotes": "Novrin Kids for Windows v0.4.1\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.4.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.4.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\nLaptops on this version or later update themselves from verified releases (see \"Automatic updates\" in the guide).\r\nA laptop installed with an older version needs this installer run once more to get automatic updates.\r\n\r\n\nNovrin Kids Android v0.4.1. For QR setup use provisioning-v0.4.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). NovrinParent-Android-v0.4.1.apk is Novrin Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
+          "fileName": "NovrinKids-Android-v0.5.0.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.5.0/NovrinKids-Android-v0.5.0.apk",
+          "size": 28752094,
+          "versionName": "0.5.0",
+          "releasedAt": "2026-12-26T16:20:23Z",
+          "releaseNotes": "Novrin Kids for Windows v0.5.0\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.5.0.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.5.0\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser childname -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n### If the child has no Windows account yet\r\n\r\nIf `Get-LocalUser | Select-Object Name, FullName, Enabled` shows no account for the child (only your own administrator account), let the installer create a **Standard** account. Run `install.ps1` directly, in the same administrator PowerShell window; it asks for the child's new password (nothing shows while you type):\r\n\r\n```powershell\r\nSet-ExecutionPolicy -Scope Process Bypass -Force\r\n.\\Install-NovrinKids.ps1 -ChildUser childname -ChildPassword (Read-Host -AsSecureString 'Password for childname') -EnrolCode \"1234 5678\"\r\n```\r\n\r\n- Replace `childname` with a short name without spaces, and `1234 5678` with the setup code from Novrin Parent (codes expire; make a new one if it is refused).\r\n- An account name with a space must be in quotes: `-ChildUser \"First Last\"`.\r\n- Give your own administrator account a password only adults know (`net user <YourAccount> *`), or the child can sign in to it and avoid the controls.\r\n- Then sign out and let the child sign ",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.4.1",
-          "sha256": "93a069a920418f1088dd4b8dc5132c18dd976392965fa1d111ab6c34ad585033",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.5.0",
+          "sha256": "0816d76ddb53c9ccdd3797835992cd46d91b64abe6e74eb91a111b07595f8537",
           "packageName": "org.novrin.kids",
-          "versionCode": 401,
+          "versionCode": 500,
           "minSdk": 29,
           "targetSdk": 37
         },
         "windows": {
-          "fileName": "NovrinKids-Windows-v0.4.1.zip",
-          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.4.1/NovrinKids-Windows-v0.4.1.zip",
-          "size": 96433572,
-          "versionName": "0.4.1",
-          "releasedAt": "2026-12-26T14:46:38Z",
-          "releaseNotes": "Novrin Kids for Windows v0.4.1\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.4.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.4.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\nLaptops on this version or later update themselves from verified releases (see \"Automatic updates\" in the guide).\r\nA laptop installed with an older version needs this installer run once more to get automatic updates.\r\n\r\n\nNovrin Kids Android v0.4.1. For QR setup use provisioning-v0.4.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). NovrinParent-Android-v0.4.1.apk is Novrin Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
+          "fileName": "NovrinKids-Windows-v0.5.0.zip",
+          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.5.0/NovrinKids-Windows-v0.5.0.zip",
+          "size": 162940940,
+          "versionName": "0.5.0",
+          "releasedAt": "2026-12-26T16:20:23Z",
+          "releaseNotes": "Novrin Kids for Windows v0.5.0\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.5.0.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.5.0\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser childname -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n### If the child has no Windows account yet\r\n\r\nIf `Get-LocalUser | Select-Object Name, FullName, Enabled` shows no account for the child (only your own administrator account), let the installer create a **Standard** account. Run `install.ps1` directly, in the same administrator PowerShell window; it asks for the child's new password (nothing shows while you type):\r\n\r\n```powershell\r\nSet-ExecutionPolicy -Scope Process Bypass -Force\r\n.\\Install-NovrinKids.ps1 -ChildUser childname -ChildPassword (Read-Host -AsSecureString 'Password for childname') -EnrolCode \"1234 5678\"\r\n```\r\n\r\n- Replace `childname` with a short name without spaces, and `1234 5678` with the setup code from Novrin Parent (codes expire; make a new one if it is refused).\r\n- An account name with a space must be in quotes: `-ChildUser \"First Last\"`.\r\n- Give your own administrator account a password only adults know (`net user <YourAccount> *`), or the child can sign in to it and avoid the controls.\r\n- Then sign out and let the child sign ",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.4.1",
-          "sha256": "808464fa52c16d235cfbde1a309685d66139deac175cfd2b474c560236613933",
-          "installGuide": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.4.1"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.5.0",
+          "sha256": "400280aeb887442b43f5041c64e6a7bce582a32fa3d0a73b8681a28140651478",
+          "installGuide": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.5.0"
         }
       },
-      "updatedAt": "2026-12-26T14:46:38Z"
+      "updatedAt": "2026-12-26T16:20:23Z"
     },
     {
       "id": "aevora-parent",
@@ -130,22 +130,22 @@
       "screenshots": [],
       "releases": {
         "android": {
-          "fileName": "NovrinParent-Android-v0.4.1.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.4.1/NovrinParent-Android-v0.4.1.apk",
+          "fileName": "NovrinParent-Android-v0.5.0.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-kids/releases/download/v0.5.0/NovrinParent-Android-v0.5.0.apk",
           "size": 29671532,
-          "versionName": "0.4.1",
-          "releasedAt": "2026-12-26T14:46:38Z",
-          "releaseNotes": "Novrin Kids for Windows v0.4.1\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.4.1.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.4.1\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser tobi -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\nLaptops on this version or later update themselves from verified releases (see \"Automatic updates\" in the guide).\r\nA laptop installed with an older version needs this installer run once more to get automatic updates.\r\n\r\n\nNovrin Kids Android v0.4.1. For QR setup use provisioning-v0.4.1.json with scripts/make-qr-payload.mjs (docs/ANDROID_PROVISIONING.md). NovrinParent-Android-v0.4.1.apk is Novrin Parent for a parent's own Android tablet or phone (docs/SETUP_GUIDE.md).",
+          "versionName": "0.5.0",
+          "releasedAt": "2026-12-26T16:20:23Z",
+          "releaseNotes": "Novrin Kids for Windows v0.5.0\r\n\r\n## How to install\r\n\r\n1. Download `NovrinKids-Windows-v0.5.0.zip` below and extract it to your Downloads folder (right-click, Extract All).\r\n2. Open PowerShell as Administrator (Start, type PowerShell, right-click, Run as administrator).\r\n3. Go to the extracted folder and run the one line (use your child's Windows account name and the 8-digit setup code from Novrin Parent):\r\n\r\n```powershell\r\ncd \"$env:USERPROFILE\\Downloads\\NovrinKids-Windows-v0.5.0\"\r\npowershell -ExecutionPolicy Bypass -File .\\Install-NovrinKids.ps1 -ChildUser childname -EnrolCode \"1234 5678\"\r\n```\r\n\r\nThe script checks every file against the `SHA256SUMS.txt` inside the zip before it installs anything.\r\nThe `SHA256SUMS.txt` attached to this release lists the SHA-256 of the zip and of `install.ps1`.\r\n\r\nFull guide: https://github.com/efunnuga-bamidele/novrin-kids/blob/main/docs/WINDOWS_INSTALL.md\r\n\r\nThis build is not code-signed yet, so Windows may show a warning; see the guide.\r\n\r\n### If the child has no Windows account yet\r\n\r\nIf `Get-LocalUser | Select-Object Name, FullName, Enabled` shows no account for the child (only your own administrator account), let the installer create a **Standard** account. Run `install.ps1` directly, in the same administrator PowerShell window; it asks for the child's new password (nothing shows while you type):\r\n\r\n```powershell\r\nSet-ExecutionPolicy -Scope Process Bypass -Force\r\n.\\Install-NovrinKids.ps1 -ChildUser childname -ChildPassword (Read-Host -AsSecureString 'Password for childname') -EnrolCode \"1234 5678\"\r\n```\r\n\r\n- Replace `childname` with a short name without spaces, and `1234 5678` with the setup code from Novrin Parent (codes expire; make a new one if it is refused).\r\n- An account name with a space must be in quotes: `-ChildUser \"First Last\"`.\r\n- Give your own administrator account a password only adults know (`net user <YourAccount> *`), or the child can sign in to it and avoid the controls.\r\n- Then sign out and let the child sign ",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.4.1",
-          "sha256": "726d8207e4bad03f5d39f8b787e8c7c70e0b22598a85f31d49f11acfff7e658f",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-kids/releases/tag/v0.5.0",
+          "sha256": "978ac796e21293b329c6ad9fda6181876ffdef270bbcca3ebe0e0062612b14df",
           "packageName": "org.novrin.parent",
-          "versionCode": 401,
+          "versionCode": 500,
           "minSdk": 29,
           "targetSdk": 37
         }
       },
-      "updatedAt": "2026-12-26T14:46:38Z"
+      "updatedAt": "2026-12-26T16:20:23Z"
     },
     {
       "id": "novrin-solar",
