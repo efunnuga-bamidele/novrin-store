@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-27T16:33:12Z",
+  "generatedAt": "2026-12-27T18:51:22Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,56 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-remote",
+      "name": "Novrin Remote",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "See, control and wake your own computers",
+      "description": "See the screen of another computer of yours, use its mouse and keyboard, and wake it when it sleeps, at home or through your VPN. Everything is encrypted and goes directly from one to the other.\n\nNew: connect from anywhere. Mac, Windows and Linux can reach each other from different networks with only a 16-character code. For that you need a meeting point of your own, a small program in a free Cloudflare account; the guide is on GitHub. It sees neither your screen nor your keys.\n\nBeing seen is off until you turn it on, only devices paired with a code get in, and a sign with a Disconnect button stays on the screen.\n\nA device that may control can do nearly everything you can do on that computer: pair only devices of your own. It can lock a computer, not unlock it. On Windows a held key can stay pressed when an administrator window opens. On Linux, typing at the computer does not win over the other device.\n\nEarly version. Mac: Apple silicon (M1 or newer) and macOS 14 or later. It is not signed, so macOS blocks it the first time (open it once, then System Settings > Privacy & Security > Open Anyway), and Windows warns about an unknown publisher. The systems were tested against each other on one Mac, also over the internet, but not between real computers, and the Windows and Linux apps have not been opened on a real PC yet.",
+      "icon": "icons/novrin-remote.png",
+      "accent": "#ec4899",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-remote",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-remote-0.2.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-remote/releases/download/v0.2.0/novrin-remote-0.2.0-arm64.dmg",
+          "size": 3045101,
+          "versionName": "0.2.0",
+          "releasedAt": "2026-12-27T18:50:49Z",
+          "releaseNotes": "**New: connect from anywhere.** Mac, Windows and Linux can now see and control each other from different networks, with only a 16-character code: no VPN and no change to a router.\n\nFor this you need a *meeting point* of your own, a small program in a free Cloudflare account. [How to set it up](https://github.com/efunnuga-bamidele/novrin-remote/blob/main/relay/README.md). It passes on only encrypted data and sees neither your screen nor your keys. At home and over a VPN everything works as before, without it.\n\n| For | File |\n|---|---|\n| Mac | `novrin-remote-0.2.0-arm64.dmg` |\n| Windows | `NovrinRemote-0.2.0-win-x64.exe` |\n| Linux | `NovrinRemote-0.2.0-linux-x86_64.AppImage` |\n| Waker: wakes your computers while you are away (a Linux computer at home that is always on) | `novrin-remote-waker-0.2.0.tar.gz` |\n\n**To connect from anywhere**\n1. On both computers type the address of your meeting point in the settings. The computer you want to see also needs its key: `name#key`.\n2. On the computer you want to see, choose **This computer**, turn it on, turn on **Connect from anywhere** and show a code.\n3. On the other one choose **Add a computer**, leave the address empty and type the code.\n\n**Good to know**\n- Being seen, and Connect from anywhere, are off until you turn them on. While somebody is connected, a sign with a Disconnect button is on the screen.\n- A device that may control can do nearly everything you can do on that computer. Pair only devices of your own.\n- From anywhere is slower than at home, and the free plan of Cloudflare has a daily limit.\n- It can lock a computer, not unlock it. There is no sound and no sending of files.\n- Android: there is no download yet, and it cannot connect from anywhere yet.\n\n**Before you install**\n- Early version. Connect from anywhere was tried through a real meeting point on the internet, but with both apps on one Mac and made-up screens. The Windows and Linux apps have not been opened on a real PC yet.\n- Windows: when a program th",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-remote/releases/tag/v0.2.0",
+          "sha256": "c604a89c6b10b0e1b641575da8eed4a275d81f9710349f8cbcd430f680d163b4"
+        },
+        "windows": {
+          "fileName": "NovrinRemote-0.2.0-win-x64.exe",
+          "url": "https://github.com/efunnuga-bamidele/novrin-remote/releases/download/v0.2.0/NovrinRemote-0.2.0-win-x64.exe",
+          "size": 102708854,
+          "versionName": "0.2.0",
+          "releasedAt": "2026-12-27T18:50:49Z",
+          "releaseNotes": "**New: connect from anywhere.** Mac, Windows and Linux can now see and control each other from different networks, with only a 16-character code: no VPN and no change to a router.\n\nFor this you need a *meeting point* of your own, a small program in a free Cloudflare account. [How to set it up](https://github.com/efunnuga-bamidele/novrin-remote/blob/main/relay/README.md). It passes on only encrypted data and sees neither your screen nor your keys. At home and over a VPN everything works as before, without it.\n\n| For | File |\n|---|---|\n| Mac | `novrin-remote-0.2.0-arm64.dmg` |\n| Windows | `NovrinRemote-0.2.0-win-x64.exe` |\n| Linux | `NovrinRemote-0.2.0-linux-x86_64.AppImage` |\n| Waker: wakes your computers while you are away (a Linux computer at home that is always on) | `novrin-remote-waker-0.2.0.tar.gz` |\n\n**To connect from anywhere**\n1. On both computers type the address of your meeting point in the settings. The computer you want to see also needs its key: `name#key`.\n2. On the computer you want to see, choose **This computer**, turn it on, turn on **Connect from anywhere** and show a code.\n3. On the other one choose **Add a computer**, leave the address empty and type the code.\n\n**Good to know**\n- Being seen, and Connect from anywhere, are off until you turn them on. While somebody is connected, a sign with a Disconnect button is on the screen.\n- A device that may control can do nearly everything you can do on that computer. Pair only devices of your own.\n- From anywhere is slower than at home, and the free plan of Cloudflare has a daily limit.\n- It can lock a computer, not unlock it. There is no sound and no sending of files.\n- Android: there is no download yet, and it cannot connect from anywhere yet.\n\n**Before you install**\n- Early version. Connect from anywhere was tried through a real meeting point on the internet, but with both apps on one Mac and made-up screens. The Windows and Linux apps have not been opened on a real PC yet.\n- Windows: when a program th",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-remote/releases/tag/v0.2.0",
+          "sha256": "5544ed4775542ecef40a6b1715fd1330a2daab4641b9106c0c3d1b36e53b5f97"
+        },
+        "linux": {
+          "fileName": "NovrinRemote-0.2.0-linux-x86_64.AppImage",
+          "url": "https://github.com/efunnuga-bamidele/novrin-remote/releases/download/v0.2.0/NovrinRemote-0.2.0-linux-x86_64.AppImage",
+          "size": 106921350,
+          "versionName": "0.2.0",
+          "releasedAt": "2026-12-27T18:50:49Z",
+          "releaseNotes": "**New: connect from anywhere.** Mac, Windows and Linux can now see and control each other from different networks, with only a 16-character code: no VPN and no change to a router.\n\nFor this you need a *meeting point* of your own, a small program in a free Cloudflare account. [How to set it up](https://github.com/efunnuga-bamidele/novrin-remote/blob/main/relay/README.md). It passes on only encrypted data and sees neither your screen nor your keys. At home and over a VPN everything works as before, without it.\n\n| For | File |\n|---|---|\n| Mac | `novrin-remote-0.2.0-arm64.dmg` |\n| Windows | `NovrinRemote-0.2.0-win-x64.exe` |\n| Linux | `NovrinRemote-0.2.0-linux-x86_64.AppImage` |\n| Waker: wakes your computers while you are away (a Linux computer at home that is always on) | `novrin-remote-waker-0.2.0.tar.gz` |\n\n**To connect from anywhere**\n1. On both computers type the address of your meeting point in the settings. The computer you want to see also needs its key: `name#key`.\n2. On the computer you want to see, choose **This computer**, turn it on, turn on **Connect from anywhere** and show a code.\n3. On the other one choose **Add a computer**, leave the address empty and type the code.\n\n**Good to know**\n- Being seen, and Connect from anywhere, are off until you turn them on. While somebody is connected, a sign with a Disconnect button is on the screen.\n- A device that may control can do nearly everything you can do on that computer. Pair only devices of your own.\n- From anywhere is slower than at home, and the free plan of Cloudflare has a daily limit.\n- It can lock a computer, not unlock it. There is no sound and no sending of files.\n- Android: there is no download yet, and it cannot connect from anywhere yet.\n\n**Before you install**\n- Early version. Connect from anywhere was tried through a real meeting point on the internet, but with both apps on one Mac and made-up screens. The Windows and Linux apps have not been opened on a real PC yet.\n- Windows: when a program th",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-remote/releases/tag/v0.2.0",
+          "sha256": "84b0cfd00986029e260aa12e08e87b4e02d52735bf6c4d0a0683e9a136084ac0"
+        }
+      },
+      "updatedAt": "2026-12-27T18:50:49Z"
     },
     {
       "id": "aevora-kids",
@@ -258,56 +308,6 @@
         }
       },
       "updatedAt": "2026-12-22T21:05:23Z"
-    },
-    {
-      "id": "novrin-remote",
-      "name": "Novrin Remote",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "See, control and wake your own computers",
-      "description": "See the screen of another computer of yours, use its mouse and keyboard, and wake it when it sleeps, at home or through your VPN. Everything goes directly from one to the other, encrypted; there is no account and no cloud. Being seen is off until you turn it on, only devices paired with a code get in, and a sign with a Disconnect button stays on the screen.\n\nA device that may control can do nearly everything you can do on that computer: pair only devices of your own. It can lock a computer, not unlock it. On Windows a held key can stay pressed when an administrator window opens. On Linux, typing at the computer does not win over the other device.\n\nEarly version. Mac: Apple silicon (M1 or newer) and macOS 14 or later. It is not signed, so macOS blocks it the first time (open it once, then System Settings > Privacy & Security > Open Anyway), and Windows warns about an unknown publisher. The systems were tested against each other on one Mac, not between real computers, and the Windows and Linux apps have not been opened on a real PC yet.",
-      "icon": "icons/novrin-remote.png",
-      "accent": "#ec4899",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-remote",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-remote-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-remote/releases/download/v0.1.0/novrin-remote-0.1.0-arm64.dmg",
-          "size": 2875170,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-22T20:10:56Z",
-          "releaseNotes": "First version. See, control and wake your own computers from another device, at home or through your VPN.\n\n| For | File |\n|---|---|\n| Mac | `novrin-remote-0.1.0-arm64.dmg` |\n| Windows | `NovrinRemote-0.1.0-win-x64.exe` |\n| Linux | `NovrinRemote-0.1.0-linux-x86_64.AppImage` |\n| Waker: wakes your computers while you are away (a Linux computer at home that is always on) | `novrin-remote-waker-0.1.0.tar.gz` |\n\nOn the computer you want to see, choose **This computer**, turn it on and show a code. On the other one choose **Add a computer** and type the address and the code.\n\n**Good to know**\n- Being seen is off until you turn it on. While somebody is connected, a sign with a Disconnect button is on the screen.\n- A device that may control can do nearly everything you can do on that computer. Pair only devices of your own.\n- Nothing goes to a cloud. Use it at home or through your VPN; do not open its port to the internet.\n- It can lock a computer, not unlock it. There is no sound and no sending of files.\n- Android: there is no download yet. The app can be built from `android`.\n\n**Before you install**\n- Early version. The systems were tested against each other on one Mac with made-up screens, not between real computers, and the Windows and Linux apps have not been opened on a real PC yet.\n- Windows: when a program that runs as administrator comes to the front while a key is held from the other device, that key (Ctrl, for example) can stay pressed until somebody presses it at the computer.\n- Linux: typing at the computer does not win over the other device. Disconnect always works.\n- Mac: needs Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- Windows: it is not signed, so Windows warns about an unknown publisher.\n\nMore in [known faults](https://github.com/efunnuga-bamidele/novrin-remote/blob/main/docs/",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-remote/releases/tag/v0.1.0",
-          "sha256": "bdfc870e2a7d329277e671e3248462c323907073186fce18513a5695ee5c9350"
-        },
-        "windows": {
-          "fileName": "NovrinRemote-0.1.0-win-x64.exe",
-          "url": "https://github.com/efunnuga-bamidele/novrin-remote/releases/download/v0.1.0/NovrinRemote-0.1.0-win-x64.exe",
-          "size": 102701152,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-22T20:10:56Z",
-          "releaseNotes": "First version. See, control and wake your own computers from another device, at home or through your VPN.\n\n| For | File |\n|---|---|\n| Mac | `novrin-remote-0.1.0-arm64.dmg` |\n| Windows | `NovrinRemote-0.1.0-win-x64.exe` |\n| Linux | `NovrinRemote-0.1.0-linux-x86_64.AppImage` |\n| Waker: wakes your computers while you are away (a Linux computer at home that is always on) | `novrin-remote-waker-0.1.0.tar.gz` |\n\nOn the computer you want to see, choose **This computer**, turn it on and show a code. On the other one choose **Add a computer** and type the address and the code.\n\n**Good to know**\n- Being seen is off until you turn it on. While somebody is connected, a sign with a Disconnect button is on the screen.\n- A device that may control can do nearly everything you can do on that computer. Pair only devices of your own.\n- Nothing goes to a cloud. Use it at home or through your VPN; do not open its port to the internet.\n- It can lock a computer, not unlock it. There is no sound and no sending of files.\n- Android: there is no download yet. The app can be built from `android`.\n\n**Before you install**\n- Early version. The systems were tested against each other on one Mac with made-up screens, not between real computers, and the Windows and Linux apps have not been opened on a real PC yet.\n- Windows: when a program that runs as administrator comes to the front while a key is held from the other device, that key (Ctrl, for example) can stay pressed until somebody presses it at the computer.\n- Linux: typing at the computer does not win over the other device. Disconnect always works.\n- Mac: needs Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- Windows: it is not signed, so Windows warns about an unknown publisher.\n\nMore in [known faults](https://github.com/efunnuga-bamidele/novrin-remote/blob/main/docs/",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-remote/releases/tag/v0.1.0",
-          "sha256": "10832ebfd9f7857708c648088577f1d77b6b80dd8b53a57837027d4f416ad966"
-        },
-        "linux": {
-          "fileName": "NovrinRemote-0.1.0-linux-x86_64.AppImage",
-          "url": "https://github.com/efunnuga-bamidele/novrin-remote/releases/download/v0.1.0/NovrinRemote-0.1.0-linux-x86_64.AppImage",
-          "size": 106913161,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-22T20:10:56Z",
-          "releaseNotes": "First version. See, control and wake your own computers from another device, at home or through your VPN.\n\n| For | File |\n|---|---|\n| Mac | `novrin-remote-0.1.0-arm64.dmg` |\n| Windows | `NovrinRemote-0.1.0-win-x64.exe` |\n| Linux | `NovrinRemote-0.1.0-linux-x86_64.AppImage` |\n| Waker: wakes your computers while you are away (a Linux computer at home that is always on) | `novrin-remote-waker-0.1.0.tar.gz` |\n\nOn the computer you want to see, choose **This computer**, turn it on and show a code. On the other one choose **Add a computer** and type the address and the code.\n\n**Good to know**\n- Being seen is off until you turn it on. While somebody is connected, a sign with a Disconnect button is on the screen.\n- A device that may control can do nearly everything you can do on that computer. Pair only devices of your own.\n- Nothing goes to a cloud. Use it at home or through your VPN; do not open its port to the internet.\n- It can lock a computer, not unlock it. There is no sound and no sending of files.\n- Android: there is no download yet. The app can be built from `android`.\n\n**Before you install**\n- Early version. The systems were tested against each other on one Mac with made-up screens, not between real computers, and the Windows and Linux apps have not been opened on a real PC yet.\n- Windows: when a program that runs as administrator comes to the front while a key is held from the other device, that key (Ctrl, for example) can stay pressed until somebody presses it at the computer.\n- Linux: typing at the computer does not win over the other device. Disconnect always works.\n- Mac: needs Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- Windows: it is not signed, so Windows warns about an unknown publisher.\n\nMore in [known faults](https://github.com/efunnuga-bamidele/novrin-remote/blob/main/docs/",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-remote/releases/tag/v0.1.0",
-          "sha256": "24683f39e92683fb9ed10315b605db32eb5117aedea923db05406894f64ac1c0"
-        }
-      },
-      "updatedAt": "2026-12-22T20:10:56Z"
     },
     {
       "id": "novrin-home",
