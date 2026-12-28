@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-28T22:04:00Z",
+  "generatedAt": "2026-12-28T22:28:09Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-files",
+      "name": "Novrin Files",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Two folders side by side",
+      "description": "A file manager with two sides: what you have on the left, where it should go on the right. Copy and move with progress, tabs, search, Quick Look, renaming many files at once, and undo.\n\nNothing is replaced without a question, and what you replace goes to the Trash. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested with made-up files on one Mac. Dragging and network drives have not been tried by hand yet, so start with files that are not important. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-files.png",
+      "accent": "#4a7bd0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-files",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-files-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-files/releases/download/v0.1.0/novrin-files-0.1.0-arm64.dmg",
+          "size": 2513954,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-28T22:26:49Z",
+          "releaseNotes": "First version. A file manager with two sides next to each other: what you have on the left, where it should go on the right.\n\n- Copy and move from one side to the other, with progress and Stop. When a name is taken, it asks.\n- Tabs, favourites, search and a path bar on each side.\n- Rename many files at once. You see the new names first.\n- Undo for copy, move, rename, new folder and Trash.\n- Quick Look with the space bar, and a key for everything.\n\n**Good to know**\n- Nothing is replaced without a question, and what you replace goes to the Trash.\n- When you move something to another disk, the original is deleted only after the copy was compared with it. Nothing else is deleted for good.\n- Undo is forgotten when you quit. macOS may not let the app take something out of the Trash again; you can then put it back in the Finder.\n- It never uses the internet. macOS asks before the app may look into Desktop, Documents, Downloads or other disks.\n\n**Before you install**\n- Early version, tested with made-up files on one Mac. Using it with a real mouse, dragging, and network drives have not been tried by hand yet. Please start with files that are not important, and keep a backup.\n- Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n8a67dec6470ca82a24e60d833d10ed43eb8d8f28216c8713faee9982aa1ecb07  novrin-files-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-files/releases/tag/v0.1.0",
+          "sha256": "8a67dec6470ca82a24e60d833d10ed43eb8d8f28216c8713faee9982aa1ecb07"
+        }
+      },
+      "updatedAt": "2026-12-28T22:26:49Z"
     },
     {
       "id": "novrin-drop",
