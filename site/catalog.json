@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-28T22:28:09Z",
+  "generatedAt": "2026-12-28T23:39:25Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,90 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-dictate",
+      "name": "Novrin Dictate",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Hold a key, speak, and it types",
+      "description": "Hold a key, speak and let go: the text appears where your cursor is. Your voice becomes text on your Mac; no sound is sent or saved. It takes out \"um\" and \"uh\", knows spoken commands such as \"new line\", and learns your own words.\n\nIt needs two permissions, Microphone and Accessibility.\n\nVery early version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. So far it has only recognised speech made by the computer: a real voice and typing into other apps have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-dictate.png",
+      "accent": "#7a5cd6",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-dictate",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-dictate-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-dictate/releases/download/v0.1.0/novrin-dictate-0.1.0-arm64.dmg",
+          "size": 2279548,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-28T23:37:35Z",
+          "releaseNotes": "First version. Hold a key, speak, let go: the text appears where your cursor is.\n\n- Your voice becomes text on this Mac. No sound is sent or saved.\n- Takes out \"um\" and \"uh\", adds capitals, and knows spoken commands such as \"new line\" and \"question mark\".\n- Your own words and replacements.\n- It does not type into password fields. If you switch to another window while speaking, the text waits for you with a Copy button.\n\n**Good to know**\n- It needs two permissions, Microphone and Accessibility. Dictate has a button for each.\n- It uses the languages that are already on your Mac and downloads nothing.\n- In terminals and code editors \"new line\" gives a space. Dictate knows them by a list: in a terminal that is not on it, \"new line\" may run what you typed, so leave it out there.\n\n**Before you install**\n- Very early version. So far it has only recognised speech made by the computer, and typed only into test windows. **A real voice, a real microphone and typing into other apps have not been tried yet.**\n- Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nd58865648501712ade3efefb3179321ed57a65d39838ea9a4942c4c74ce43807  novrin-dictate-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-dictate/releases/tag/v0.1.0",
+          "sha256": "d58865648501712ade3efefb3179321ed57a65d39838ea9a4942c4c74ce43807"
+        }
+      },
+      "updatedAt": "2026-12-28T23:37:35Z"
+    },
+    {
+      "id": "novrin-wire",
+      "name": "Novrin Wire",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Cable lists for electrical work",
+      "description": "Keeps the lists of an electrical installation: a cable schedule with automatic numbers, which core goes to which terminal, how full a conduit is, and how much cable to order. Prints lists and cable labels, saves PDF, and reads and writes CSV.\n\nIt is a list and a calculator, not a judge: local rules and a qualified electrician decide. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested with invented projects on one Mac. Printing on a real printer has not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-wire.png",
+      "accent": "#c98a2b",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-wire",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-wire-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-wire/releases/download/v0.1.0/novrin-wire-0.1.0-arm64.dmg",
+          "size": 2713476,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-28T23:37:34Z",
+          "releaseNotes": "First version. The lists of an electrical installation: which cables there are, which core goes to which terminal, whether the cables fit their conduit, and how much cable to order.\n\n- Cable schedule with automatic numbers. Paste rows from a spreadsheet, sort and find.\n- Connection list with colours, terminals and labels, and checks for terminals used twice or cores without an end.\n- Conduit fill in percent, with the formula and your own limit.\n- Totals by type with spare, printable cable labels, PDF, and CSV in and out.\n- Projects save by themselves, and the last 100 changes can be undone.\n\n**Good to know**\n- It is a list and a calculator, not a judge. Local rules and a qualified electrician decide.\n- It does not calculate cable sizes or voltage drop. Calc in Novrin Toolbox does.\n- It never uses the internet.\n\n**Before you install**\n- Early version, tested with invented projects on one Mac. A real printer, label sheets and VoiceOver have not been tried yet.\n- Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n3161f63ab1f15b5d1ce1943ee536dca099359e879a2bf345837f0822c2972d0d  novrin-wire-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-wire/releases/tag/v0.1.0",
+          "sha256": "3161f63ab1f15b5d1ce1943ee536dca099359e879a2bf345837f0822c2972d0d"
+        }
+      },
+      "updatedAt": "2026-12-28T23:37:34Z"
+    },
+    {
+      "id": "novrin-toolbox",
+      "name": "Novrin Toolbox",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Clipboard history and calculator for the Mac",
+      "description": "Small tools for the Mac in one menu-bar app. Clip is a clipboard history: press Control + Command + V in any app, choose an item, and it is pasted. Copies that apps mark as secret, as password managers do, are not kept. Nothing leaves your Mac; the history is stored there unencrypted.\n\nCalc is a calculator that knows units, with voltage drop, cable size and loads. Its electrical answers are estimates: a qualified electrician and the local rules decide.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-toolbox.png",
+      "accent": "#3fa9ff",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-toolbox",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-toolbox-0.2.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-toolbox/releases/download/v0.2.0/novrin-toolbox-0.2.0-arm64.dmg",
+          "size": 2476254,
+          "versionName": "0.2.0",
+          "releasedAt": "2026-12-28T23:37:33Z",
+          "releaseNotes": "New tool: **Calc**, a calculator that knows units, for example `12.5 kW / 230 V` or `3 in to mm`.\n\n- A history, and copy of the answer. A line that can be read in two ways is refused, not guessed.\n- Voltage drop for DC, one phase and three phases, copper or aluminium.\n- Cable size: the smallest that keeps the drop you allow, compared with the allowed current you type.\n- Loads: power, current and energy a day for a list of devices.\n- Clip and what it kept stay as they were.\n\n**Important**\n- The electrical answers are estimates. Each shows its formula and what it assumes. A qualified electrician and the local rules decide.\n- Two values in the cable calculation, reactance and the rough heat limit, are cautious choices of our own and were not checked against an official table.\n\n**Before you install**\n- Early version, tested on one Mac.\n- Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- macOS may ask for the Accessibility permission again after this update. If pasting stops working, remove Novrin Toolbox from that list and add it again.\n\nSHA-256:\n\n```\nd4c41cea3dbec749d8dbb026a174e456da3cb62e0d8509d084aba2a8937c2de7  novrin-toolbox-0.2.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-toolbox/releases/tag/v0.2.0",
+          "sha256": "d4c41cea3dbec749d8dbb026a174e456da3cb62e0d8509d084aba2a8937c2de7"
+        }
+      },
+      "updatedAt": "2026-12-28T23:37:33Z"
     },
     {
       "id": "novrin-files",
@@ -649,34 +733,6 @@
         }
       },
       "updatedAt": "2026-12-22T09:27:16Z"
-    },
-    {
-      "id": "novrin-toolbox",
-      "name": "Novrin Toolbox",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Clipboard history and small tools for the Mac",
-      "description": "Small tools for the Mac in one menu-bar app. The first is Clip, a clipboard history: press Control + Command + V in any app, choose an item, and it is pasted. Copies that apps mark as secret, as password managers do, are not kept. Nothing leaves your Mac; the history is stored there unencrypted.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-toolbox.png",
-      "accent": "#3fa9ff",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-toolbox",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-toolbox-0.1.1-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-toolbox/releases/download/v0.1.1/novrin-toolbox-0.1.1-arm64.dmg",
-          "size": 2132651,
-          "versionName": "0.1.1",
-          "releasedAt": "2026-12-22T08:19:51Z",
-          "releaseNotes": "- Saves battery: the moving picture on the first page went on running after the window was closed. It now stops when you are not looking at it.\n- Only one shortcut can be recorded at a time.\n\n**Before you install**\n- Early version. Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- macOS may ask for the Accessibility permission again after this update. If pasting stops working, remove Novrin Toolbox from that list and add it again.\n\nSHA-256:\n\n```\n0566b133daeabfc2793a2cbb2d2642fa6653d2f4245f468735e304d36e63c038  novrin-toolbox-0.1.1-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-toolbox/releases/tag/v0.1.1",
-          "sha256": "0566b133daeabfc2793a2cbb2d2642fa6653d2f4245f468735e304d36e63c038"
-        }
-      },
-      "updatedAt": "2026-12-22T08:19:51Z"
     },
     {
       "id": "novrin-launch",
