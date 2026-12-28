@@ -595,6 +595,26 @@
           "asset": "^novrin\\-monitor\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-drop",
+      "name": "Novrin Drop",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Send files straight between your own Macs",
+      "description": "Sends files, folders, links and texts straight from one of your Macs to another, with no cloud and no account. Pair them once with a code. Every transfer asks first, a transfer that was cut off goes on where it stopped, and nothing you have is replaced.\n\nYou need the app on both Macs, in the same home network or connected by a VPN.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It has been tested with two copies on one Mac, not yet between two real computers. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-drop.png",
+      "accent": "#3b52c9",
+      "featured": false,
+      "repo": "novrin-drop",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-drop",
+          "asset": "^novrin\\-drop\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
