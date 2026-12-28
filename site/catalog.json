@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-28T19:51:02Z",
+  "generatedAt": "2026-12-28T22:04:00Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-drop",
+      "name": "Novrin Drop",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Send files straight between your own Macs",
+      "description": "Sends files, folders, links and texts straight from one of your Macs to another, with no cloud and no account. Pair them once with a code. Every transfer asks first, a transfer that was cut off goes on where it stopped, and nothing you have is replaced.\n\nYou need the app on both Macs, in the same home network or connected by a VPN.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It has been tested with two copies on one Mac, not yet between two real computers. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-drop.png",
+      "accent": "#3b52c9",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-drop",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-drop-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-drop/releases/download/v0.1.0/novrin-drop-0.1.0-arm64.dmg",
+          "size": 2851380,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-28T22:03:01Z",
+          "releaseNotes": "First version. Sends files, folders, links and texts straight from one of your own Macs to another, with no cloud and no account.\n\n- Pair two Macs once with a code. Only paired devices can send to you.\n- Every transfer asks first, unless you chose \"Always accept\" for that device.\n- A transfer that was cut off goes on where it stopped.\n- Nothing you have is replaced: a file with a name you already have gets a number.\n- See and answer offers in the window, in the menu bar or in a notification.\n\n**Good to know**\n- You need the app on both Macs, in the same home network or connected by a VPN. It does not work across the internet by itself.\n- Receiving works only while the app runs and receiving is turned on. Closing the window leaves it in the menu bar.\n- The code also has an unfinished version for Linux. It has known faults, so please do not use it.\n\n**Before you install**\n- Early version. It has been tested with two copies on one Mac, **not yet between two real computers**.\n- Needs Macs with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n- macOS asks whether Novrin Drop may find devices in your local network. It needs that.\n\nSHA-256:\n\n```\n8ee80c5039fbac3e637ceddb1e0b21d0569257a493497d8cbd9167a11e9f2a72  novrin-drop-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-drop/releases/tag/v0.1.0",
+          "sha256": "8ee80c5039fbac3e637ceddb1e0b21d0569257a493497d8cbd9167a11e9f2a72"
+        }
+      },
+      "updatedAt": "2026-12-28T22:03:01Z"
     },
     {
       "id": "novrin-monitor",
