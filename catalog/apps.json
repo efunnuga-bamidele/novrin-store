@@ -615,6 +615,26 @@
           "asset": "^novrin\\-drop\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-files",
+      "name": "Novrin Files",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Two folders side by side",
+      "description": "A file manager with two sides: what you have on the left, where it should go on the right. Copy and move with progress, tabs, search, Quick Look, renaming many files at once, and undo.\n\nNothing is replaced without a question, and what you replace goes to the Trash. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested with made-up files on one Mac. Dragging and network drives have not been tried by hand yet, so start with files that are not important. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-files.png",
+      "accent": "#4a7bd0",
+      "featured": false,
+      "repo": "novrin-files",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-files",
+          "asset": "^novrin\\-files\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
