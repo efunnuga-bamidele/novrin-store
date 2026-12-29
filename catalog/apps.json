@@ -1295,6 +1295,26 @@
           "asset": "^novrin\\-audio\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-tower-watch",
+      "name": "Novrin Tower Watch",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Tower defence with heroes and own maps",
+      "description": "Creatures of the dusk come up the paths to put out the beacon. Stop them with seven towers and one of three heroes, on 25 maps in five lands. There is a new map every day, waves without end, and an editor for your own maps.\n\nPause at any moment and give orders, or go back to the moment before a wave. No purchases, no advertising, no account. Every map was won by an automatic player, but nobody has played it by hand yet, so the difficulty may need changes. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with an automatic player, not yet played by people. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-tower-watch.png",
+      "accent": "#2a6fb8",
+      "featured": false,
+      "repo": "novrin-tower-watch",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-tower-watch",
+          "asset": "^novrin\\-tower\\-watch\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
