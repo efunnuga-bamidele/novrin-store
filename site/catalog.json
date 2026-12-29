@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T17:45:43Z",
+  "generatedAt": "2026-12-29T17:50:53Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-redact",
+      "name": "Novrin Redact",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Remove private text from PDFs and photos",
+      "description": "A black box drawn over a name often only covers it. Here the name is gone from the new file. Mark what must go, or search for it, and get suggestions for email addresses, phone numbers, bank numbers, faces and codes. The app opens the new file again and checks it.\n\nLook at every page yourself before you give a file away: suggestions miss things. Leave some room around words in scans and photos. No outside security expert has checked this early version. The original stays as it is. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented papers, not yet with real scans or phone photos. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-redact.png",
+      "accent": "#b23a52",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-redact",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-redact-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-redact/releases/download/v0.1.0/novrin-redact-0.1.0-arm64.dmg",
+          "size": 2564658,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T17:50:08Z",
+          "releaseNotes": "First version. Removes private things from PDFs and pictures for good, instead of only covering them.\n\n- Opens PDF, JPEG, PNG, HEIC and TIFF\n- Draw a box, pick words, or search all pages, also in scans\n- Suggestions for email and web addresses, phone, bank and card numbers, dates of birth, faces and codes\n- Black or white boxes, with words on them if you like\n- Saves a new file, opens it again and checks it\n- Hidden data such as the place of a photo, comments and old versions is left out\n\n**Good to know**\n\n- **Look at every page before you give the file away.** Suggestions and reading by machine miss things. Only you can tell whether everything private was marked.\n- **The original still holds everything.** Do not send that one.\n- **Leave a little room around a word in a scan or photo.** Faint traces can stay beside a box, inside other writing, in patterns and in HEIC pictures. They cannot be read, but somebody with exactly the same picture without the box could test a guess with them.\n- The length of a box can hint at a short name. Draw it larger.\n- Every page of a saved PDF becomes a picture, so words are a little less sharp.\n- No outside security expert has checked this app yet. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented papers. It has not been tried with real scans, phone photos or filled-in forms.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nd8da508bf4f3d7fa242cb647f12e1e40e852f61bb08018b35eda0787c42296cc  novrin-redact-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-redact/releases/tag/v0.1.0",
+          "sha256": "d8da508bf4f3d7fa242cb647f12e1e40e852f61bb08018b35eda0787c42296cc"
+        }
+      },
+      "updatedAt": "2026-12-29T17:50:08Z"
     },
     {
       "id": "novrin-floor-plan",
