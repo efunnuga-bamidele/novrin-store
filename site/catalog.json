@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T10:48:33Z",
+  "generatedAt": "2026-12-29T12:16:34Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,90 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-floor-plan",
+      "name": "Novrin Floor Plan",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Rooms, walls and furniture to scale, with 3D",
+      "description": "Draw walls by clicking or by typing a length. Rooms get their floor area by themselves, doors and windows move with their walls, and furniture has usual sizes. Up to 20 floors, an old plan underneath, simple 3D, and PDF, printing and DXF to scale.\n\nFor planning only: check all measures on site. Load-bearing walls, building permits and electrical work need qualified people. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented plans, not yet with a real printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-floor-plan.png",
+      "accent": "#c98a2b",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-floor-plan",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-floor-plan-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-floor-plan/releases/download/v0.1.0/novrin-floor-plan-0.1.0-arm64.dmg",
+          "size": 3072036,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T12:15:39Z",
+          "releaseNotes": "First version. Draw rooms, walls and furniture to scale on the Mac.\n\n- Walls by clicking or by typing a length, in metric or in feet and inches\n- Rooms with floor area, found by themselves\n- Doors, windows, stairs, columns, furniture, kitchen, bathroom, sockets and lights\n- Up to 20 floors, and an old plan as a picture or PDF underneath\n- A simple 3D view to look at and walk around\n- Checks in plain words, such as a door that hits something\n- PDF and printing to scale, pictures, DXF, and the room list as CSV\n\n**Good to know**\n\n- **For planning only.** Check all measures on site. Load-bearing walls, building permits and electrical work need qualified people.\n- The floor area is not the living space by the rules of any country.\n- Print at 100 %, and measure the check line on the paper.\n- Straight walls only, and no roofs or slopes. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented plans. It has not been tried with a real printer, and its DXF files have not been opened in other programs.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nb04691bfd9d62b0137e65e0aebf870cf8f728d63c13ea6b85bde75c8c8461337  novrin-floor-plan-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-floor-plan/releases/tag/v0.1.0",
+          "sha256": "b04691bfd9d62b0137e65e0aebf870cf8f728d63c13ea6b85bde75c8c8461337"
+        }
+      },
+      "updatedAt": "2026-12-29T12:15:39Z"
+    },
+    {
+      "id": "novrin-scan",
+      "name": "Novrin Scan",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Phone photos of paper become searchable PDFs",
+      "description": "Drop in photos of paper, and the app finds the page, straightens it, evens out the light and makes a PDF you can search. Four looks, open books as two pages, order and turn pages, text, pictures and printing.\n\nRead words can be wrong: check figures against the picture. Scanners are not supported yet. Your photos are never changed, and it never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with drawn test pages, not yet with real phone photos. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-scan.png",
+      "accent": "#2f8f83",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-scan",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-scan-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-scan/releases/download/v0.1.0/novrin-scan-0.1.0-arm64.dmg",
+          "size": 2746046,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T12:15:38Z",
+          "releaseNotes": "First version. Turns phone photos of paper into clean PDFs you can search.\n\n- Drop in photos, PDFs or a whole folder\n- The paper is found and straightened, and you can move the corners yourself\n- Even light and white paper, in four looks: colour, grey, black and white, photo\n- An open book becomes two pages\n- Order, turn, delete and add pages, with undo for everything\n- Words can be searched and copied in the PDF\n- PDF in three qualities, pictures, plain text and printing\n\n**Good to know**\n\n- **Read words can be wrong.** Check figures against the picture.\n- No scanners yet, and curved book pages are not flattened.\n- Your photos are only read, never changed. **A `.novrinscan` file holds the original photos, with the place and time they were taken**: give others the PDF.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with drawn test pages. It has not been tried with real phone photos, an iPhone or a real printer. Look through each PDF before you throw the paper away.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n78dd9f0c49cff496af6b3bd059b77a46ab3842a3fd5e681030d1ab319e2cac31  novrin-scan-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-scan/releases/tag/v0.1.0",
+          "sha256": "78dd9f0c49cff496af6b3bd059b77a46ab3842a3fd5e681030d1ab319e2cac31"
+        }
+      },
+      "updatedAt": "2026-12-29T12:15:38Z"
+    },
+    {
+      "id": "novrin-ledger",
+      "name": "Novrin Ledger",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Your spending and subscriptions, from bank statements",
+      "description": "Save a statement at your bank, and the app reads it: CSV, OFX, QFX and QIF. Categories with rules, overviews by month, simple budgets, and the subscriptions it finds. Statements that overlap are not counted twice.\n\nIt never connects to a bank and never asks for a password. It gives no money or tax advice. Your payments stay on this Mac and are not encrypted. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented statements, not yet with files from real banks. Compare the first sums with your bank. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-ledger.png",
+      "accent": "#2f8a5b",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-ledger",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-ledger-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-ledger/releases/download/v0.1.0/novrin-ledger-0.1.0-arm64.dmg",
+          "size": 3232794,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T12:15:38Z",
+          "releaseNotes": "First version. See where your money goes, from the statements you save at your bank.\n\n- Reads CSV, OFX, QFX and QIF, and asks instead of guessing\n- Statements that overlap are not counted twice\n- Balances are checked against the statement, and transfers between your own accounts are not spending\n- Categories with rules, split payments, notes, and cash typed by hand\n- Overviews by month and category, and simple monthly budgets\n- Subscriptions: what comes again, what it costs a year, and when it became dearer\n\n**Good to know**\n\n- **It never connects to a bank** and never asks for a password, a PIN or a card number.\n- No advice on investment, tax or money.\n- A line it cannot read safely is listed under \"Not read\" and is not counted. Look at that list.\n- If a bank moves a payment to another day in its next file, that payment can be counted twice.\n- **Your payments are not encrypted.** Whoever can use your account on this Mac can read them, and a safe copy too.\n- PDF statements cannot be read yet. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented statements only, **not yet with files from real banks**. Compare the sums of your first statement with your bank.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n6972daf1ca46303710d4a12ff8979a7947f8541090867b350987e75eb48fcc08  novrin-ledger-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-ledger/releases/tag/v0.1.0",
+          "sha256": "6972daf1ca46303710d4a12ff8979a7947f8541090867b350987e75eb48fcc08"
+        }
+      },
+      "updatedAt": "2026-12-29T12:15:38Z"
     },
     {
       "id": "novrin-project",
