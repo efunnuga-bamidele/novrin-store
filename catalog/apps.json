@@ -795,6 +795,26 @@
           "asset": "^novrin\\-tasks\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-sheets",
+      "name": "Novrin Sheets",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Spreadsheets with formulas, charts and Excel files",
+      "description": "Type numbers, add them up, and open the Excel file somebody sent. About 150 functions, sorting, filters, charts, PDF and printing. Your work is saved by itself, and earlier versions are kept.\n\nMerged cells, comments, pictures, pivot tables and macros are not kept; the app names them before you save. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and LibreOffice, not yet with files made by Excel itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-sheets.png",
+      "accent": "#2f8a5b",
+      "featured": false,
+      "repo": "novrin-sheets",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-sheets",
+          "asset": "^novrin\\-sheets\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
