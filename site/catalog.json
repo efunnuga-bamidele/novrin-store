@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T16:10:18Z",
+  "generatedAt": "2026-12-29T17:15:04Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-vault",
+      "name": "Novrin Vault",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Encrypted storage for IDs, contracts and codes",
+      "description": "One encrypted place for passports and IDs, contracts, certificates, insurance papers and recovery codes. Drop in PDFs and pictures or fill in a form, find everything, see what runs out soon, and keep a safe copy. It opens with a password, and with Touch ID if you switch it on.\n\nNo outside security expert has checked it yet: keep your original papers and a safe copy. Without the password or the recovery sheet nobody can open the vault. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented papers, not yet with real Touch ID or a real printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-vault.png",
+      "accent": "#3b52c9",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-vault",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-vault-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vault/releases/download/v0.1.0/novrin-vault-0.1.0-arm64.dmg",
+          "size": 2694785,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T17:14:29Z",
+          "releaseNotes": "First version. One encrypted place on your Mac for passports and IDs, contracts, certificates, insurance papers and recovery codes.\n\n- Drop in PDFs and pictures, or fill in a simple form\n- Search over everything, also words inside PDFs and pictures\n- Papers are shown in the app, without writing them unencrypted to the disk\n- A list of what runs out soon\n- Recovery codes as a list, where used ones can be ticked off\n- Opens with a password, or with Touch ID if you switch it on, and locks by itself\n- A recovery sheet to print, and a safe copy of everything as one encrypted file\n\n**Good to know**\n\n- **No outside security expert has checked this app yet.** Keep your original papers, and keep a safe copy.\n- **Without the password or the recovery sheet nobody can open the vault**, also not the makers of the app. Make the recovery sheet first, and keep it away from the Mac.\n- It cannot protect you from a harmful program on your Mac while the vault is open.\n- The files you drop in are copied. The originals still lie where they were, unprotected.\n- What you export or print is not protected any more.\n- It uses only Apple's own encryption, and the file format is written down in the design document. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented papers. Touch ID, reminders and a printer have not been tried for real.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n0ab901731bd5ed6d29bff5107c1c68104c6b372a5caa3af3bbd4b51b847f35a8  novrin-vault-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vault/releases/tag/v0.1.0",
+          "sha256": "0ab901731bd5ed6d29bff5107c1c68104c6b372a5caa3af3bbd4b51b847f35a8"
+        }
+      },
+      "updatedAt": "2026-12-29T17:14:29Z"
     },
     {
       "id": "novrin-studio",
