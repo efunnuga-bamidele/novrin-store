@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T00:54:27Z",
+  "generatedAt": "2026-12-29T01:00:02Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,118 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-scribe",
+      "name": "Novrin Scribe",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Turns recordings into text on your Mac",
+      "description": "Drop a sound or video file, or click Record, and get text with times. Click a line to hear that place, correct it, search, and export as text, Markdown or subtitles. It also writes a summary and a list of things to do, each linked to its place in the text.\n\nEverything happens on your Mac. Speech recognition and summaries make mistakes, so check what matters. Summaries need Apple Intelligence to be on. Tell people before you record them: in many places everybody has to agree.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 26 or later, tested on one Mac with computer-made English speech. A real microphone has not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-scribe.png",
+      "accent": "#b4573c",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-scribe",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-scribe-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-scribe/releases/download/v0.1.0/novrin-scribe-0.1.0-arm64.dmg",
+          "size": 2488476,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T00:58:58Z",
+          "releaseNotes": "First version. Turns recordings into text, on your Mac and nowhere else: drop a sound or video file, or click Record.\n\n- Text with times. Click a line to hear that place, and correct it.\n- Search in one transcript or in all of them.\n- A summary and a list of things to do, each linked to its place in the text.\n- Long files: you can pause, and work goes on where it stopped, also after a crash.\n- Export as text, Markdown and subtitles (SRT and VTT).\n\n**Good to know**\n- Tell people before you record them. In many places the law says that everybody has to agree.\n- Speech recognition and summaries make mistakes, so check what matters. It does not know who is speaking.\n- Summaries need Apple Intelligence to be on. Everything else works without it.\n- It uses only languages that are already on your Mac, and never uses the internet itself.\n\n**Before you install**\n- Early version, tested on one Mac with computer-made English speech. A real microphone, stopping when the screen is really locked, and other languages have not been tried yet.\n- Needs a Mac with Apple silicon (M1 or newer) and macOS 26 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\ne230e65ab7da219e0937d7a48de3ff988b019edf3e8135d8819efc404671f432  novrin-scribe-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-scribe/releases/tag/v0.1.0",
+          "sha256": "e230e65ab7da219e0937d7a48de3ff988b019edf3e8135d8819efc404671f432"
+        }
+      },
+      "updatedAt": "2026-12-29T00:58:58Z"
+    },
+    {
+      "id": "novrin-tasks",
+      "name": "Novrin Tasks",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Fast to-do lists with reminders and repeats",
+      "description": "Write it as you say it: \"pay rent every month on the 1st 9:00 #home\" becomes a date, a repeat and a tag. Reminders come as Mac notifications, with Done and Later. Lists, notes, priorities, tags, subtasks, search, and undo for everything.\n\nNo account, and it never uses the internet. Fast entry reads English only, and nothing is shared between Macs.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested with invented tasks on one Mac. Real notifications have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-tasks.png",
+      "accent": "#2f8a5b",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-tasks",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-tasks-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-tasks/releases/download/v0.1.0/novrin-tasks-0.1.0-arm64.dmg",
+          "size": 2789367,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T00:58:58Z",
+          "releaseNotes": "First version. Fast to-do lists for the Mac, with reminders and repeating tasks. No account, no internet.\n\n- Write it as you say it: \"pay rent every month on the 1st 9:00 #home\" becomes a date, a repeat and a tag. You see what was understood before it is saved.\n- Control + Option + Space opens a small panel above other apps.\n- Repeats, reminders with Done and Later, lists, notes, priorities, tags, subtasks and search.\n- Undo for everything, and older copies of your tasks are kept.\n\n**Good to know**\n- Fast entry reads English only.\n- Reminders need your permission for notifications. After you quit the app, macOS still shows the next 60; for more, let it run in the menu bar.\n- Nothing is shared between Macs, and it does not read Apple's Reminders or Calendar.\n\n**Before you install**\n- Early version, tested with invented tasks on one Mac. Real notifications and the shortcut on a real keyboard have not been tried yet.\n- Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\na7db7e4121b26ff607464014fd00d4ba92732f4f9495cdebaec0e83d83750f27  novrin-tasks-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-tasks/releases/tag/v0.1.0",
+          "sha256": "a7db7e4121b26ff607464014fd00d4ba92732f4f9495cdebaec0e83d83750f27"
+        }
+      },
+      "updatedAt": "2026-12-29T00:58:58Z"
+    },
+    {
+      "id": "novrin-assistant",
+      "name": "Novrin Assistant",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Summarise, rewrite or explain selected text",
+      "description": "Select text in any app, press Control + Option + A, and choose: summarise, explain, fix spelling, translate, rewrite, or ask a question. Copy the answer or put it in the place of the selected text. There is also a plain chat.\n\nIt uses the language model that is part of macOS, and your text stays on your Mac. Answers can be wrong, so check what matters. It needs Apple Intelligence to be on, and Accessibility in System Settings to work in other apps.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 26 or later, tested with invented texts on one Mac. Reading and replacing text in real apps has not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-assistant.png",
+      "accent": "#6b5bd0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-assistant",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-assistant-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-assistant/releases/download/v0.1.0/novrin-assistant-0.1.0-arm64.dmg",
+          "size": 2244094,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T00:58:57Z",
+          "releaseNotes": "First version. Select text in any app, press Control + Option + A, and choose what to do with it. Everything happens on your Mac.\n\n- Summarise, explain, fix spelling, translate, rewrite, or ask a question about the text.\n- Copy the answer, or click Replace to put it in the place of the selected text.\n- A plain chat window.\n\n**Good to know**\n- Answers can be wrong. The model is small: good with words, less so with facts, sums and news.\n- It reads only the text you selected, and only when you press the shortcut. It does not read password fields, and sends your text nowhere.\n- It needs Apple Intelligence to be on. To work in other apps it also needs Accessibility in System Settings > Privacy & Security. The chat works without that.\n\n**Before you install**\n- Early version, tested with invented texts on one Mac. Reading and replacing text in real apps has not been tried yet.\n- Needs a Mac with Apple silicon (M1 or newer) and macOS 26 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nd8842c7f3b6f7653341ed0752cef02f828d16457e83837c5e900cebf3de4cc81  novrin-assistant-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-assistant/releases/tag/v0.1.0",
+          "sha256": "d8842c7f3b6f7653341ed0752cef02f828d16457e83837c5e900cebf3de4cc81"
+        }
+      },
+      "updatedAt": "2026-12-29T00:58:57Z"
+    },
+    {
+      "id": "novrin-player",
+      "name": "Novrin Player",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Plays films and sounds, with subtitles",
+      "description": "Open a film, and next time it goes on where you stopped. Subtitles from SRT, WebVTT and ASS files, chapters, play lists, full screen, picture in picture, and speed from a quarter to double.\n\nIt plays what macOS can play, such as MP4, MOV, MP3 and FLAC. Many MKV and WebM files do not play yet. It never changes your films and never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested with small invented films on one Mac. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-player.png",
+      "accent": "#c0443f",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-player",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-player-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-player/releases/download/v0.1.0/novrin-player-0.1.0-arm64.dmg",
+          "size": 2482684,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T00:58:57Z",
+          "releaseNotes": "First version. Plays films and sounds on the Mac, with subtitles. Open a film, and next time it goes on where you stopped.\n\n- MP4, MOV, M4V, MP3, M4A, WAV, FLAC and more: what macOS can play.\n- Subtitles from SRT, WebVTT and ASS or SSA files, with their size, colour, height and time.\n- Full screen, picture in picture, speed from a quarter to double, chapters, play lists and whole folders.\n\n**Good to know**\n- Many MKV, WebM, WMV and FLV files, and some AVI files, do not play. The app then tells you which format it is.\n- Subtitles are not shown in the picture-in-picture window.\n- It never changes your films and never uses the internet. It does not make itself the standard player.\n\n**Before you install**\n- Early version, tested with small invented films on one Mac. Real films, sound played aloud and media keys have not been tried yet.\n- Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n108d7e0ec59c3e9030c8cccff139fe783e95094c9cc34d27f4e69c9e187c5044  novrin-player-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-player/releases/tag/v0.1.0",
+          "sha256": "108d7e0ec59c3e9030c8cccff139fe783e95094c9cc34d27f4e69c9e187c5044"
+        }
+      },
+      "updatedAt": "2026-12-29T00:58:57Z"
     },
     {
       "id": "novrin-schematic",
