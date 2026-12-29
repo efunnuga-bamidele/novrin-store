@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-28T23:44:06Z",
+  "generatedAt": "2026-12-29T00:54:27Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-schematic",
+      "name": "Novrin Schematic",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Electrical drawings, parts lists and checks",
+      "description": "Pick a symbol, put it on the page, and draw the wires. 61 symbols in the IEC style, wires that stay connected when you move a part, several pages with a title block, a parts list, and PDF, SVG and CSV export.\n\nIt also checks for common mistakes, such as open pins and names used twice. The checks do not prove that a circuit is safe: have it checked by a qualified person before you build it or switch it on.\n\nIt saves by itself, brings your drawing back after a crash, and never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested with invented drawings on one Mac. Printing on paper has not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-schematic.png",
+      "accent": "#2f8f83",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-schematic",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-schematic-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-schematic/releases/download/v0.1.0/novrin-schematic-0.1.0-arm64.dmg",
+          "size": 2582303,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T00:52:08Z",
+          "releaseNotes": "First version. Electrical drawings on the Mac, for people who are not CAD experts: pick a symbol, put it on the page, draw the wires.\n\n- 61 symbols in the IEC style: supplies, switches, relays and contacts, protection, motors, terminals and electronics.\n- Wires stay connected when you move, turn or mirror a part.\n- Parts get their names by themselves, and labels connect wires, also across pages.\n- Several pages with a title block, from A4 to A0.\n- A parts list with CSV export, PDF and SVG export, and printing.\n- Checks for common mistakes, such as open pins and names used twice.\n\n**Good to know**\n- The checks do not prove that a circuit is safe or that it works. Have it checked by a qualified person before you build it or switch it on.\n- It saves by itself, and brings your drawing back after a crash. A damaged or newer file is never overwritten.\n- No simulation, no symbols of your own, no cable or terminal plans, and no circuit boards.\n- It never uses the internet.\n\n**Before you install**\n- Early version, tested with invented drawings on one Mac. A real mouse and printing on paper have not been tried by hand yet.\n- Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n7217cd8356c6e67799e0d7fe10d9e3733fb4f88b7d7341f1290c2dee28a8cbeb  novrin-schematic-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-schematic/releases/tag/v0.1.0",
+          "sha256": "7217cd8356c6e67799e0d7fe10d9e3733fb4f88b7d7341f1290c2dee28a8cbeb"
+        }
+      },
+      "updatedAt": "2026-12-29T00:52:08Z"
     },
     {
       "id": "novrin-diagram",
