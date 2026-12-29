@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T18:09:07Z",
+  "generatedAt": "2026-12-29T18:21:18Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-panel",
+      "name": "Novrin Panel",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Electrical panel layouts, loads and labels",
+      "description": "Plan a distribution board to scale: devices on DIN rails or in numbered spaces, circuits, the load of each phase, checks in plain words, and labels in true size. PDF, printing and lists as CSV.\n\nIt plans and labels only. Its checks do not prove that a board is safe or meets your local rules. A qualified electrician must check the plan and do the work. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented boards, not yet with a real printer or a real rail. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-panel.png",
+      "accent": "#ffb300",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-panel",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-panel-0.1.1-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-panel/releases/download/v0.1.1/novrin-panel-0.1.1-arm64.dmg",
+          "size": 2772801,
+          "versionName": "0.1.1",
+          "releasedAt": "2026-12-29T18:20:42Z",
+          "releaseNotes": "Fixes one fault. Please update if you use 0.1.0.\n\n- **A new value stays when you press Return at once.** In 0.1.0 the old value could come back in number fields, such as a rating or a load, above all on a busy Mac. Look over values you typed with 0.1.0, and print labels and lists again if one was wrong.\n\nYour boards stay as they are. To update, open the disk image and drag the app to Applications.\n\n**Good to know**\n\n- **It plans and labels only.** Its checks do not prove that a board is safe or meets your local rules. A qualified electrician must check the plan and do the work.\n- Print labels at 100 %, and measure the ruler on the page before you cut.\n- This is an early version, tested on one Mac with invented boards. Printed labels have not been tried on a real rail.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n9f5369c15340e9721a1c49f05ddb69d2083e40e5b14f4fb39320a04239678433  novrin-panel-0.1.1-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-panel/releases/tag/v0.1.1",
+          "sha256": "9f5369c15340e9721a1c49f05ddb69d2083e40e5b14f4fb39320a04239678433"
+        }
+      },
+      "updatedAt": "2026-12-29T18:20:42Z"
     },
     {
       "id": "novrin-redact",
@@ -406,34 +434,6 @@
         }
       },
       "updatedAt": "2026-12-29T10:47:40Z"
-    },
-    {
-      "id": "novrin-panel",
-      "name": "Novrin Panel",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Electrical panel layouts, loads and labels",
-      "description": "Plan a distribution board to scale: devices on DIN rails or in numbered spaces, circuits, the load of each phase, checks in plain words, and labels in true size. PDF, printing and lists as CSV.\n\nIt plans and labels only. Its checks do not prove that a board is safe or meets your local rules. A qualified electrician must check the plan and do the work. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented boards, not yet with a real printer or a real rail. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-panel.png",
-      "accent": "#ffb300",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-panel",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-panel-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-panel/releases/download/v0.1.0/novrin-panel-0.1.0-arm64.dmg",
-          "size": 2770935,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-29T10:47:35Z",
-          "releaseNotes": "First version. Plan an electrical distribution board on the Mac: the devices, the circuits, the loads and the labels.\n\n- The board to scale, with DIN rails or the North American kind with two columns\n- Main switches, breakers, RCDs, surge protection, contactors, meters and your own devices\n- Circuits as a table and on the board, always the same data\n- Loads for each phase, and an offer to spread the circuits more evenly\n- Checks in plain words, and a list of what could not be checked\n- Labels in true size, PDF, printing, and lists as CSV\n\n**Good to know**\n\n- **It plans and labels only.** Its checks do not prove that a board is safe or meets your local rules. A qualified electrician must check the plan and do the work.\n- There are no cable tables in it. You type what a cable may carry, and the app compares it with the breaker.\n- Print labels at 100 %, and measure the ruler on the page before you cut.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented boards. Printed labels have not been tried on a real rail.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n81f2f44c660b0d78f97970bdc425f5f137c88c6bd38ce1a54c12786ba26f0ae0  novrin-panel-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-panel/releases/tag/v0.1.0",
-          "sha256": "81f2f44c660b0d78f97970bdc425f5f137c88c6bd38ce1a54c12786ba26f0ae0"
-        }
-      },
-      "updatedAt": "2026-12-29T10:47:35Z"
     },
     {
       "id": "novrin-forms",
