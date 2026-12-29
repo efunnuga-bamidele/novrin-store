@@ -995,6 +995,66 @@
           "asset": "^novrin\\-project\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-scan",
+      "name": "Novrin Scan",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Phone photos of paper become searchable PDFs",
+      "description": "Drop in photos of paper, and the app finds the page, straightens it, evens out the light and makes a PDF you can search. Four looks, open books as two pages, order and turn pages, text, pictures and printing.\n\nRead words can be wrong: check figures against the picture. Scanners are not supported yet. Your photos are never changed, and it never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with drawn test pages, not yet with real phone photos. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-scan.png",
+      "accent": "#2f8f83",
+      "featured": false,
+      "repo": "novrin-scan",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-scan",
+          "asset": "^novrin\\-scan\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-ledger",
+      "name": "Novrin Ledger",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Your spending and subscriptions, from bank statements",
+      "description": "Save a statement at your bank, and the app reads it: CSV, OFX, QFX and QIF. Categories with rules, overviews by month, simple budgets, and the subscriptions it finds. Statements that overlap are not counted twice.\n\nIt never connects to a bank and never asks for a password. It gives no money or tax advice. Your payments stay on this Mac and are not encrypted. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented statements, not yet with files from real banks. Compare the first sums with your bank. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-ledger.png",
+      "accent": "#2f8a5b",
+      "featured": false,
+      "repo": "novrin-ledger",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-ledger",
+          "asset": "^novrin\\-ledger\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-floor-plan",
+      "name": "Novrin Floor Plan",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Rooms, walls and furniture to scale, with 3D",
+      "description": "Draw walls by clicking or by typing a length. Rooms get their floor area by themselves, doors and windows move with their walls, and furniture has usual sizes. Up to 20 floors, an old plan underneath, simple 3D, and PDF, printing and DXF to scale.\n\nFor planning only: check all measures on site. Load-bearing walls, building permits and electrical work need qualified people. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented plans, not yet with a real printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-floor-plan.png",
+      "accent": "#c98a2b",
+      "featured": false,
+      "repo": "novrin-floor-plan",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-floor-plan",
+          "asset": "^novrin\\-floor\\-plan\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
