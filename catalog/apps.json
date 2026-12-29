@@ -1235,6 +1235,66 @@
           "asset": "^novrin\\-energy\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-board",
+      "name": "Novrin Board",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Endless whiteboard for sketches and plans",
+      "description": "Draw at once on a board without edges. Pen, marker and rubber, sticky notes, shapes, tables, ticked lists and pictures, with arrows that stay attached when things move. Start from templates such as brainstorm, kanban, week or mind map, count votes with dots, present frame by frame, and export as PDF, PNG, SVG or Markdown.\n\nYour boards are saved by themselves on this Mac. Working together over a network is not possible. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet with a real drawing tablet or a real printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-board.png",
+      "accent": "#d9534f",
+      "featured": false,
+      "repo": "novrin-board",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-board",
+          "asset": "^novrin\\-board\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-photos",
+      "name": "Novrin Photos",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Private photo library with duplicate review",
+      "description": "A photo library over the folders you pick. Your pictures stay where they are and originals are never changed. Browse by day, make albums and smart albums, add stars and tags, and search by date, camera, words in a picture or things in it. Find duplicates side by side, make simple edits, import from a card and export without the place.\n\nDuplicates go to the Trash only after you say so, and one copy always stays. Faces are only counted, not named. The library is not encrypted, and hiding a picture is no protection. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented pictures, not yet with real camera RAW files or a real card. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-photos.png",
+      "accent": "#2a7fdc",
+      "featured": false,
+      "repo": "novrin-photos",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-photos",
+          "asset": "^novrin\\-photos\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-audio",
+      "name": "Novrin Audio",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Record, clean and edit sound on tracks",
+      "description": "Record and edit sound on several tracks, for voice, podcasts and simple music work. Move, split, trim and fade clips, clean a voice from noise and hum, remove long silences, and set the loudness with a meter in LUFS. Reads WAV, AIFF, CAF, MP3, M4A and FLAC, and exports WAV, AIFF, M4A or FLAC.\n\nmacOS cannot write MP3, so the app cannot either. The microphone is asked for only when you press Record. Make a short trial recording first: it has not been tried with a real microphone yet. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented sound, not yet with a real microphone or by ear. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-audio.png",
+      "accent": "#1f8a86",
+      "featured": false,
+      "repo": "novrin-audio",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-audio",
+          "asset": "^novrin\\-audio\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
