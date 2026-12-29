@@ -1215,6 +1215,26 @@
           "asset": "^novrin\\-redact\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-energy",
+      "name": "Novrin Energy",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Electricity use, bills and generator log",
+      "description": "See where your electricity goes and what it costs. Enter meter readings and your own tariff, and get the bill line by line, a forecast as a range, and the days your prepaid units are likely to last. List your appliances, note power cuts, and keep a log of your generator with fuel, cost per hour and service dates.\n\nIt knows no supplier's tariff, and its sums are no bill. Never run a generator indoors or near a window: its exhaust can kill. Connect it to a house only through a changeover switch fitted by a qualified person. Your data stays on this Mac and is not encrypted. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented readings, not yet with real bills or a supplier's file. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-energy.png",
+      "accent": "#2a7fdc",
+      "featured": false,
+      "repo": "novrin-energy",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-energy",
+          "asset": "^novrin\\-energy\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
