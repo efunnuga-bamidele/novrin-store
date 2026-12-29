@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T02:35:35Z",
+  "generatedAt": "2026-12-29T09:36:30Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,146 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-notes",
+      "name": "Novrin Notes",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Linked notes with sketches and handwriting",
+      "description": "Notes that link to each other, with notebooks, tags, a note for each day, a map and quick search. Draw and write by hand inside a note. Every note is a plain Markdown file in a folder of yours.\n\nThe notes are not encrypted: whoever can use your Mac account can read them. Search finds clear, separate handwritten letters, but often not joined-up writing. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented notes, not yet with a pen tablet or a synced folder. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-notes.png",
+      "accent": "#c98a2b",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-notes",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-notes-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-notes/releases/download/v0.1.0/novrin-notes-0.1.0-arm64.dmg",
+          "size": 2892456,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T09:35:31Z",
+          "releaseNotes": "First version. Linked notes for the Mac, with sketches and handwriting.\n\n- Notebooks, tags, pins, and a note for each day\n- Type `[[` to link notes, see what links here, and look at the map\n- A calm editor for headings, lists, tick boxes, pictures and files\n- Sketches with pen, marker and eraser, inside the note\n- Quick search, also in clear handwriting\n- Plain Markdown files in a folder of yours, readable without the app\n- PDF, HTML and Markdown export, and printing\n\n**Good to know**\n\n- **The notes are not encrypted.** Whoever can use your Mac account can read them. FileVault protects them when the Mac is off.\n- Joined-up handwriting will often not be found by searching. The first time, the Mac needs a few minutes to get ready for it.\n- Deleted notes stay in the bin for 30 days, and earlier versions are kept.\n- It does not read Apple Notes, and never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented notes. It has not been tried with a real pen tablet, real handwriting, or a synced or server folder. Keep a copy of important notes.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n48790701d5a6506d193e59c445220bfa6745ec6149dc87bcdd1ca356587adaf4  novrin-notes-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-notes/releases/tag/v0.1.0",
+          "sha256": "48790701d5a6506d193e59c445220bfa6745ec6149dc87bcdd1ca356587adaf4"
+        }
+      },
+      "updatedAt": "2026-12-29T09:35:31Z"
+    },
+    {
+      "id": "novrin-cad-3d",
+      "name": "Novrin CAD 3D",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Solid parts for 3D printing, with changeable sizes",
+      "description": "Put simple shapes together, cut holes, round edges, and change any size later. Exact sizes in millimetres or inches, measuring, a check whether a part is closed, and 3MF and STL files for printing.\n\nParts that carry loads must be checked by a qualified person. There is no STEP file yet. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented parts, not yet with a slicer or a real 3D print. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-cad-3d.png",
+      "accent": "#4a7bd0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-cad-3d",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-cad-3d-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-cad-3d/releases/download/v0.1.0/novrin-cad-3d-0.1.0-arm64.dmg",
+          "size": 2961130,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T09:35:15Z",
+          "releaseNotes": "First version. Solid parts for your Mac and your 3D printer.\n\n- Boxes, cylinders, cones, balls and flat sketches that are pulled up or turned\n- Join, cut, holes, rounded and bevelled edges, mirror, rows and rings of copies\n- Change any size later, also with formulas and names of your own\n- Says which step cannot be made and why, and keeps the last good part\n- Size, volume, surface, and a check whether the part is closed\n- 3MF and STL for printing; STL to look at and measure\n\n**Good to know**\n\n- **Parts that carry loads must be checked by a qualified person.** The app does not check strength, wall thickness or overhangs.\n- Curves are made of small flat pieces, normally at most 0.01 mm from the true curve, on balls and rounded rims up to twice that.\n- There is no STEP file yet, and edges between two curved faces cannot be rounded yet.\n- Very large parts can need 2 to 3 GB of memory for a while.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented parts. It has not been tried with a slicer or in a real 3D print.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n101d013c714303fdcfe26914661aa34303ac9f1de02e45aeb252e61fe8272f31  novrin-cad-3d-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-cad-3d/releases/tag/v0.1.0",
+          "sha256": "101d013c714303fdcfe26914661aa34303ac9f1de02e45aeb252e61fe8272f31"
+        }
+      },
+      "updatedAt": "2026-12-29T09:35:15Z"
+    },
+    {
+      "id": "novrin-slides",
+      "name": "Novrin Slides",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Presentations with themes and PowerPoint files",
+      "description": "Pick a look, write, show. Six themes, text, shapes, pictures, tables and charts, speaker notes, and a presenter view with the next slide and a clock. Opens and saves PowerPoint files, and makes PDF and pictures.\n\nAnimations, sound and video are not kept; the app names them before you save. Open PowerPoint files from inside the app with Command + O. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and LibreOffice, not yet with PowerPoint itself or a real second screen. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-slides.png",
+      "accent": "#e8663a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-slides",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-slides-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-slides/releases/download/v0.1.0/novrin-slides-0.1.0-arm64.dmg",
+          "size": 3490599,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T09:34:54Z",
+          "releaseNotes": "First version. Presentations for the Mac: pick a look, write, show.\n\n- Six themes: change the theme, and all slides change with it\n- Text, lists, about 30 shapes, pictures, tables, and bar, line and pie charts\n- Guides, align, groups, and undo for everything\n- Full-screen presenting, and a presenter view with notes, the next slide and a clock\n- Opens and saves PowerPoint files (`.pptx`)\n- PDF, pictures and printing, also with notes\n\n**Good to know**\n\n- Animations, sound and video are not kept. The app names them before it saves over a PowerPoint file.\n- Open PowerPoint files from inside the app with ⌘O. It is not listed under Open With in the Finder.\n- A PowerPoint file can look a little different, above all when its fonts are not on your Mac.\n- It never uses the internet, and never runs macros.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files and with LibreOffice. It has not been tried with PowerPoint itself, a real second screen or a real printer. Keep a copy of important files, and rehearse before you present.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nef62d5f1470c708eaf5db749858d0455ff4ec12255d88346f4bf79df89a56ec9  novrin-slides-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-slides/releases/tag/v0.1.0",
+          "sha256": "ef62d5f1470c708eaf5db749858d0455ff4ec12255d88346f4bf79df89a56ec9"
+        }
+      },
+      "updatedAt": "2026-12-29T09:34:54Z"
+    },
+    {
+      "id": "novrin-cad-2d",
+      "name": "Novrin CAD 2D",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Exact drawings with layers, dimensions and DXF",
+      "description": "Draw, type the measures, and print true to scale. Snapping, layers, blocks, hatching, dimensions that follow what they measure, sheets from A4 to A0, PDF, SVG and DXF.\n\nCheck all measures before you make anything from a drawing. DWG files are not supported. LibreOffice shows some of its DXF files wrongly, and the cause is not known yet. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented drawings, not yet with DXF files from other CAD programs or a real printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-cad-2d.png",
+      "accent": "#2f8f83",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-cad-2d",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-cad-2d-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-cad-2d/releases/download/v0.1.0/novrin-cad-2d-0.1.0-arm64.dmg",
+          "size": 3014806,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T09:34:38Z",
+          "releaseNotes": "First version. Exact flat drawings on the Mac, for people who are not CAD experts.\n\n- Type exact lengths, angles and points, or let the pointer snap to ends, middles, centres and crossings\n- Lines, circles, arcs, text and hatching; move, turn, mirror, offset, trim, extend, round and bevel\n- Dimensions that follow what they measure, and measuring of distances and areas\n- Layers and reusable blocks\n- Sheets from A4 to A0 with a title block, PDF, SVG and printing to scale\n- Opens and saves DXF\n\n**Good to know**\n\n- **Check all measures before you make anything from a drawing.** Print it, and measure the check line first: it must be exactly 100 mm.\n- Open DXF files with File, Open in the app. They may not show it under Open With in the Finder.\n- LibreOffice opens its DXF files, but shows hatches black and rounded polyline corners straight, and leaves out texts with several lines. We do not know the cause yet.\n- DWG files are not supported.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented drawings. It has not been tried with DXF files from other CAD programs, or with a real printer.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\ndfcf0240a06bf2bca14f6a5d0aeb09f44ff28dd97b67a77e2964eeab516a24d9  novrin-cad-2d-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-cad-2d/releases/tag/v0.1.0",
+          "sha256": "dfcf0240a06bf2bca14f6a5d0aeb09f44ff28dd97b67a77e2964eeab516a24d9"
+        }
+      },
+      "updatedAt": "2026-12-29T09:34:38Z"
+    },
+    {
+      "id": "novrin-write",
+      "name": "Novrin Write",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Letters and reports with real pages and Word files",
+      "description": "Write a letter or a report on real pages, open the Word file somebody sent, print it or make a PDF. Styles, tables, pictures, lists, headers and footers, a table of contents, spelling, find and replace. Your work is saved by itself, and earlier versions are kept.\n\nMerged cells, footnotes, comments and tracked changes are not kept; the app names them before you save. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files, not yet with files made by Microsoft Word itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-write.png",
+      "accent": "#3b52c9",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-write",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-write-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-write/releases/download/v0.1.0/novrin-write-0.1.0-arm64.dmg",
+          "size": 3439819,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T09:34:17Z",
+          "releaseNotes": "First version. A word processor with real pages for the Mac.\n\n- Real pages with margins, page numbers, headers and footers\n- Styles for titles, headings and text: change one, and the whole document follows\n- Tables, pictures, links, lists, and a table of contents made from the headings\n- Find and replace, word count, spelling, and undo for everything\n- Opens and saves Word files (`.docx`), Markdown and plain text\n- PDF and printing\n\n**Good to know**\n\n- Merged cells, footnotes, comments and tracked changes are not kept. The app names them when it opens a Word file, and asks before it saves over it.\n- Old `.doc` files and files with a password do not open.\n- If you shut down the Mac with unsaved work, the shutdown can stop, and you have to start it again.\n- It never uses the internet, and never runs macros.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files. It has not been tried with files made by Microsoft Word itself, or with a real printer. Keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\naea69a9627f1509da32d7855be732e80b65a015edc537b8664c4a60261196ffd  novrin-write-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-write/releases/tag/v0.1.0",
+          "sha256": "aea69a9627f1509da32d7855be732e80b65a015edc537b8664c4a60261196ffd"
+        }
+      },
+      "updatedAt": "2026-12-29T09:34:17Z"
     },
     {
       "id": "novrin-sheets",
