@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T19:35:10Z",
+  "generatedAt": "2026-12-29T19:40:15Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-tower-watch",
+      "name": "Novrin Tower Watch",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Tower defence with heroes and own maps",
+      "description": "Creatures of the dusk come up the paths to put out the beacon. Stop them with seven towers and one of three heroes, on 25 maps in five lands. There is a new map every day, waves without end, and an editor for your own maps.\n\nPause at any moment and give orders, or go back to the moment before a wave. No purchases, no advertising, no account. Every map was won by an automatic player, but nobody has played it by hand yet, so the difficulty may need changes. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with an automatic player, not yet played by people. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-tower-watch.png",
+      "accent": "#2a6fb8",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-tower-watch",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-tower-watch-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-tower-watch/releases/download/v0.1.0/novrin-tower-watch-0.1.0-arm64.dmg",
+          "size": 3149600,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T19:39:34Z",
+          "releaseNotes": "First version. A tower defence game: stop the creatures of the dusk before they put out the beacon.\n\n- Seven towers, each with two ways to upgrade, and seventeen creatures\n- Three heroes with two abilities each\n- Twenty-five maps in five lands, on easy, normal and hard\n- A new map every day, made from the date alone\n- An editor for your own maps, which can be given away as files\n- Pause at any moment, give orders while paused, and go back a wave\n- Mouse, trackpad or keyboard alone, and VoiceOver\n\n**Good to know**\n\n- No purchases, no advertising, no account and no waiting.\n- Every map was won by an automatic player on every difficulty. People may find some too easy or too hard.\n- A game you leave waits for you as it was before its wave.\n- It never uses the internet, so there is no list of other people's results.\n\n**Before you install**\n\n- This is an early version, tested on one Mac. Nobody has played it by hand yet. The sounds, a real trackpad, full screen and VoiceOver have not been tried by a person.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n8d6f712f50d14667a5f0497ff2440c21c07ca99e621fb046557ae0f498d57edf  novrin-tower-watch-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-tower-watch/releases/tag/v0.1.0",
+          "sha256": "8d6f712f50d14667a5f0497ff2440c21c07ca99e621fb046557ae0f498d57edf"
+        }
+      },
+      "updatedAt": "2026-12-29T19:39:34Z"
     },
     {
       "id": "novrin-audio",
