@@ -695,6 +695,26 @@
           "asset": "^novrin\\-diagram\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-schematic",
+      "name": "Novrin Schematic",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Electrical drawings, parts lists and checks",
+      "description": "Pick a symbol, put it on the page, and draw the wires. 61 symbols in the IEC style, wires that stay connected when you move a part, several pages with a title block, a parts list, and PDF, SVG and CSV export.\n\nIt also checks for common mistakes, such as open pins and names used twice. The checks do not prove that a circuit is safe: have it checked by a qualified person before you build it or switch it on.\n\nIt saves by itself, brings your drawing back after a crash, and never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested with invented drawings on one Mac. Printing on paper has not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-schematic.png",
+      "accent": "#2f8f83",
+      "featured": false,
+      "repo": "novrin-schematic",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-schematic",
+          "asset": "^novrin\\-schematic\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
