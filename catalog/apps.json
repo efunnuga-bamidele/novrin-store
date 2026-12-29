@@ -1055,6 +1055,26 @@
           "asset": "^novrin\\-floor\\-plan\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-chess",
+      "name": "Novrin Chess",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Play the computer, solve puzzles, review games",
+      "description": "Chess against the computer, or two of you at one Mac. Eight levels, 203 puzzles, ten short lessons, hints, clocks, and a look back at each game that shows the biggest mistakes and the better move. Games go in and out as PGN.\n\nThe levels are not an official rating. No advertising, no purchases, no account, and it never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by many people. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-chess.png",
+      "accent": "#5aa65a",
+      "featured": false,
+      "repo": "novrin-chess",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-chess",
+          "asset": "^novrin\\-chess\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
