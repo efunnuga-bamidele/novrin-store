@@ -1135,6 +1135,66 @@
           "asset": "^novrin\\-vault\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-clan-keep",
+      "name": "Novrin Clan Keep",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Build a village, train troops and raid bases",
+      "description": "A strategy game against the computer. Build a village with eight levels, train eight kinds of troops, and raid thirty villages made by hand, or villages without end. Watch every battle again, plan your layout, and defend yourself when raiders come.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-clan-keep.png",
+      "accent": "#e8663a",
+      "featured": false,
+      "repo": "novrin-clan-keep",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-clan-keep",
+          "asset": "^novrin\\-clan\\-keep\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-ladder",
+      "name": "Novrin Ladder",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Draw PLC ladder logic and simulate it",
+      "description": "Draw ladder logic with contacts, coils, timers, counters, compare and arithmetic, and watch the power flow. Try your program on five small machines: a motor, a star-delta starter, a traffic light, a water tank and a conveyor. Ten short lessons, checks in plain words, printing and PDF.\n\nFor learning and planning only. It is not connected to any controller, and a simulation does not prove that a machine is safe. Emergency stops belong in hardware made for it, checked by qualified people. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet with a real printer or compared with a real controller. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-ladder.png",
+      "accent": "#ffb300",
+      "featured": false,
+      "repo": "novrin-ladder",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-ladder",
+          "asset": "^novrin\\-ladder\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-backup",
+      "name": "Novrin Backup",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Encrypted backups that test themselves",
+      "description": "Encrypted copies of the folders you pick, on another disk, in another folder or on a connected server. Go back to any date, bring back one file or everything, and let the app test that files can really be restored.\n\nWithout your password or the recovery sheet nobody can open the backup. Keep a second backup: this is an early version that no outside security expert has checked, and it does not replace Time Machine. It works only while it is open, and never uses the internet by itself.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and disk images, not yet with a real external disk or server. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-backup.png",
+      "accent": "#2f8f83",
+      "featured": false,
+      "repo": "novrin-backup",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-backup",
+          "asset": "^novrin\\-backup\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
