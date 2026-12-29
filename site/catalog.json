@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T12:50:34Z",
+  "generatedAt": "2026-12-29T16:10:18Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-studio",
+      "name": "Novrin Studio",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Cut out, tidy up and resize many pictures",
+      "description": "Take the background away, enlarge, crop, change light and colour, add frames or your logo, and save the steps as a recipe for hundreds of pictures at once. JPEG, PNG, HEIC, TIFF and WebP.\n\nEnlarging is not AI: the picture gets larger, not more detailed. Fine hair, fur and glass are hard to cut out and may need the brush. Your originals are never changed, and it never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with drawn test pictures, not yet with real photos. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-studio.png",
+      "accent": "#d0407f",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-studio",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-studio-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-studio/releases/download/v0.1.0/novrin-studio-0.1.0-arm64.dmg",
+          "size": 2754005,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T16:09:45Z",
+          "releaseNotes": "First version. Cuts out, tidies up and resizes pictures, one or hundreds at once.\n\n- Opens JPEG, PNG, HEIC, TIFF and WebP, or a whole folder\n- Takes the background away, with a brush, soft edges and a new background\n- Enlarges 2, 3 or 4 times, and makes pictures exactly as large as you need\n- Crop, turn, straighten, light, contrast, colour, sharpness and noise\n- Frames, round corners, and your name or logo as a watermark\n- Recipes: save the steps and use them on as many pictures as you like\n- Export as JPEG, PNG, HEIC or TIFF, with the file size shown before you save\n\n**Good to know**\n\n- **Enlarging is not AI.** The picture gets larger, not more detailed.\n- Fine hair, fur and glass are hard to cut out, and the brush may be needed.\n- Your originals are never changed. A file already in the target folder is replaced only after a question, and then goes to the Trash.\n- Exports hold no place, time or camera, unless you switch that on.\n- No RAW photos and no moving pictures. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with drawn test pictures. It has not been tried with real photos.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n0ddb2adc27b7c3b8604179883498120a1ffc3a30366ad4305bed8ee8674012cf  novrin-studio-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-studio/releases/tag/v0.1.0",
+          "sha256": "0ddb2adc27b7c3b8604179883498120a1ffc3a30366ad4305bed8ee8674012cf"
+        }
+      },
+      "updatedAt": "2026-12-29T16:09:45Z"
     },
     {
       "id": "novrin-recall",
