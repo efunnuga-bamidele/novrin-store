@@ -1075,6 +1075,26 @@
           "asset": "^novrin\\-chess\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-recall",
+      "name": "Novrin Recall",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Find documents and screenshots by meaning",
+      "description": "Pick a folder, wait a little, and ask. The app finds PDFs, Word, Excel, PowerPoint and text files, and the words in pictures and screenshots, also when you remember only what they were about. Each result shows the passage and why it was found.\n\nOnly the folders you pick are read, and files are never changed. The app keeps the text of your documents on this Mac, and does not encrypt it: turn on FileVault. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented documents, not yet with real ones. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-recall.png",
+      "accent": "#5c6bc0",
+      "featured": false,
+      "repo": "novrin-recall",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-recall",
+          "asset": "^novrin\\-recall\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
