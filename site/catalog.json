@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T10:06:25Z",
+  "generatedAt": "2026-12-29T10:48:33Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,118 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-project",
+      "name": "Novrin Project",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Tasks, timelines and Gantt charts",
+      "description": "Write down what has to be done, how long it takes and what has to be ready first, and the app works out the dates. Chart, board and calendar of the same plan, the critical path, people, simple costs, PDF and CSV. Templates for a house, a solar installation and an event.\n\nIt plans whole working days only. Microsoft Project files do not open; save them as CSV there first. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented plans, not yet with files on a server or CSV files from Microsoft Project. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-project.png",
+      "accent": "#7a5cd6",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-project",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-project-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-project/releases/download/v0.1.0/novrin-project-0.1.0-arm64.dmg",
+          "size": 3053887,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T10:47:40Z",
+          "releaseNotes": "First version. Tasks, timelines and Gantt charts for the Mac.\n\n- Task list and chart side by side, changed by typing or by dragging\n- Links between tasks, and dates that work themselves out\n- The critical path, spare time, and a saved first plan to compare with\n- Working days, holidays, people, and simple costs\n- The same plan as a chart, a board or a calendar\n- CSV in and out, PDF and picture export, and printing\n- Templates for building a house, a solar installation and an event\n\n**Good to know**\n\n- Whole working days only: no half days, and no holidays of single people.\n- It shows who has too much to do, but does not move the tasks by itself.\n- Files of Microsoft Project do not open. Save them as CSV there, and import the table.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented plans. It has not been tried with files on a server, CSV files from Microsoft Project itself, or a real printer. Keep a copy of important plans.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n699ee2b94d5ebc0b914ba4cd01c30aca189c6c9d05fc9255a9bab891a1b937c2  novrin-project-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-project/releases/tag/v0.1.0",
+          "sha256": "699ee2b94d5ebc0b914ba4cd01c30aca189c6c9d05fc9255a9bab891a1b937c2"
+        }
+      },
+      "updatedAt": "2026-12-29T10:47:40Z"
+    },
+    {
+      "id": "novrin-panel",
+      "name": "Novrin Panel",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Electrical panel layouts, loads and labels",
+      "description": "Plan a distribution board to scale: devices on DIN rails or in numbered spaces, circuits, the load of each phase, checks in plain words, and labels in true size. PDF, printing and lists as CSV.\n\nIt plans and labels only. Its checks do not prove that a board is safe or meets your local rules. A qualified electrician must check the plan and do the work. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented boards, not yet with a real printer or a real rail. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-panel.png",
+      "accent": "#ffb300",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-panel",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-panel-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-panel/releases/download/v0.1.0/novrin-panel-0.1.0-arm64.dmg",
+          "size": 2770935,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T10:47:35Z",
+          "releaseNotes": "First version. Plan an electrical distribution board on the Mac: the devices, the circuits, the loads and the labels.\n\n- The board to scale, with DIN rails or the North American kind with two columns\n- Main switches, breakers, RCDs, surge protection, contactors, meters and your own devices\n- Circuits as a table and on the board, always the same data\n- Loads for each phase, and an offer to spread the circuits more evenly\n- Checks in plain words, and a list of what could not be checked\n- Labels in true size, PDF, printing, and lists as CSV\n\n**Good to know**\n\n- **It plans and labels only.** Its checks do not prove that a board is safe or meets your local rules. A qualified electrician must check the plan and do the work.\n- There are no cable tables in it. You type what a cable may carry, and the app compares it with the breaker.\n- Print labels at 100 %, and measure the ruler on the page before you cut.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented boards. Printed labels have not been tried on a real rail.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n81f2f44c660b0d78f97970bdc425f5f137c88c6bd38ce1a54c12786ba26f0ae0  novrin-panel-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-panel/releases/tag/v0.1.0",
+          "sha256": "81f2f44c660b0d78f97970bdc425f5f137c88c6bd38ce1a54c12786ba26f0ae0"
+        }
+      },
+      "updatedAt": "2026-12-29T10:47:35Z"
+    },
+    {
+      "id": "novrin-forms",
+      "name": "Novrin Forms",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Quotes, invoices, receipts and simple contracts",
+      "description": "Type what you sell, and the app adds it up and makes a good-looking page. A quote becomes an invoice with one click, numbers run on without gaps, and you see who still owes what. Five templates, any currency, several taxes, PDF, printing and CSV.\n\nIt gives no tax or legal advice: check what your country asks for. Your papers stay on this Mac and are not encrypted. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented firms, not yet with a real printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-forms.png",
+      "accent": "#4a7bd0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-forms",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-forms-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-forms/releases/download/v0.1.0/novrin-forms-0.1.0-arm64.dmg",
+          "size": 3110817,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T10:47:29Z",
+          "releaseNotes": "First version. Quotes, invoices, credit notes, receipts and simple contracts for the Mac.\n\n- A quote becomes an invoice with one click\n- Your customers and what you sell, ready to be picked\n- Exact sums with discounts, one or several taxes, and any currency\n- Numbers without gaps or doubles, in the pattern you choose\n- Part payments, overdue invoices, and an overview by month\n- Five templates with your logo, colour and words\n- PDF, printing, sharing, and CSV for the bookkeeper\n\n**Good to know**\n\n- **No tax or legal advice.** Tax rules differ by country. Check what an invoice must show, and have a contract checked before you rely on it.\n- An issued invoice is locked. A mistake is corrected with a credit note.\n- **Your papers are not encrypted.** Whoever can use your account on this Mac can read them, and a safe copy too.\n- It never uses the internet, and never sends anything by itself.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented firms. It has not been tried with a real printer, or by really sending a PDF. Check the sums of your first invoices, and keep a safe copy.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nc3dabffa8fb33a784e491f6a259f17852d9133556ac93f3f1e5425cf996f2049  novrin-forms-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-forms/releases/tag/v0.1.0",
+          "sha256": "c3dabffa8fb33a784e491f6a259f17852d9133556ac93f3f1e5425cf996f2049"
+        }
+      },
+      "updatedAt": "2026-12-29T10:47:29Z"
+    },
+    {
+      "id": "novrin-mahjong",
+      "name": "Novrin Mahjong",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Mahjong solitaire with boards that can be won",
+      "description": "Clear the pile, two tiles at a time. Ten boards, from a few minutes to the classic turtle, and every one can be won. Hints, undo, shuffle, a daily board, three kinds of tiles and three tables, and a short lesson.\n\nNo advertising, no purchases, no account, and it never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by many people. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-mahjong.png",
+      "accent": "#3a9a94",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-mahjong",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-mahjong-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-mahjong/releases/download/v0.1.0/novrin-mahjong-0.1.0-arm64.dmg",
+          "size": 2435461,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T10:47:17Z",
+          "releaseNotes": "First version. Mahjong solitaire for the Mac: clear the pile, two tiles at a time.\n\n- Ten boards, from 36 tiles for a few minutes to the classic turtle with 144\n- Every board can be won, and so can every shuffle\n- Hints, undo and redo without limit, and a light on the tiles that are free\n- A daily board, the same on every Mac, with a calendar of the days you won\n- Three kinds of tiles and three tables, light and dark\n- Can be played by keyboard alone, with a style that needs no colours, and a short lesson\n\n**Good to know**\n\n- Your game is saved after every step, and is there again when you come back.\n- You cannot make your own layouts yet.\n- No advertising, no purchases, no account, and it never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac by automatic play. Its sounds and real VoiceOver have not been tried by a person yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n6c7c01eae46169414fdee9b71263d65cf8ff27b543e2375593d9d7dedb871857  novrin-mahjong-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-mahjong/releases/tag/v0.1.0",
+          "sha256": "6c7c01eae46169414fdee9b71263d65cf8ff27b543e2375593d9d7dedb871857"
+        }
+      },
+      "updatedAt": "2026-12-29T10:47:17Z"
     },
     {
       "id": "novrin-notes",
