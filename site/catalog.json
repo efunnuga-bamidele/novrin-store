@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T18:55:25Z",
+  "generatedAt": "2026-12-29T19:35:10Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,90 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-audio",
+      "name": "Novrin Audio",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Record, clean and edit sound on tracks",
+      "description": "Record and edit sound on several tracks, for voice, podcasts and simple music work. Move, split, trim and fade clips, clean a voice from noise and hum, remove long silences, and set the loudness with a meter in LUFS. Reads WAV, AIFF, CAF, MP3, M4A and FLAC, and exports WAV, AIFF, M4A or FLAC.\n\nmacOS cannot write MP3, so the app cannot either. The microphone is asked for only when you press Record. Make a short trial recording first: it has not been tried with a real microphone yet. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented sound, not yet with a real microphone or by ear. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-audio.png",
+      "accent": "#1f8a86",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-audio",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-audio-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-audio/releases/download/v0.1.0/novrin-audio-0.1.0-arm64.dmg",
+          "size": 3133229,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T19:34:18Z",
+          "releaseNotes": "First version. Record, clean and edit sound on several tracks. For voice, podcasts and simple music work.\n\n- Several tracks: move, split, trim, copy, repeat and fade clips\n- Recording onto a new take while the other tracks play\n- Cleaning a voice: noise, hum, rumble, gate, even loudness, equaliser, compressor\n- Removing long silences, with a preview first\n- Volume lines, markers, mute and solo\n- Loudness meter in LUFS with true peak, and a limiter\n- Reads WAV, AIFF, CAF, MP3, M4A and FLAC\n- Exports WAV, AIFF, M4A or FLAC: the whole, a part, or each track\n\n**Good to know**\n\n- **Make a short trial recording before one that matters.** It has not been tried with a real microphone yet.\n- MP3 can be read but not written: macOS has no encoder for it.\n- Use headphones when other tracks play while you record.\n- Your own sound files are only read. Each project keeps its own copy: an hour of voice takes about 690 MB.\n- The microphone is on only while you record. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented sound. Nobody has judged the cleaning by ear yet, and real speakers, headphones and Bluetooth have not been tried.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n72946f2644c6ce637e7213a70debcf4f7cdd07743de634f6856316c876039110  novrin-audio-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-audio/releases/tag/v0.1.0",
+          "sha256": "72946f2644c6ce637e7213a70debcf4f7cdd07743de634f6856316c876039110"
+        }
+      },
+      "updatedAt": "2026-12-29T19:34:18Z"
+    },
+    {
+      "id": "novrin-photos",
+      "name": "Novrin Photos",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Private photo library with duplicate review",
+      "description": "A photo library over the folders you pick. Your pictures stay where they are and originals are never changed. Browse by day, make albums and smart albums, add stars and tags, and search by date, camera, words in a picture or things in it. Find duplicates side by side, make simple edits, import from a card and export without the place.\n\nDuplicates go to the Trash only after you say so, and one copy always stays. Faces are only counted, not named. The library is not encrypted, and hiding a picture is no protection. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented pictures, not yet with real camera RAW files or a real card. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-photos.png",
+      "accent": "#2a7fdc",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-photos",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-photos-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-photos/releases/download/v0.1.0/novrin-photos-0.1.0-arm64.dmg",
+          "size": 4848506,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T19:34:00Z",
+          "releaseNotes": "First version. A private photo library over the folders you pick. Your pictures stay where they are.\n\n- Everything by day, month or year, with a large view, videos and Live Photos\n- Albums, smart albums, favourites, stars, tags and captions\n- Search by date, folder, camera, tag, words in a picture and things in it\n- Duplicates and similar shots side by side, with a suggestion of which to keep\n- Simple edits that leave the original as it is\n- Import from a card or folder, each copy read back and compared\n- Export in a size you choose, without the place unless you want it\n- Slideshow\n\n**Good to know**\n\n- Originals are never changed. The app writes into your folders only when you import, export, or move duplicates to the Trash.\n- **Keep a backup of your pictures**, and look at each pair before you mark one. Look-alikes are guesses.\n- Faces are only counted. Places have no names and no map.\n- The library is not encrypted, and hiding a picture is no protection.\n- Apple's Photos library is not read, and pictures that are only in iCloud are not fetched.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented pictures. It has not been tried with real camera RAW files, a real card, a server or an external disk.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n97cf6342b0e38da50d478c63205ed28b58eb5fcdfbfa5674ffbfceef4c221b4b  novrin-photos-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-photos/releases/tag/v0.1.0",
+          "sha256": "97cf6342b0e38da50d478c63205ed28b58eb5fcdfbfa5674ffbfceef4c221b4b"
+        }
+      },
+      "updatedAt": "2026-12-29T19:34:00Z"
+    },
+    {
+      "id": "novrin-board",
+      "name": "Novrin Board",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Endless whiteboard for sketches and plans",
+      "description": "Draw at once on a board without edges. Pen, marker and rubber, sticky notes, shapes, tables, ticked lists and pictures, with arrows that stay attached when things move. Start from templates such as brainstorm, kanban, week or mind map, count votes with dots, present frame by frame, and export as PDF, PNG, SVG or Markdown.\n\nYour boards are saved by themselves on this Mac. Working together over a network is not possible. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet with a real drawing tablet or a real printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-board.png",
+      "accent": "#d9534f",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-board",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-board-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-board/releases/download/v0.1.0/novrin-board-0.1.0-arm64.dmg",
+          "size": 2996582,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T19:33:41Z",
+          "releaseNotes": "First version. An endless whiteboard for sketches and planning. Open it and draw at once.\n\n- Pen, marker and rubber, and rough strokes that become clean shapes\n- Sticky notes, text, shapes, tables, ticked lists and pictures\n- Arrows that stay attached, frames, and links from place to place\n- Lasso, groups, guides, locking and lining up\n- Templates: brainstorm, kanban, week, timeline, mind map, retro, SWOT and more\n- Presenting frame by frame, votes with dots, and a quiet timer\n- Export as PDF, PNG, SVG and Markdown\n- Several boards, saved by themselves, light or dark\n\n**Good to know**\n\n- Working together over a network is not possible in this version.\n- Undo is forgotten when you open another board or quit.\n- A deleted board can be put back until you delete it for good.\n- Your boards stay on this Mac and are not encrypted. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac. It has not been tried with a real drawing tablet, a real printer or VoiceOver by hand.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n41a34bc91335b0f26e9f3c4a95b58d5050fb4743872198fe8ff2083d83ba6693  novrin-board-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-board/releases/tag/v0.1.0",
+          "sha256": "41a34bc91335b0f26e9f3c4a95b58d5050fb4743872198fe8ff2083d83ba6693"
+        }
+      },
+      "updatedAt": "2026-12-29T19:33:41Z"
     },
     {
       "id": "novrin-energy",
