@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T12:22:30Z",
+  "generatedAt": "2026-12-29T12:50:34Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-recall",
+      "name": "Novrin Recall",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Find documents and screenshots by meaning",
+      "description": "Pick a folder, wait a little, and ask. The app finds PDFs, Word, Excel, PowerPoint and text files, and the words in pictures and screenshots, also when you remember only what they were about. Each result shows the passage and why it was found.\n\nOnly the folders you pick are read, and files are never changed. The app keeps the text of your documents on this Mac, and does not encrypt it: turn on FileVault. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented documents, not yet with real ones. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-recall.png",
+      "accent": "#5c6bc0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-recall",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-recall-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-recall/releases/download/v0.1.0/novrin-recall-0.1.0-arm64.dmg",
+          "size": 3569917,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T12:49:44Z",
+          "releaseNotes": "First version. Finds documents and screenshots on your Mac by their words and by what they mean.\n\n- Search by words and meaning together: \"The flat is freezing\" finds the letter about broken radiators\n- Reads PDF, text, Markdown, RTF, Word, Excel, PowerPoint, saved web pages, and the words in pictures\n- Shows the passage, the page, and why it was found\n- Filters by kind, folder and date, and \"More Like This\"\n- Stays up to date by itself while it is open\n- Says what it could not read, and why\n\n**Good to know**\n\n- **Only the folders you pick are read**, and files are never changed. Hidden files, mail, browser data and names that look like secrets are left out. A secret inside a file with a harmless name cannot be noticed.\n- **The app keeps the text of your documents on this Mac and does not encrypt it.** Whoever can use your Mac account can read it. Turn on FileVault to protect it when the Mac is off.\n- It can miss things. In small tests with invented English documents, the right one was in the first five results for 87 % of questions that shared no important word with it, and for 56 % among 3,000 other documents.\n- When nothing fits, it still shows what is nearest.\n- The first reading takes a while: about 20 minutes for 20,000 short texts.\n- It only finds, and writes no answers. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented documents. It has not been tried with real documents, or with iCloud and server folders. Start with one small folder.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nfe18f07d85c3611922ca8ae240882c008504a4024b5fe76fc213399a23fbd2f5  novrin-recall-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-recall/releases/tag/v0.1.0",
+          "sha256": "fe18f07d85c3611922ca8ae240882c008504a4024b5fe76fc213399a23fbd2f5"
+        }
+      },
+      "updatedAt": "2026-12-29T12:49:44Z"
     },
     {
       "id": "novrin-chess",
