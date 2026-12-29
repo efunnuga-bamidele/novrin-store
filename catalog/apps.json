@@ -1095,6 +1095,26 @@
           "asset": "^novrin\\-recall\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-studio",
+      "name": "Novrin Studio",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Cut out, tidy up and resize many pictures",
+      "description": "Take the background away, enlarge, crop, change light and colour, add frames or your logo, and save the steps as a recipe for hundreds of pictures at once. JPEG, PNG, HEIC, TIFF and WebP.\n\nEnlarging is not AI: the picture gets larger, not more detailed. Fine hair, fur and glass are hard to cut out and may need the brush. Your originals are never changed, and it never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with drawn test pictures, not yet with real photos. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-studio.png",
+      "accent": "#d0407f",
+      "featured": false,
+      "repo": "novrin-studio",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-studio",
+          "asset": "^novrin\\-studio\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
