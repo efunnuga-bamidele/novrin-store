@@ -815,6 +815,106 @@
           "asset": "^novrin\\-sheets\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-write",
+      "name": "Novrin Write",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Letters and reports with real pages and Word files",
+      "description": "Write a letter or a report on real pages, open the Word file somebody sent, print it or make a PDF. Styles, tables, pictures, lists, headers and footers, a table of contents, spelling, find and replace. Your work is saved by itself, and earlier versions are kept.\n\nMerged cells, footnotes, comments and tracked changes are not kept; the app names them before you save. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files, not yet with files made by Microsoft Word itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-write.png",
+      "accent": "#3b52c9",
+      "featured": false,
+      "repo": "novrin-write",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-write",
+          "asset": "^novrin\\-write\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-cad-2d",
+      "name": "Novrin CAD 2D",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Exact drawings with layers, dimensions and DXF",
+      "description": "Draw, type the measures, and print true to scale. Snapping, layers, blocks, hatching, dimensions that follow what they measure, sheets from A4 to A0, PDF, SVG and DXF.\n\nCheck all measures before you make anything from a drawing. DWG files are not supported. LibreOffice shows some of its DXF files wrongly, and the cause is not known yet. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented drawings, not yet with DXF files from other CAD programs or a real printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-cad-2d.png",
+      "accent": "#2f8f83",
+      "featured": false,
+      "repo": "novrin-cad-2d",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-cad-2d",
+          "asset": "^novrin\\-cad\\-2d\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-slides",
+      "name": "Novrin Slides",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Presentations with themes and PowerPoint files",
+      "description": "Pick a look, write, show. Six themes, text, shapes, pictures, tables and charts, speaker notes, and a presenter view with the next slide and a clock. Opens and saves PowerPoint files, and makes PDF and pictures.\n\nAnimations, sound and video are not kept; the app names them before you save. Open PowerPoint files from inside the app with Command + O. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and LibreOffice, not yet with PowerPoint itself or a real second screen. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-slides.png",
+      "accent": "#e8663a",
+      "featured": false,
+      "repo": "novrin-slides",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-slides",
+          "asset": "^novrin\\-slides\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-cad-3d",
+      "name": "Novrin CAD 3D",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Solid parts for 3D printing, with changeable sizes",
+      "description": "Put simple shapes together, cut holes, round edges, and change any size later. Exact sizes in millimetres or inches, measuring, a check whether a part is closed, and 3MF and STL files for printing.\n\nParts that carry loads must be checked by a qualified person. There is no STEP file yet. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented parts, not yet with a slicer or a real 3D print. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-cad-3d.png",
+      "accent": "#4a7bd0",
+      "featured": false,
+      "repo": "novrin-cad-3d",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-cad-3d",
+          "asset": "^novrin\\-cad\\-3d\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-notes",
+      "name": "Novrin Notes",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Linked notes with sketches and handwriting",
+      "description": "Notes that link to each other, with notebooks, tags, a note for each day, a map and quick search. Draw and write by hand inside a note. Every note is a plain Markdown file in a folder of yours.\n\nThe notes are not encrypted: whoever can use your Mac account can read them. Search finds clear, separate handwritten letters, but often not joined-up writing. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented notes, not yet with a pen tablet or a synced folder. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-notes.png",
+      "accent": "#c98a2b",
+      "featured": false,
+      "repo": "novrin-notes",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-notes",
+          "asset": "^novrin\\-notes\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
