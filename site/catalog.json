@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T12:16:34Z",
+  "generatedAt": "2026-12-29T12:22:30Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-chess",
+      "name": "Novrin Chess",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Play the computer, solve puzzles, review games",
+      "description": "Chess against the computer, or two of you at one Mac. Eight levels, 203 puzzles, ten short lessons, hints, clocks, and a look back at each game that shows the biggest mistakes and the better move. Games go in and out as PGN.\n\nThe levels are not an official rating. No advertising, no purchases, no account, and it never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by many people. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-chess.png",
+      "accent": "#5aa65a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-chess",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-chess-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-chess/releases/download/v0.1.0/novrin-chess-0.1.0-arm64.dmg",
+          "size": 2948961,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T12:21:48Z",
+          "releaseNotes": "First version. Chess for the Mac: against the computer, or two of you at one Mac.\n\n- Eight levels, from a beginner who overlooks things to one that is very hard to beat\n- A look back at each game: who was better, the biggest mistakes, and the better move\n- 203 puzzles, each with exactly one solution, and ten short lessons\n- Hints, take back, clocks, and a question before a big mistake if you want it\n- Your own positions as FEN, and games in and out as PGN\n- Three kinds of pieces and three boards, light and dark\n- Can be played by dragging, clicking or typing moves\n\n**Good to know**\n\n- Your game is saved after every move, and is there again when you come back.\n- The levels are measured against each other only. They are not an official rating.\n- Variations inside a PGN file are left out. The main game and its comments are kept.\n- No advertising, no purchases, no account, and it never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac by automatic play. Its sounds and real VoiceOver have not been tried by a person yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n58afdfc9a028e2062bcfd37458dde50ba075c1f4fdc58bb11251593435128d52  novrin-chess-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-chess/releases/tag/v0.1.0",
+          "sha256": "58afdfc9a028e2062bcfd37458dde50ba075c1f4fdc58bb11251593435128d52"
+        }
+      },
+      "updatedAt": "2026-12-29T12:21:48Z"
     },
     {
       "id": "novrin-floor-plan",
