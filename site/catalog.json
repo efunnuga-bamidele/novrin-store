@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T17:15:04Z",
+  "generatedAt": "2026-12-29T17:35:25Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,90 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-clan-keep",
+      "name": "Novrin Clan Keep",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Build a village, train troops and raid bases",
+      "description": "A strategy game against the computer. Build a village with eight levels, train eight kinds of troops, and raid thirty villages made by hand, or villages without end. Watch every battle again, plan your layout, and defend yourself when raiders come.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-clan-keep.png",
+      "accent": "#e8663a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-clan-keep-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v0.1.0/novrin-clan-keep-0.1.0-arm64.dmg",
+          "size": 2908000,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T17:34:43Z",
+          "releaseNotes": "First version. A strategy game for the Mac: build a village, train troops, and raid the villages of other clans.\n\n- A village with eight levels, walls and five kinds of defence, and a mode to plan the layout\n- Eight kinds of troops and three helps, each with a strength and a weakness\n- Thirty villages to raid in five lands, and villages without end\n- See every battle again, at different speeds\n- Raiders come now and then, only while you play, and you may send them away\n- Mouse, trackpad or keyboard alone, day and evening, and four short lessons\n\n**Good to know**\n\n- **No advertising, no purchases, no account.** Building takes seconds or a few minutes, or no time at all if you like.\n- Nothing is lost because you were away. Raiders can take at most a tenth of your stores.\n- You play against the computer only.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac by automatic play. No person has played it through yet, so the difficulty may still need changes. Its sounds have not been tried aloud.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n64c2fd8e3c216d5694eee86808bb57aa7350b03d4f50cadf79174ef0a6fafc8b  novrin-clan-keep-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v0.1.0",
+          "sha256": "64c2fd8e3c216d5694eee86808bb57aa7350b03d4f50cadf79174ef0a6fafc8b"
+        }
+      },
+      "updatedAt": "2026-12-29T17:34:43Z"
+    },
+    {
+      "id": "novrin-backup",
+      "name": "Novrin Backup",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Encrypted backups that test themselves",
+      "description": "Encrypted copies of the folders you pick, on another disk, in another folder or on a connected server. Go back to any date, bring back one file or everything, and let the app test that files can really be restored.\n\nWithout your password or the recovery sheet nobody can open the backup. Keep a second backup: this is an early version that no outside security expert has checked, and it does not replace Time Machine. It works only while it is open, and never uses the internet by itself.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and disk images, not yet with a real external disk or server. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-backup.png",
+      "accent": "#2f8f83",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-backup",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-backup-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-backup/releases/download/v0.1.0/novrin-backup-0.1.0-arm64.dmg",
+          "size": 2883113,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T17:34:41Z",
+          "releaseNotes": "First version. Encrypted copies of the folders you pick, and tests that they can really be brought back.\n\n- Backups by hand, every hour, day or week, or when the disk is connected\n- Every backup keeps its own date, and what did not change is stored only once\n- Contents and file names are encrypted\n- Restore tests: files are read back from the disk and compared\n- Bring back one file or everything, browse by date, search by name\n- Warnings when the last backup is old, the disk is full or missing, or damage is found\n\n**Good to know**\n\n- **One backup is not enough.** Keep the backups you already have. This app does not replace Time Machine and cannot set up a Mac again.\n- **Without the password or the recovery sheet nobody can open the backup.** Print the sheet, and keep it away from the disk.\n- No outside security expert has checked this app yet. It uses only Apple's own encryption, and the format is written down in the design document.\n- Backups are made only while the app is open.\n- Files that are only in iCloud are not saved; they are named.\n- The app has no code that uses the internet. A server you connected in the Finder is used like a disk.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files and disk images. It has not been tried with a real external disk, a server or very large backups. Bring a few files back yourself before you rely on it.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\ne280292a2b32d09efe2f34281718fe67afdcc9325d50c69850822780190d7587  novrin-backup-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-backup/releases/tag/v0.1.0",
+          "sha256": "e280292a2b32d09efe2f34281718fe67afdcc9325d50c69850822780190d7587"
+        }
+      },
+      "updatedAt": "2026-12-29T17:34:41Z"
+    },
+    {
+      "id": "novrin-ladder",
+      "name": "Novrin Ladder",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Draw PLC ladder logic and simulate it",
+      "description": "Draw ladder logic with contacts, coils, timers, counters, compare and arithmetic, and watch the power flow. Try your program on five small machines: a motor, a star-delta starter, a traffic light, a water tank and a conveyor. Ten short lessons, checks in plain words, printing and PDF.\n\nFor learning and planning only. It is not connected to any controller, and a simulation does not prove that a machine is safe. Emergency stops belong in hardware made for it, checked by qualified people. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet with a real printer or compared with a real controller. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-ladder.png",
+      "accent": "#ffb300",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-ladder",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-ladder-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-ladder/releases/download/v0.1.0/novrin-ladder-0.1.0-arm64.dmg",
+          "size": 3065102,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T17:34:39Z",
+          "releaseNotes": "First version. Draw ladder logic, the language of many machine controllers, and try it out on the Mac.\n\n- Contacts, edges, coils, timers, counters, compare, move and arithmetic, by dragging, clicking or keyboard\n- Simulation: run, pause or one scan at a time, with the power shown in colour\n- Five machines to try, each with a finished program and an exercise\n- Ten short lessons for beginners\n- A table of all tags, and where each one is used\n- Checks in plain words, such as a coil used twice\n- Print and PDF, tags as CSV, and the program as structured text for reading\n\n**Good to know**\n\n- **For learning and planning only.** It is not connected to any controller, and a simulation does not prove that a machine is safe. Emergency stops and safety functions belong in hardware made for it, checked by qualified people.\n- The machines are simple models with invented speeds and times.\n- Real controllers differ in details. Read the manual of yours.\n- The structured text is for reading, not a file for a controller.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac. It has not been compared with a real controller, or tried with a real printer.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nd51d8b6b32a33c03d8dccfb0dafb2e5c040f5131ee0e7c263aad480de014887b  novrin-ladder-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-ladder/releases/tag/v0.1.0",
+          "sha256": "d51d8b6b32a33c03d8dccfb0dafb2e5c040f5131ee0e7c263aad480de014887b"
+        }
+      },
+      "updatedAt": "2026-12-29T17:34:39Z"
     },
     {
       "id": "novrin-vault",
