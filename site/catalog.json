@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T18:21:18Z",
+  "generatedAt": "2026-12-29T18:30:59Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-ladder",
+      "name": "Novrin Ladder",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Draw PLC ladder logic and simulate it",
+      "description": "Draw ladder logic with contacts, coils, timers, counters, compare and arithmetic, and watch the power flow. Try your program on five small machines: a motor, a star-delta starter, a traffic light, a water tank and a conveyor. Ten short lessons, checks in plain words, printing and PDF.\n\nFor learning and planning only. It is not connected to any controller, and a simulation does not prove that a machine is safe. Emergency stops belong in hardware made for it, checked by qualified people. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet with a real printer or compared with a real controller. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-ladder.png",
+      "accent": "#ffb300",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-ladder",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-ladder-0.1.1-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-ladder/releases/download/v0.1.1/novrin-ladder-0.1.1-arm64.dmg",
+          "size": 3067159,
+          "versionName": "0.1.1",
+          "releasedAt": "2026-12-29T18:30:09Z",
+          "releaseNotes": "Fixes one fault. Please update if you use 0.1.0.\n\n- **A new tag or value stays when you press Return at once.** In 0.1.0 the old one could come back in the fields of a part, such as the time of a timer, above all on a busy Mac. Look over tags and values you typed with 0.1.0.\n\nYour programs stay as they are. To update, open the disk image and drag the app to Applications.\n\n**Good to know**\n\n- **For learning and planning only.** It is not connected to any controller, and a simulation does not prove that a machine is safe. Emergency stops and safety functions belong in hardware made for it, checked by qualified people.\n- The machines are simple models with invented speeds and times.\n- Real controllers differ in details. Read the manual of yours.\n- The structured text is for reading, not a file for a controller.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac. It has not been compared with a real controller, or tried with a real printer.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nc58d3cd3094f8ae0b33f264d0f778ab62e2cd5209eabe09bd481d4a4574ea58f  novrin-ladder-0.1.1-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-ladder/releases/tag/v0.1.1",
+          "sha256": "c58d3cd3094f8ae0b33f264d0f778ab62e2cd5209eabe09bd481d4a4574ea58f"
+        }
+      },
+      "updatedAt": "2026-12-29T18:30:09Z"
     },
     {
       "id": "novrin-panel",
@@ -210,34 +238,6 @@
         }
       },
       "updatedAt": "2026-12-29T17:34:41Z"
-    },
-    {
-      "id": "novrin-ladder",
-      "name": "Novrin Ladder",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Draw PLC ladder logic and simulate it",
-      "description": "Draw ladder logic with contacts, coils, timers, counters, compare and arithmetic, and watch the power flow. Try your program on five small machines: a motor, a star-delta starter, a traffic light, a water tank and a conveyor. Ten short lessons, checks in plain words, printing and PDF.\n\nFor learning and planning only. It is not connected to any controller, and a simulation does not prove that a machine is safe. Emergency stops belong in hardware made for it, checked by qualified people. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet with a real printer or compared with a real controller. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-ladder.png",
-      "accent": "#ffb300",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-ladder",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-ladder-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-ladder/releases/download/v0.1.0/novrin-ladder-0.1.0-arm64.dmg",
-          "size": 3065102,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-29T17:34:39Z",
-          "releaseNotes": "First version. Draw ladder logic, the language of many machine controllers, and try it out on the Mac.\n\n- Contacts, edges, coils, timers, counters, compare, move and arithmetic, by dragging, clicking or keyboard\n- Simulation: run, pause or one scan at a time, with the power shown in colour\n- Five machines to try, each with a finished program and an exercise\n- Ten short lessons for beginners\n- A table of all tags, and where each one is used\n- Checks in plain words, such as a coil used twice\n- Print and PDF, tags as CSV, and the program as structured text for reading\n\n**Good to know**\n\n- **For learning and planning only.** It is not connected to any controller, and a simulation does not prove that a machine is safe. Emergency stops and safety functions belong in hardware made for it, checked by qualified people.\n- The machines are simple models with invented speeds and times.\n- Real controllers differ in details. Read the manual of yours.\n- The structured text is for reading, not a file for a controller.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac. It has not been compared with a real controller, or tried with a real printer.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nd51d8b6b32a33c03d8dccfb0dafb2e5c040f5131ee0e7c263aad480de014887b  novrin-ladder-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-ladder/releases/tag/v0.1.0",
-          "sha256": "d51d8b6b32a33c03d8dccfb0dafb2e5c040f5131ee0e7c263aad480de014887b"
-        }
-      },
-      "updatedAt": "2026-12-29T17:34:39Z"
     },
     {
       "id": "novrin-vault",
