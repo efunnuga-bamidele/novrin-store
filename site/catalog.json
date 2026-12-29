@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T01:00:02Z",
+  "generatedAt": "2026-12-29T02:22:26Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-sheets",
+      "name": "Novrin Sheets",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Spreadsheets with formulas, charts and Excel files",
+      "description": "Type numbers, add them up, and open the Excel file somebody sent. About 150 functions, sorting, filters, charts, PDF and printing. Your work is saved by itself, and earlier versions are kept.\n\nMerged cells, comments, pictures, pivot tables and macros are not kept; the app names them before you save. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and LibreOffice, not yet with files made by Excel itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-sheets.png",
+      "accent": "#2f8a5b",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-sheets",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-sheets-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-sheets/releases/download/v0.1.0/novrin-sheets-0.1.0-arm64.dmg",
+          "size": 3329826,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-29T02:20:21Z",
+          "releaseNotes": "First version. Spreadsheets for the Mac.\n\n- Formulas as in Excel, with about 150 functions, also between sheets\n- Opens and saves Excel files (`.xlsx`) and plain tables (`.csv`), without Excel\n- Sort, filter, find, fill, rows that stay in place, and undo for everything\n- Bar, line and pie charts\n- PDF and printing\n- Saves by itself, and keeps earlier versions of your files\n\n**Good to know**\n\n- Merged cells, comments, pictures, pivot tables and macros are not kept. The app names them when it opens a file, and again before you save over it.\n- It never uses the internet, and never runs macros.\n- It does not make itself the standard app for Excel files. Use right click, Open With.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files and with LibreOffice. It has not been tried with files made by Excel itself, or with a real printer. Keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nb3f12b0c84daf87de2c507e7971e430fb6dfba1efa289bcbb82b0d6d2e677207  novrin-sheets-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-sheets/releases/tag/v0.1.0",
+          "sha256": "b3f12b0c84daf87de2c507e7971e430fb6dfba1efa289bcbb82b0d6d2e677207"
+        }
+      },
+      "updatedAt": "2026-12-29T02:20:21Z"
     },
     {
       "id": "novrin-scribe",
