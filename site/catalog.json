@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-29T17:35:25Z",
+  "generatedAt": "2026-12-29T17:45:43Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-floor-plan",
+      "name": "Novrin Floor Plan",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Rooms, walls and furniture to scale, with 3D",
+      "description": "Draw walls by clicking or by typing a length. Rooms get their floor area by themselves, doors and windows move with their walls, and furniture has usual sizes. Up to 20 floors, an old plan underneath, simple 3D, and PDF, printing and DXF to scale.\n\nFor planning only: check all measures on site. Load-bearing walls, building permits and electrical work need qualified people. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented plans, not yet with a real printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-floor-plan.png",
+      "accent": "#c98a2b",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-floor-plan",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-floor-plan-0.1.1-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-floor-plan/releases/download/v0.1.1/novrin-floor-plan-0.1.1-arm64.dmg",
+          "size": 3075505,
+          "versionName": "0.1.1",
+          "releasedAt": "2026-12-29T17:45:02Z",
+          "releaseNotes": "Fixes one fault. Please update if you use 0.1.0.\n\n- **A new measurement stays when you press Return at once.** In 0.1.0 the old value could come back, above all on a busy Mac. Look over measurements you typed with 0.1.0.\n\nYour plans stay as they are. To update, open the disk image and drag the app to Applications.\n\n**Good to know**\n\n- **For planning only.** Check all measures on site. Load-bearing walls, building permits and electrical work need qualified people.\n- This is an early version, tested on one Mac with invented plans. It has not been tried with a real printer, and its DXF files have not been opened in other programs.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n813500031cc969e5460c5c3947560399de544a82c5b754060ffae2b84c00e992  novrin-floor-plan-0.1.1-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-floor-plan/releases/tag/v0.1.1",
+          "sha256": "813500031cc969e5460c5c3947560399de544a82c5b754060ffae2b84c00e992"
+        }
+      },
+      "updatedAt": "2026-12-29T17:45:02Z"
     },
     {
       "id": "novrin-clan-keep",
@@ -266,34 +294,6 @@
         }
       },
       "updatedAt": "2026-12-29T12:21:48Z"
-    },
-    {
-      "id": "novrin-floor-plan",
-      "name": "Novrin Floor Plan",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Rooms, walls and furniture to scale, with 3D",
-      "description": "Draw walls by clicking or by typing a length. Rooms get their floor area by themselves, doors and windows move with their walls, and furniture has usual sizes. Up to 20 floors, an old plan underneath, simple 3D, and PDF, printing and DXF to scale.\n\nFor planning only: check all measures on site. Load-bearing walls, building permits and electrical work need qualified people. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented plans, not yet with a real printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-floor-plan.png",
-      "accent": "#c98a2b",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-floor-plan",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-floor-plan-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-floor-plan/releases/download/v0.1.0/novrin-floor-plan-0.1.0-arm64.dmg",
-          "size": 3072036,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-29T12:15:39Z",
-          "releaseNotes": "First version. Draw rooms, walls and furniture to scale on the Mac.\n\n- Walls by clicking or by typing a length, in metric or in feet and inches\n- Rooms with floor area, found by themselves\n- Doors, windows, stairs, columns, furniture, kitchen, bathroom, sockets and lights\n- Up to 20 floors, and an old plan as a picture or PDF underneath\n- A simple 3D view to look at and walk around\n- Checks in plain words, such as a door that hits something\n- PDF and printing to scale, pictures, DXF, and the room list as CSV\n\n**Good to know**\n\n- **For planning only.** Check all measures on site. Load-bearing walls, building permits and electrical work need qualified people.\n- The floor area is not the living space by the rules of any country.\n- Print at 100 %, and measure the check line on the paper.\n- Straight walls only, and no roofs or slopes. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented plans. It has not been tried with a real printer, and its DXF files have not been opened in other programs.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nb04691bfd9d62b0137e65e0aebf870cf8f728d63c13ea6b85bde75c8c8461337  novrin-floor-plan-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-floor-plan/releases/tag/v0.1.0",
-          "sha256": "b04691bfd9d62b0137e65e0aebf870cf8f728d63c13ea6b85bde75c8c8461337"
-        }
-      },
-      "updatedAt": "2026-12-29T12:15:39Z"
     },
     {
       "id": "novrin-scan",
