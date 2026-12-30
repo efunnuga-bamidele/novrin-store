@@ -1435,6 +1435,86 @@
           "asset": "^novrin\\-ayo\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-draughts",
+      "name": "Novrin Draughts",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "International, English and Nigerian style",
+      "description": "Draughts against the computer, or with two of you at one Mac. Play International on 10 x 10, English on 8 x 8, or Nigerian style on the mirrored 10 x 10 board. With eight levels, hints that say why, 180 puzzles and one more every day, and nine short lessons.\n\nWe found no published rules for the Nigerian way, so the points on which players differ are choices, and no player who grew up with it has checked them yet. No advertising, no purchases, no account. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet played by people. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-draughts.png",
+      "accent": "#9a4a1c",
+      "featured": false,
+      "repo": "novrin-draughts",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-draughts",
+          "asset": "^novrin\\-draughts\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-clients",
+      "name": "Novrin Clients",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Customers, history and follow-ups",
+      "description": "Your customers, what was talked about, and what is to be done next. People and companies, one history for each, follow-ups that stay until they are done, possible work on a simple board, files, and a search over everything.\n\nIt writes no invoices, sends no e-mail and never uses the internet. The data file is not encrypted: anyone who can use your Mac account can read it.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented customers, not yet with a real customer list. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-clients.png",
+      "accent": "#2458c6",
+      "featured": false,
+      "repo": "novrin-clients",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-clients",
+          "asset": "^novrin\\-clients\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-journal",
+      "name": "Novrin Journal",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "A private, encrypted diary",
+      "description": "A calm, private diary: words, photos and moods, encrypted on your Mac. Open it and write; everything is saved by itself. Several journals, tags, a calendar, what you wrote on this day in earlier years, and a search in everything.\n\nWithout the password or the recovery key nobody can open it, not even we, so make the recovery key and keep it on paper. No outside security expert has checked the app yet. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented entries. No outside security expert has checked it yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-journal.png",
+      "accent": "#7a2f55",
+      "featured": false,
+      "repo": "novrin-journal",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-journal",
+          "asset": "^novrin\\-journal\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-school-desk",
+      "name": "Novrin School Desk",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Timetables, marks and report cards",
+      "description": "Timetables, attendance, marks, homework and report cards, for a teacher, a tutor or a small school. It helps to find a timetable, explains every average, and prints report cards or saves them as PDF. Your own ways of counting and scales of grades, with ready examples such as A1 to F9.\n\nCheck the way of counting against the rules of your school before you give out cards. The file is not encrypted until you set a password, and a forgotten password cannot be recovered. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented schools, not yet by a real school. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-school-desk.png",
+      "accent": "#1f5fd0",
+      "featured": false,
+      "repo": "novrin-school-desk",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-school-desk",
+          "asset": "^novrin\\-school\\-desk\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
