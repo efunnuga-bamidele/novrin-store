@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-30T19:20:34Z",
+  "generatedAt": "2026-12-30T23:06:06Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,90 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-pdf",
+      "name": "Novrin PDF",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Read, mark, sign and put together PDFs",
+      "description": "Search, highlight, draw, add shapes and stamps, measure, fill in forms and place your signature. All comments in one list with replies. Reorder, combine and split pages, open attached files, show and hide layers, read in full screen or listen, then print or export. It never goes online: your files stay on your Mac.\n\nPlease update from 0.1.0, which lost attached files and layers when pages were changed. A signature here is a picture of your name; digital certificates are not checked.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-pdf.png",
+      "accent": "#e5484d",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-pdf",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-pdf-0.2.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-pdf/releases/download/v0.2.0/novrin-pdf-0.2.0-arm64.dmg",
+          "size": 3698811,
+          "versionName": "0.2.0",
+          "releasedAt": "2026-12-30T20:28:41Z",
+          "releaseNotes": "**Repaired: changing pages lost things.** In 0.1.0, deleting, moving or adding pages silently removed attached files and layers from the saved PDF. They stay now, and nothing is saved if one would be missing. If you use 0.1.0, please update.\n\n**New**\n\n- Shapes, clouds, callouts, stamps, words to add or replace, and measuring with a scale\n- A list of all comments with replies, status and filters; a summary as PDF; exchange with other PDF apps as XFDF\n- Attachments: see, add, save and remove. Layers: show and hide\n- Single and double pages, full screen reading, dark and sepia pages, reading aloud\n\n**Good to know**\n\n- Changing pages removes the tags for screen readers and scripts. When you add pages of another PDF, its attached files do not come along. The app says so.\n- In a PDF with layers whose pages do not begin at zero, macOS can cut off see-through pictures after a page change. They are still in the file.\n- A signature here is a picture of your name. The app says when a PDF carries a digital certificate, but does not check it.\n- Measuring is only as right as the scale you set and the drawing itself.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac, mostly with invented files. Keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n7186e4acc33cc9a8d3118f579d57446f3ddb0827f79b06252bc76af3493be098  novrin-pdf-0.2.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-pdf/releases/tag/v0.2.0",
+          "sha256": "7186e4acc33cc9a8d3118f579d57446f3ddb0827f79b06252bc76af3493be098"
+        }
+      },
+      "updatedAt": "2026-12-30T20:28:41Z"
+    },
+    {
+      "id": "novrin-sheets",
+      "name": "Novrin Sheets",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Spreadsheets with formulas, charts and Excel files",
+      "description": "Type numbers, add them up, and open the Excel file somebody sent. About 430 functions, tables, pivot tables, colour rules, many charts, what-if tables and a solver, PDF and printing. Your work is saved by itself, and earlier versions are kept.\n\nIt also opens OpenDocument files, old .xls files and files with a password. In Excel files, pivot tables are saved only as their results, and histogram, box and waterfall charts are not saved; the app says so before you save. There are no macros. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and LibreOffice, not yet with files made by Excel itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-sheets.png",
+      "accent": "#2f8a5b",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-sheets",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-sheets-0.2.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-sheets/releases/download/v0.2.0/novrin-sheets-0.2.0-arm64.dmg",
+          "size": 5671651,
+          "versionName": "0.2.0",
+          "releasedAt": "2026-12-30T20:06:39Z",
+          "releaseNotes": "Much closer to Microsoft Excel.\n\n- **The sheet:** merged cells, names, tables, colour rules, rules for what may be typed, notes, pictures, groups, split view and protected sheets\n- **Formulas:** about 430 functions instead of 150, lists that fill cells, LET and LAMBDA, and arrows that show what a cell uses\n- **Analysis:** pivot tables, many more charts, small charts in cells, what-if tables, scenarios, and a solver\n- **Files:** Excel files, also with a password; OpenDocument in and out; old `.xls` files can be read\n\n**Good to know**\n\n- Workbooks from 0.1.0 open with everything in them. Version 0.1.0 cannot open workbooks saved by 0.2.0.\n- In Excel files, pivot tables are saved only as their results, and histogram, box and waterfall charts are not saved. The app says so before saving.\n- OpenDocument files keep no charts, pictures, colour rules or tables.\n- The solver handles linear problems only.\n- There are no macros, data connections, or working together over the internet.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files and with LibreOffice. It has not been tried with files made by Microsoft Excel itself, or with a real printer. Keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n6eb147b88c77b82cee145879d88ffc3a17e00fe23ed807bceffd37508dc78577  novrin-sheets-0.2.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-sheets/releases/tag/v0.2.0",
+          "sha256": "6eb147b88c77b82cee145879d88ffc3a17e00fe23ed807bceffd37508dc78577"
+        }
+      },
+      "updatedAt": "2026-12-30T20:06:39Z"
+    },
+    {
+      "id": "novrin-write",
+      "name": "Novrin Write",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Letters and reports with real pages and Word files",
+      "description": "Write a letter or a report on real pages, open the Word file somebody sent, print it or make a PDF. Comments, tracked changes, footnotes, columns, tables, pictures, shapes, equations, templates, letters to many people, a table of contents and spelling. Your work is saved by itself, and earlier versions are kept.\n\nIt also opens OpenDocument, rich text and files with a password, and reads old .doc files. There are no macros, charts or tables inside tables. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files, not yet with files made by Microsoft Word itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-write.png",
+      "accent": "#3b52c9",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-write",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-write-0.2.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-write/releases/download/v0.2.0/novrin-write-0.2.0-arm64.dmg",
+          "size": 5558640,
+          "versionName": "0.2.0",
+          "releasedAt": "2026-12-30T20:06:36Z",
+          "releaseNotes": "Much closer to Microsoft Word.\n\n- **Working together:** comments with answers, tracked changes you accept or reject, and comparing two versions\n- **Long documents:** footnotes, endnotes, sections, columns, captions, cross-references, an index and fields\n- **Layout:** joined table cells, text around pictures, text boxes, shapes and watermarks\n- **Tools:** themes, templates, equations, letters to many people, quick parts, corrections while typing, and reading aloud\n- **Files:** Word files and templates, also with a password; OpenDocument, rich text and web pages; old `.doc` files can be read\n\n**Good to know**\n\n- Files from 0.1.0 open with everything in them. Version 0.1.0 cannot open files saved by 0.2.0.\n- There are no macros, charts, SmartArt, tables inside tables, digital signatures, or working together over the internet. Old `.doc` files cannot be written.\n- Changes to page settings, table looks and the table of contents are not tracked.\n- Notes, headers and bookmarks saved as rich text cannot be read back by the app. It says so before saving.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files. It has not been tried with files made by Microsoft Word itself, or with a real printer. Keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nd679e9826a4b5175964086f6cc181c8fc34b303c4f7821b20bda33841037846a  novrin-write-0.2.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-write/releases/tag/v0.2.0",
+          "sha256": "d679e9826a4b5175964086f6cc181c8fc34b303c4f7821b20bda33841037846a"
+        }
+      },
+      "updatedAt": "2026-12-30T20:06:36Z"
     },
     {
       "id": "novrin-models",
@@ -1276,62 +1360,6 @@
       "updatedAt": "2026-12-29T09:34:38Z"
     },
     {
-      "id": "novrin-write",
-      "name": "Novrin Write",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Letters and reports with real pages and Word files",
-      "description": "Write a letter or a report on real pages, open the Word file somebody sent, print it or make a PDF. Styles, tables, pictures, lists, headers and footers, a table of contents, spelling, find and replace. Your work is saved by itself, and earlier versions are kept.\n\nMerged cells, footnotes, comments and tracked changes are not kept; the app names them before you save. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files, not yet with files made by Microsoft Word itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-write.png",
-      "accent": "#3b52c9",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-write",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-write-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-write/releases/download/v0.1.0/novrin-write-0.1.0-arm64.dmg",
-          "size": 3439819,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-29T09:34:17Z",
-          "releaseNotes": "First version. A word processor with real pages for the Mac.\n\n- Real pages with margins, page numbers, headers and footers\n- Styles for titles, headings and text: change one, and the whole document follows\n- Tables, pictures, links, lists, and a table of contents made from the headings\n- Find and replace, word count, spelling, and undo for everything\n- Opens and saves Word files (`.docx`), Markdown and plain text\n- PDF and printing\n\n**Good to know**\n\n- Merged cells, footnotes, comments and tracked changes are not kept. The app names them when it opens a Word file, and asks before it saves over it.\n- Old `.doc` files and files with a password do not open.\n- If you shut down the Mac with unsaved work, the shutdown can stop, and you have to start it again.\n- It never uses the internet, and never runs macros.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files. It has not been tried with files made by Microsoft Word itself, or with a real printer. Keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\naea69a9627f1509da32d7855be732e80b65a015edc537b8664c4a60261196ffd  novrin-write-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-write/releases/tag/v0.1.0",
-          "sha256": "aea69a9627f1509da32d7855be732e80b65a015edc537b8664c4a60261196ffd"
-        }
-      },
-      "updatedAt": "2026-12-29T09:34:17Z"
-    },
-    {
-      "id": "novrin-sheets",
-      "name": "Novrin Sheets",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Spreadsheets with formulas, charts and Excel files",
-      "description": "Type numbers, add them up, and open the Excel file somebody sent. About 150 functions, sorting, filters, charts, PDF and printing. Your work is saved by itself, and earlier versions are kept.\n\nMerged cells, comments, pictures, pivot tables and macros are not kept; the app names them before you save. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and LibreOffice, not yet with files made by Excel itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-sheets.png",
-      "accent": "#2f8a5b",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-sheets",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-sheets-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-sheets/releases/download/v0.1.0/novrin-sheets-0.1.0-arm64.dmg",
-          "size": 3329826,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-29T02:20:21Z",
-          "releaseNotes": "First version. Spreadsheets for the Mac.\n\n- Formulas as in Excel, with about 150 functions, also between sheets\n- Opens and saves Excel files (`.xlsx`) and plain tables (`.csv`), without Excel\n- Sort, filter, find, fill, rows that stay in place, and undo for everything\n- Bar, line and pie charts\n- PDF and printing\n- Saves by itself, and keeps earlier versions of your files\n\n**Good to know**\n\n- Merged cells, comments, pictures, pivot tables and macros are not kept. The app names them when it opens a file, and again before you save over it.\n- It never uses the internet, and never runs macros.\n- It does not make itself the standard app for Excel files. Use right click, Open With.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files and with LibreOffice. It has not been tried with files made by Excel itself, or with a real printer. Keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nb3f12b0c84daf87de2c507e7971e430fb6dfba1efa289bcbb82b0d6d2e677207  novrin-sheets-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-sheets/releases/tag/v0.1.0",
-          "sha256": "b3f12b0c84daf87de2c507e7971e430fb6dfba1efa289bcbb82b0d6d2e677207"
-        }
-      },
-      "updatedAt": "2026-12-29T02:20:21Z"
-    },
-    {
       "id": "novrin-scribe",
       "name": "Novrin Scribe",
       "developer": "BJTM Technologies",
@@ -2047,34 +2075,6 @@
         }
       },
       "updatedAt": "2026-12-22T15:38:29Z"
-    },
-    {
-      "id": "novrin-pdf",
-      "name": "Novrin PDF",
-      "developer": "BJTM Technologies",
-      "category": "Productivity",
-      "tagline": "Read, mark, sign and put together PDFs",
-      "description": "Search, highlight, comment, draw, fill in forms and place your signature. Reorder, combine and split pages, add pictures or scans, then print or export. It never goes online: your files stay on your Mac. A signature here is a picture of your name, not a digital certificate.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-pdf.png",
-      "accent": "#e5484d",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-pdf",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-pdf-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-pdf/releases/download/v0.1.0/novrin-pdf-0.1.0-arm64.dmg",
-          "size": 2541423,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-22T15:35:04Z",
-          "releaseNotes": "First version. Read, mark, sign and put together PDFs on your Mac.\n\n- Search, bookmarks and zoom. Highlight, underline, notes, drawing and text.\n- Fill in forms, and place a signature you drew or typed.\n- Reorder, turn, delete, combine and split pages, and add pictures or scans.\n- Export pictures, text, a flat copy or a copy with a password, and print.\n- The app never goes online. Your files stay on your Mac.\n\n**Good to know**\n- A signature here is a picture of your name, not a digital certificate. PDFs that carry a real certificate are never overwritten: your changes go into another file.\n\n**Before you install**\n- Early version. Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n75b70466fcab9ae49214d0fa2eed5e06ffd76c66e195af965b72640d0221199e  novrin-pdf-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-pdf/releases/tag/v0.1.0",
-          "sha256": "75b70466fcab9ae49214d0fa2eed5e06ffd76c66e195af965b72640d0221199e"
-        }
-      },
-      "updatedAt": "2026-12-22T15:35:04Z"
     },
     {
       "id": "novrin-vpn",
