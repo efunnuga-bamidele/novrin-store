@@ -1315,6 +1315,126 @@
           "asset": "^novrin\\-tower\\-watch\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-music",
+      "name": "Novrin Music",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Library and player for your own music",
+      "description": "A library and player for music you own as files. Albums, artists, folders and playlists, no gaps between the songs of an album, even loudness, an equaliser, lyrics from your files and a sleep timer.\n\nYour music stays where it is, on this Mac or on an external disk. The app only reads your music files and never moves, changes or deletes one. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented songs, not yet with a real music collection. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-music.png",
+      "accent": "#b0307a",
+      "featured": false,
+      "repo": "novrin-music",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-music",
+          "asset": "^novrin\\-music\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-books",
+      "name": "Novrin Books",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "E-book library and reader with highlights",
+      "description": "Drop your books on the window, read them, mark what matters and find it again. Reads EPUB, PDF, plain text, Markdown and simple HTML, with highlights in five colours, notes, bookmarks, reading aloud and a search through all your books at once.\n\nThe files you add are only read, and nothing leaves your Mac. Books with copy protection, which includes most books bought from Amazon, Apple or Kobo, cannot be opened.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented books, not yet with bought or downloaded ones. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-books.png",
+      "accent": "#3b57d0",
+      "featured": false,
+      "repo": "novrin-books",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-books",
+          "asset": "^novrin\\-books\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-paint",
+      "name": "Novrin Paint",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Paint with natural brushes and layers",
+      "description": "Painting from an empty canvas, with pencils, ink, watercolour, oil, palette knife, airbrush and chalk. Layers, masks, perspective guides, mirrors, a place to mix colours, and a playback of how the picture was painted.\n\nWhile you paint, a safety copy is written every few seconds. Export as PNG, JPEG, TIFF, HEIC, PDF or PSD with layers. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented pen movements, not yet with a real drawing tablet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-paint.png",
+      "accent": "#d9572b",
+      "featured": false,
+      "repo": "novrin-paint",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-paint",
+          "asset": "^novrin\\-paint\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-compare",
+      "name": "Novrin Compare",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "See what differs in folders, texts, pictures",
+      "description": "Drop two things on the window and see what is different: folders, texts, pictures, PDFs, tables, or any other file. Merge two versions of a text, copy between folders, and save a report.\n\nComparing changes nothing. Before a copy you see a list of everything that will happen, and what is replaced or removed goes to the Trash. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files, not yet with servers or real external disks. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-compare.png",
+      "accent": "#2f4fd6",
+      "featured": false,
+      "repo": "novrin-compare",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-compare",
+          "asset": "^novrin\\-compare\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-parts",
+      "name": "Novrin Parts",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Parts stock, datasheets and order lists",
+      "description": "Know which electronic and electrical parts you have, where they lie, and what to order again. Keep datasheets with the parts, see each box as a picture, trace all stock, plan projects from a parts list, and print labels with QR codes.\n\nThe app understands values: 4k7, 4.7 kΩ and 4700 are the same. It knows no parts or prices of its own and orders nothing. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented parts, not yet with a real scanner or label printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-parts.png",
+      "accent": "#1f8a7d",
+      "featured": false,
+      "repo": "novrin-parts",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-parts",
+          "asset": "^novrin\\-parts\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-ayo",
+      "name": "Novrin Ayo",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "The West African seed game",
+      "description": "The West African seed game, against the computer or with two of you at one Mac. Play Twos and Threes, the well-known rules of Oware, or Relay, one published way of playing Ayò Ọlọ́pọ́n. With eight levels, hints that say why, 180 puzzles and one more every day, and eight short lessons.\n\nThe game is played in many ways, and rules on which players differ can be chosen. The Relay rules follow a short written description and have not been checked by a player who grew up with the game. No advertising, no purchases, no account. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet played by people. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-ayo.png",
+      "accent": "#b5561c",
+      "featured": false,
+      "repo": "novrin-ayo",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-ayo",
+          "asset": "^novrin\\-ayo\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
