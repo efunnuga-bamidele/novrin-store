@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-30T18:45:42Z",
+  "generatedAt": "2026-12-30T19:20:34Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,146 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-models",
+      "name": "Novrin Models",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Open AI models that run on your Mac",
+      "description": "Download, try and manage open AI models that suit your Mac. For each model the app says whether it runs well, slowly or not, and why, before you download anything. The models run here: what you write to them does not leave this Mac.\n\nA short list checked by hand, or your own GGUF files. Downloads start only when you click, and the app goes online only for them. Models can be wrong, also when they sound sure, so check what matters.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with one real model, Granite 4.0 350M. The other models of the list have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-models.png",
+      "accent": "#3355bb",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-models",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-models-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-models/releases/download/v0.1.0/novrin-models-0.1.0-arm64.dmg",
+          "size": 16660222,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T19:19:25Z",
+          "releaseNotes": "First version. Download, try and manage open AI models that run on your own Mac.\n\n- Says for each model whether it runs well, slowly or not on your Mac, and why\n- A short list checked by hand, with maker, size, licence and source\n- Downloads with pause, going on and a check of the finished file\n- Your own GGUF files, checked and copied in\n- Talk to a model, or ask two models the same question, with speed and memory shown\n- A service for other apps on this Mac, off at first and with a key\n\n**Good to know**\n\n- Models can be wrong and invent things, also when they sound sure. Check what matters.\n- The app goes to the internet only for a download you started, straight to huggingface.co. The source sees your internet address and which file you load.\n- Conversations are not written down. They are gone when you quit.\n- The engine is llama.cpp, inside the app. It runs locked in, without the network and without your files.\n- Every model has its own licence. You see it before you download.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with one real model, Granite 4.0 350M. The other models of the list, and a model download from start to end in the app's own window, have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n89af465593e47439eb6f79351838cfd06bbe63dde8087fa9602046d72b095937  novrin-models-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-models/releases/tag/v0.1.0",
+          "sha256": "89af465593e47439eb6f79351838cfd06bbe63dde8087fa9602046d72b095937"
+        }
+      },
+      "updatedAt": "2026-12-30T19:19:25Z"
+    },
+    {
+      "id": "novrin-research",
+      "name": "Novrin Research",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Ask your own papers, with sources",
+      "description": "Ask questions across your own papers. Every sentence of the answer leads to the passage it comes from, marked on its page. What no passage supports is left out, and \"Not found in your papers\" is an answer too. Search, compare up to 12 papers, take notes and make a list of sources.\n\nAnswers can be wrong: what counts is the passage in the paper. Written answers need macOS 26 with Apple Intelligence; without it the app shows the passages. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented papers, not yet with real ones. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-research.png",
+      "accent": "#bb6611",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-research",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-research-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-research/releases/download/v0.1.0/novrin-research-0.1.0-arm64.dmg",
+          "size": 4778448,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T19:19:11Z",
+          "releaseNotes": "First version. Ask questions across your own papers, and see where each sentence comes from.\n\n- Answers written only from your papers, with each sentence linked to its passage\n- Each sentence is compared with its passage, and what is doubtful is marked\n- Search by words and by meaning\n- Compare what up to 12 papers say about one question\n- Notes, collections, and a list of sources in APA, MLA, Chicago, Harvard, IEEE and BibTeX\n- Reads PDF, EPUB, Word, RTF, Markdown and text, and recognises scanned pages\n\n**Good to know**\n\n- Answers can be wrong. \"Checked\" does not mean that a sentence is true. Read the passage before you rely on it.\n- Written answers need macOS 26 or later with Apple Intelligence. Without it the app shows the passages that fit.\n- In a test with short invented papers, 24 of 33 questions were answered rightly, 6 got no answer although it was there, and 3 got true sentences that did not fit the question.\n- Title, author and year are often guessed. Check them before you use the list of sources.\n- Your papers are only read. The text kept for searching is not encrypted. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented papers. Real papers have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n8e0c6b838ed6446c05dffc7fbaa436da748af50683724bf7a35b9b84345d3170  novrin-research-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-research/releases/tag/v0.1.0",
+          "sha256": "8e0c6b838ed6446c05dffc7fbaa436da748af50683724bf7a35b9b84345d3170"
+        }
+      },
+      "updatedAt": "2026-12-30T19:19:11Z"
+    },
+    {
+      "id": "novrin-voice",
+      "name": "Novrin Voice",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Listen to your documents and articles",
+      "description": "Drop a document on the window, press Play, and go on tomorrow where you stopped. Reads plain text, Markdown, RTF, Word, PDF and EPUB with the voices of macOS, marks the word you hear, leaves out page numbers and headers, and makes sound files with chapters.\n\nThe standard voices are clear but plain. Apple offers better ones for free, and the app shows where to get them. Your documents are only read, and nothing leaves your Mac.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with the standard voices and invented texts. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-voice.png",
+      "accent": "#118888",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-voice",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-voice-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-voice/releases/download/v0.1.0/novrin-voice-0.1.0-arm64.dmg",
+          "size": 3986054,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T19:19:06Z",
+          "releaseNotes": "First version. Listen to your documents and articles.\n\n- Reads plain text, Markdown, RTF, Word, PDF and EPUB\n- The word you hear is marked, with speed, sleep timer and steps by sentence or paragraph\n- PDFs without page numbers, headers and footers, and a list of what was left out\n- Voices by language, and several voices in one text\n- Your own list of how to say names and foreign words\n- Sound files: M4A with chapters, or WAV\n\n**Good to know**\n\n- The voices are those of macOS. The standard ones are plain and a little mechanical; larger ones are free from Apple in System Settings.\n- Numbers, dates and units become words only in English.\n- Scanned PDFs without text and books with copy protection cannot be read.\n- The app keeps the text of what you add, not encrypted, in your own user folder.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with the standard voices and invented texts. Enhanced and Premium voices, and bought or downloaded documents, have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n5d922f07f409627c25042825f56cb0d10e15a3831987e0e7a07f1bbdfdd1a56a  novrin-voice-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-voice/releases/tag/v0.1.0",
+          "sha256": "5d922f07f409627c25042825f56cb0d10e15a3831987e0e7a07f1bbdfdd1a56a"
+        }
+      },
+      "updatedAt": "2026-12-30T19:19:06Z"
+    },
+    {
+      "id": "novrin-vision",
+      "name": "Novrin Vision",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Text, tables and data from pictures",
+      "description": "Takes text, tables and data out of pictures and scanned papers, and says what a picture shows. Every page is read twice, and where the two do not agree the word is marked. Save as text, Markdown, a PDF you can search in, CSV or Excel.\n\nA machine misreads, and what is not marked can still be wrong, so check what matters. Descriptions in full sentences need macOS 27 with Apple Intelligence. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented papers. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-vision.png",
+      "accent": "#117788",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-vision",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-vision-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-vision/releases/download/v0.1.0/novrin-vision-0.1.0-arm64.dmg",
+          "size": 2980322,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T19:19:05Z",
+          "releaseNotes": "First version. Takes text, tables and data out of pictures and scanned papers.\n\n- Opens PNG, JPEG, HEIC, TIFF, WebP and PDF, many at once, and turns slanted pages upright\n- Text beside the picture: click a line to see its place on the page\n- Tables with and without drawn lines, which you can correct\n- Data from receipts, invoices, business cards and forms, and your own templates\n- QR and bar codes\n- What is in the picture, and a short text for people who cannot see it\n- Saves text, Markdown, a PDF to search in, CSV and Excel\n\n**Good to know**\n\n- A machine misreads. Words it is unsure of are marked, but what is not marked can still be wrong. Check what matters.\n- Descriptions are guesses. In full sentences they need macOS 27 with Apple Intelligence.\n- The first start of each version takes a few minutes, because macOS prepares its text recognition once.\n- Your originals are only read. The app never uses the internet; a link from a code opens in your browser only after you say yes twice.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented papers. Real receipts and scans have not been tried yet, and handwriting has not been measured.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n349f2783a538ea0f1b3578a0c85d23eb7ca3cfb79b0697143edeb56cf7be8c35  novrin-vision-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-vision/releases/tag/v0.1.0",
+          "sha256": "349f2783a538ea0f1b3578a0c85d23eb7ca3cfb79b0697143edeb56cf7be8c35"
+        }
+      },
+      "updatedAt": "2026-12-30T19:19:05Z"
+    },
+    {
+      "id": "novrin-tutor",
+      "name": "Novrin Tutor",
+      "developer": "BJTM Technologies",
+      "category": "Education",
+      "tagline": "Lessons, cards and quizzes from your notes",
+      "description": "Lessons, flashcards and quizzes from your own material: text, Markdown, Word, PDF or EPUB. Suggestions wait as drafts beside their passage until you take, change or throw them away. Cards come back when you are about to forget them, and quizzes show what is right, why, and where it stands.\n\nWhat Apple's model writes can be wrong, and the app does not check it, so compare it with the passage. These suggestions need macOS 26 with Apple Intelligence; everything else works without. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented material, not yet by a real learner. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-tutor.png",
+      "accent": "#6644cc",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-tutor",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-tutor-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-tutor/releases/download/v0.1.0/novrin-tutor-0.1.0-arm64.dmg",
+          "size": 3159342,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T19:19:05Z",
+          "releaseNotes": "First version. Lessons, flashcards and quizzes from your own material.\n\n- Courses from text, Markdown, Word, PDF, EPUB, or typed\n- Drafts of lessons, cards and questions beside their passage\n- Flashcards that come back at the right time, with the published FSRS-6 method\n- Quizzes with five kinds of questions, and a practice test with a time limit\n- Another explanation: simpler, with an example, or step by step\n- Progress without points\n- Lists in and out as CSV and Anki's text form\n\n**Good to know**\n\n- What the model writes can be wrong, and the app does not check it. Compare it with the passage beside it.\n- Suggestions by the model need macOS 26 or later with Apple Intelligence. Everything else works without it.\n- Scanned PDFs and books with copy protection cannot be read.\n- Your data stays in one file on this Mac. It is not encrypted. The app never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented material. It has not been used by a real learner over weeks, or with real books.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n905a06f69d66196c8a391551456492a934e91ef2092ef3d45bae96a10d26e83d  novrin-tutor-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-tutor/releases/tag/v0.1.0",
+          "sha256": "905a06f69d66196c8a391551456492a934e91ef2092ef3d45bae96a10d26e83d"
+        }
+      },
+      "updatedAt": "2026-12-30T19:19:05Z"
     },
     {
       "id": "novrin-pixel",
