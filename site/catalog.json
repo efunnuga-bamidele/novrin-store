@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-30T07:25:14Z",
+  "generatedAt": "2026-12-30T09:02:46Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,118 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-draughts",
+      "name": "Novrin Draughts",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "International, English and Nigerian style",
+      "description": "Draughts against the computer, or with two of you at one Mac. Play International on 10 x 10, English on 8 x 8, or Nigerian style on the mirrored 10 x 10 board. With eight levels, hints that say why, 180 puzzles and one more every day, and nine short lessons.\n\nWe found no published rules for the Nigerian way, so the points on which players differ are choices, and no player who grew up with it has checked them yet. No advertising, no purchases, no account. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet played by people. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-draughts.png",
+      "accent": "#9a4a1c",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-draughts",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-draughts-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-draughts/releases/download/v0.1.0/novrin-draughts-0.1.0-arm64.dmg",
+          "size": 2924886,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T09:01:52Z",
+          "releaseNotes": "First version. Draughts against the computer, or for two people at one Mac.\n\n- Three ways to play: International, English and Nigerian style\n- When a move is not allowed, it tells you why\n- Eight levels\n- Hints with a reason, take back, and a look back at each game\n- 180 puzzles and one more every day\n- Nine short lessons that you play\n- Four boards and three kinds of pieces\n- Games as text (PDN), in and out\n- Mouse, trackpad or keys, and VoiceOver\n\n**Good to know**\n\n- We found no published rules for the Nigerian way. The doubtful points are choices. If you grew up with the game and know it differently, please open an issue.\n- The levels are measured against each other only, not against people.\n- No advertising, no purchases and no account. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac. Nobody has played it by hand yet. The sounds and VoiceOver have not been tried by a person.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n824bc275744cf84bcd21be74a2af553799c8f377c0056511865ae851db29b92f  novrin-draughts-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-draughts/releases/tag/v0.1.0",
+          "sha256": "824bc275744cf84bcd21be74a2af553799c8f377c0056511865ae851db29b92f"
+        }
+      },
+      "updatedAt": "2026-12-30T09:01:52Z"
+    },
+    {
+      "id": "novrin-journal",
+      "name": "Novrin Journal",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "A private, encrypted diary",
+      "description": "A calm, private diary: words, photos and moods, encrypted on your Mac. Open it and write; everything is saved by itself. Several journals, tags, a calendar, what you wrote on this day in earlier years, and a search in everything.\n\nWithout the password or the recovery key nobody can open it, not even we, so make the recovery key and keep it on paper. No outside security expert has checked the app yet. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented entries. No outside security expert has checked it yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-journal.png",
+      "accent": "#7a2f55",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-journal",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-journal-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-journal/releases/download/v0.1.0/novrin-journal-0.1.0-arm64.dmg",
+          "size": 4481641,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T09:01:52Z",
+          "releaseNotes": "First version. A calm, private diary, encrypted on the disk.\n\n- Opens on an empty page, and saves by itself\n- Photos are copied in and encrypted, without the hidden place and camera\n- Moods and small things you choose yourself, with quiet charts\n- Several journals, tags, favourites and search\n- A calendar, and this day in earlier years\n- Locks by itself, on sleep and when the screen locks\n- Export as PDF, Markdown or plain text; import of Markdown, text and Day One (JSON)\n\n**Good to know**\n\n- Without the password or the recovery key nobody can open the journal. Make the recovery key and keep it on paper, away from the Mac.\n- No outside security expert has checked this app. It uses only Apple's own encryption, and its rules are written down in the code.\n- What you export or print is not encrypted.\n- The photos you bring in are copies. The originals stay where they were.\n- No Touch ID and no syncing yet. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented entries. A real printer, real sleep and screen lock, a power cut and a large real Day One export have not been tried yet. Do not keep your only copy of something important in it, and make a safe copy now and then.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n193e0ae44a121031b5b46636a6147a3d7a7e73e7cff946960bfaf56933f7af97  novrin-journal-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-journal/releases/tag/v0.1.0",
+          "sha256": "193e0ae44a121031b5b46636a6147a3d7a7e73e7cff946960bfaf56933f7af97"
+        }
+      },
+      "updatedAt": "2026-12-30T09:01:52Z"
+    },
+    {
+      "id": "novrin-clients",
+      "name": "Novrin Clients",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Customers, history and follow-ups",
+      "description": "Your customers, what was talked about, and what is to be done next. People and companies, one history for each, follow-ups that stay until they are done, possible work on a simple board, files, and a search over everything.\n\nIt writes no invoices, sends no e-mail and never uses the internet. The data file is not encrypted: anyone who can use your Mac account can read it.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented customers, not yet with a real customer list. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-clients.png",
+      "accent": "#2458c6",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clients",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-clients-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-clients/releases/download/v0.1.0/novrin-clients-0.1.0-arm64.dmg",
+          "size": 3615721,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T09:01:50Z",
+          "releaseNotes": "First version. Your customers, what was talked about, and what is to be done next.\n\n- People and companies, linked with each other, with tags and own fields\n- One history for each customer: calls, visits, messages, letters, jobs and notes\n- Follow-ups on a day, also repeating, and a page for today\n- Possible work on a board with your own steps, with totals for each currency\n- Files kept with a customer\n- Reads and writes CSV and vCard, finds doubles and merges them\n- Everything about one person as one file, and removing a person completely\n\n**Good to know**\n\n- The data file is not encrypted. Anyone who can use your Mac account can read it. Switch on FileVault to protect the disk.\n- It writes no invoices, sends no e-mail and makes no calls.\n- Removing a person cannot reach copies you saved elsewhere, printed papers or backups such as Time Machine. The app tells you so.\n- It helps with what privacy laws often ask for, but it is no legal advice.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented customers. A real customer list, macOS notices, a real printer and VoiceOver have not been tried yet. Save a safe copy regularly.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n0e576286953e43e8560f08acef9658c7d182c0e04a2f96ae9c5c5ef3ab0a10d1  novrin-clients-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clients/releases/tag/v0.1.0",
+          "sha256": "0e576286953e43e8560f08acef9658c7d182c0e04a2f96ae9c5c5ef3ab0a10d1"
+        }
+      },
+      "updatedAt": "2026-12-30T09:01:50Z"
+    },
+    {
+      "id": "novrin-school-desk",
+      "name": "Novrin School Desk",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Timetables, marks and report cards",
+      "description": "Timetables, attendance, marks, homework and report cards, for a teacher, a tutor or a small school. It helps to find a timetable, explains every average, and prints report cards or saves them as PDF. Your own ways of counting and scales of grades, with ready examples such as A1 to F9.\n\nCheck the way of counting against the rules of your school before you give out cards. The file is not encrypted until you set a password, and a forgotten password cannot be recovered. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented schools, not yet by a real school. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-school-desk.png",
+      "accent": "#1f5fd0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-school-desk",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-school-desk-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-school-desk/releases/download/v0.1.0/novrin-school-desk-0.1.0-arm64.dmg",
+          "size": 3816721,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T09:01:50Z",
+          "releaseNotes": "First version. Timetables, attendance, marks, homework and report cards.\n\n- Pupils, classes, subjects, teachers and rooms, in years with terms and holidays\n- Timetables that show clashes at once, and a helper that suggests one\n- Attendance with a few keys\n- Marks in a table, where missing, excused and zero are three different things\n- Your own ways of counting and scales, and every average explained\n- Homework and who has handed it in\n- Report cards with your logo, as PDF or on paper\n\n**Good to know**\n\n- Schools have their own rules. Check the way of counting and the scale against those of your school before you give out cards.\n- The file is not encrypted until you set a password in the app. These are data about children, so set one.\n- If you forget the password, nobody can open the file.\n- Printed cards, PDFs and CSV files are not protected.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented schools. A real school, a real printer and VoiceOver have not been tried yet. Check report cards by hand at first.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n01aad407c16d8f58962bea4b706bf4311f8c617c67ef123382222deb5fbb1f95  novrin-school-desk-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-school-desk/releases/tag/v0.1.0",
+          "sha256": "01aad407c16d8f58962bea4b706bf4311f8c617c67ef123382222deb5fbb1f95"
+        }
+      },
+      "updatedAt": "2026-12-30T09:01:50Z"
     },
     {
       "id": "novrin-compare",
