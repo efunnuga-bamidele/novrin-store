@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-30T09:02:46Z",
+  "generatedAt": "2026-12-30T09:31:59Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,118 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-pixel",
+      "name": "Novrin Pixel",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Pixel art and sprites that move",
+      "description": "Pixel art and sprites that move, for games, icons and fun. Clean pencil lines, own brushes, dotted gradients, shading along a row of colours, mirrors, palettes of up to 256 colours, layers and frames in one table, onion skin, and tile sets where a change shows everywhere.\n\nExports PNG, GIF, APNG and sprite sheets with a description. It does not read Aseprite files yet. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet drawn with by hand for long. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-pixel.png",
+      "accent": "#1c6f9c",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-pixel",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-pixel-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-pixel/releases/download/v0.1.0/novrin-pixel-0.1.0-arm64.dmg",
+          "size": 4550649,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T09:31:06Z",
+          "releaseNotes": "First version. Pixel art and sprites that move.\n\n- A canvas from 1 x 1 to 1,024 x 1,024 dots, always sharp\n- Pencil, own brushes, fill, shapes, dotted gradients, shading and mirrors\n- Palettes of up to 256 colours: change a colour, and the picture changes with it\n- Layers and frames in one table, onion skin, and a preview that plays while you draw\n- Tile sets and maps: change a tile, and it changes everywhere\n- Export as PNG, GIF, APNG, sprite sheet with JSON, single frames and app icons\n- A safety copy every few seconds\n\n**Good to know**\n\n- It does not read Aseprite files yet.\n- One sprite is open at a time, and undo is forgotten when you leave it.\n- GIF has no half-clear colours. The app says so before it exports.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac. Other Macs, a drawing tablet, VoiceOver and long work by hand have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n07e799dbaaa4e19a5fe5722498919c5627f3f928cc00901ae2bf86a40d42fce6  novrin-pixel-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-pixel/releases/tag/v0.1.0",
+          "sha256": "07e799dbaaa4e19a5fe5722498919c5627f3f928cc00901ae2bf86a40d42fce6"
+        }
+      },
+      "updatedAt": "2026-12-30T09:31:06Z"
+    },
+    {
+      "id": "novrin-markdown",
+      "name": "Novrin Markdown",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Write Markdown, see the page",
+      "description": "A clean Markdown editor with a live preview. It opens ordinary .md and text files where they are, and what you do not touch stays exactly the same. Tables, tasks, footnotes and coloured code, a folder beside the text, search in all its files, and export as HTML, PDF or Word.\n\nA safety copy of your text is made a second after each change, and earlier versions are kept. Formulas and diagrams are shown as code. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac. Word files have not been opened in Microsoft Word yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-markdown.png",
+      "accent": "#1f7a72",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-markdown",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-markdown-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-markdown/releases/download/v0.1.0/novrin-markdown-0.1.0-arm64.dmg",
+          "size": 2983436,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T09:31:01Z",
+          "releaseNotes": "First version. A clean Markdown editor with a live preview.\n\n- The text on the left, the finished page on the right, scrolling together\n- Tables, task lists, footnotes and code in colours\n- Lists go on by themselves, and Tab lines up a table\n- A folder beside the text, with tabs, an outline and search in all files\n- Find and replace, also with patterns\n- Export as HTML, PDF or Word, copy as formatted text, and print\n- A safety copy after each change, and the newest 60 earlier versions\n\n**Good to know**\n\n- Formulas and diagrams are shown as code.\n- Files up to 50 MB. A file with a line of more than 200,000 characters opens for reading only.\n- Nothing in a file is ever run, and nothing is loaded from the internet. A web link opens in your browser only after you say yes.\n\n**Before you install**\n\n- This is an early version, tested on one Mac. The official test file of CommonMark, Microsoft Word, a real printer, servers and USB sticks, typing Chinese or Japanese, and VoiceOver have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nedaea0ce340c4df7035cf7184ddecf16cec3179782dbfe335c528a3c84054f8f  novrin-markdown-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-markdown/releases/tag/v0.1.0",
+          "sha256": "edaea0ce340c4df7035cf7184ddecf16cec3179782dbfe335c528a3c84054f8f"
+        }
+      },
+      "updatedAt": "2026-12-30T09:31:01Z"
+    },
+    {
+      "id": "novrin-pcb",
+      "name": "Novrin PCB",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "From the diagram to the factory files",
+      "description": "Lay out circuit boards: take the parts from Novrin Schematic or a KiCad netlist, place them, draw tracks on one, two or four layers, fill copper areas, check your rules, and write the files for the factory in one ZIP. The app reads its own files back and compares them with your board.\n\nNo board has been made with it yet. The check does not certify safety, and mains voltage needs a qualified person. Compare footprints with the datasheets, look at the factory's own preview, and order a few boards first. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac. No real board has been made with it yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-pcb.png",
+      "accent": "#1c6b47",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-pcb",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-pcb-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-pcb/releases/download/v0.1.0/novrin-pcb-0.1.0-arm64.dmg",
+          "size": 3507375,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T09:30:58Z",
+          "releaseNotes": "First version. From the circuit diagram to the files for the factory. **No real board has been made with it yet.**\n\n- Parts and connections from Novrin Schematic or a KiCad netlist, with a list of differences when the diagram changes\n- Footprints from published standard sizes, and your own\n- One, two or four copper layers, outline by typing, drawing or from DXF\n- Tracks in 45 degree steps, copper areas, keep-out areas and print\n- Simple connecting by itself\n- A check after every change that leads to each place\n- Gerber X2, drill files, part list and placing list in one ZIP, read back and compared with your board\n- PDF in true size and DXF\n\n**Good to know**\n\n- The check compares the drawing with your rules, nothing more. It does not certify safety. A board for mains voltage needs a qualified person.\n- Before you order: compare every footprint with the datasheet, set the limits of your factory, and look at every line in Checks and at every layer in Files.\n- Print the PDF at 100 % and lay your parts on it. Then look at the factory's own preview, also at the turn of every part, and order a few boards first.\n- For a board with one copper layer, tell the factory that the copper is at the bottom.\n- No 3D view yet. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented boards. A real factory or its preview, other Gerber viewers, a real printer and work by hand have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n5d211b15ee3e7be4f9f11d9e9d5f36cc061e4c2499d5a200306febafd196a1f3  novrin-pcb-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-pcb/releases/tag/v0.1.0",
+          "sha256": "5d211b15ee3e7be4f9f11d9e9d5f36cc061e4c2499d5a200306febafd196a1f3"
+        }
+      },
+      "updatedAt": "2026-12-30T09:30:58Z"
+    },
+    {
+      "id": "novrin-git",
+      "name": "Novrin Git",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Commits, branches and a way back",
+      "description": "A calm window for Git. See what you changed, commit whole files or single lines, look through the history, work on branches and settle conflicts side by side. Every action has a plain name with Git's own word beside it, and Way Back keeps what an action could lose.\n\nIt uses the Git on your Mac (2.42 or newer) and goes online only when you click. It never asks for passwords. It has not been tried with a real server such as GitHub yet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented repositories, not yet with a real server. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-git.png",
+      "accent": "#8a1f56",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-git",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-git-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-git/releases/download/v0.1.0/novrin-git-0.1.0-arm64.dmg",
+          "size": 3191592,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T09:30:58Z",
+          "releaseNotes": "First version. A calm window for Git, for people who are new to it and for those who are not.\n\n- Changes side by side, and commits of whole files, blocks or single lines\n- History as a graph, with search, the history of one file and who wrote which line\n- Branches, tags, merging, putting work aside, taking over and undoing commits\n- Conflicts with both sides next to each other, and breaking off at any time\n- Get and send, with a list of what goes where before it is sent\n- Way Back: what an action could lose is kept and can be brought back\n\n**Good to know**\n\n- It needs Git 2.42 or newer on your Mac. If there is none, the app says how to get Apple's.\n- The network is used only on your click. The app never asks for, shows or stores a password.\n- Programs that a repository brings along run only after you say that you trust it.\n- Way Back is not a backup. When the folder is deleted, it is gone as well.\n- No reordering or joining of commits, no bisect, and submodules are only shown.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented repositories. A real server such as GitHub, a stored sign-in, SSH keys, Git LFS, signed commits, macOS 14 and 15, and VoiceOver have not been tried yet. Try it first with a repository that you also have elsewhere.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n4e490a65e3d4e3cc8c2f30fd02f5aa9f8637292ef60a06c6ec2fc356c8c8bfcb  novrin-git-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-git/releases/tag/v0.1.0",
+          "sha256": "4e490a65e3d4e3cc8c2f30fd02f5aa9f8637292ef60a06c6ec2fc356c8c8bfcb"
+        }
+      },
+      "updatedAt": "2026-12-30T09:30:58Z"
     },
     {
       "id": "novrin-draughts",
