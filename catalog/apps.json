@@ -418,7 +418,7 @@
       "developer": "BJTM Technologies",
       "category": "Productivity",
       "tagline": "Read, mark, sign and put together PDFs",
-      "description": "Search, highlight, comment, draw, fill in forms and place your signature. Reorder, combine and split pages, add pictures or scans, then print or export. It never goes online: your files stay on your Mac. A signature here is a picture of your name, not a digital certificate.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "description": "Search, highlight, draw, add shapes and stamps, measure, fill in forms and place your signature. All comments in one list with replies. Reorder, combine and split pages, open attached files, show and hide layers, read in full screen or listen, then print or export. It never goes online: your files stay on your Mac.\n\nPlease update from 0.1.0, which lost attached files and layers when pages were changed. A signature here is a picture of your name; digital certificates are not checked.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
       "icon": "icons/novrin-pdf.png",
       "accent": "#e5484d",
       "featured": false,
