@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-30T03:49:33Z",
+  "generatedAt": "2026-12-30T07:25:14Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,174 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-compare",
+      "name": "Novrin Compare",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "See what differs in folders, texts, pictures",
+      "description": "Drop two things on the window and see what is different: folders, texts, pictures, PDFs, tables, or any other file. Merge two versions of a text, copy between folders, and save a report.\n\nComparing changes nothing. Before a copy you see a list of everything that will happen, and what is replaced or removed goes to the Trash. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files, not yet with servers or real external disks. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-compare.png",
+      "accent": "#2f4fd6",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-compare",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-compare-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-compare/releases/download/v0.1.0/novrin-compare-0.1.0-arm64.dmg",
+          "size": 4285879,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T07:24:17Z",
+          "releaseNotes": "First version. Puts two things side by side and shows what is different.\n\n- Texts side by side or in one column, with the differences marked inside the lines\n- Merge two versions of a text with the one both started from\n- Folders: only left, only right, different or the same, and copy to the other side\n- Pictures side by side, with a slider, blinking, or as a picture of the differences\n- PDFs by text and page, tables by column and key, any other file by its bytes\n- Reports as a web page or PDF\n\n**Good to know**\n\n- Comparing changes nothing. Before a copy you see a list and are asked.\n- What is replaced or removed goes to the Trash.\n- By size and date, files with the same size and date are not read, and the page says so. \"Every Byte\" reads all of them.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files. Servers, real external disks and disks pulled out during a copy have not been tried. Keep a backup before you copy between important folders.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n41c528e5b8f5044a184f978f72ee06a9bd5cb365d3895992fbea1afe37fd4922  novrin-compare-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-compare/releases/tag/v0.1.0",
+          "sha256": "41c528e5b8f5044a184f978f72ee06a9bd5cb365d3895992fbea1afe37fd4922"
+        }
+      },
+      "updatedAt": "2026-12-30T07:24:17Z"
+    },
+    {
+      "id": "novrin-parts",
+      "name": "Novrin Parts",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Parts stock, datasheets and order lists",
+      "description": "Know which electronic and electrical parts you have, where they lie, and what to order again. Keep datasheets with the parts, see each box as a picture, trace all stock, plan projects from a parts list, and print labels with QR codes.\n\nThe app understands values: 4k7, 4.7 kΩ and 4700 are the same. It knows no parts or prices of its own and orders nothing. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented parts, not yet with a real scanner or label printer. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-parts.png",
+      "accent": "#1f8a7d",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-parts",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-parts-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-parts/releases/download/v0.1.0/novrin-parts-0.1.0-arm64.dmg",
+          "size": 3514801,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T07:24:17Z",
+          "releaseNotes": "First version. Your electronic and electrical parts: what is there, where it lies, its datasheet, and what to order again.\n\n- Parts with value, package, maker, picture, tags and own fields\n- Places from room to compartment, with a box shown as a picture\n- Stock you can trace, with counting rounds, and cable by length\n- Datasheets as PDF, with search\n- What to order again, by supplier, with the best amount by price\n- Projects with a parts list: what is missing, what one costs and how many can be built\n- Labels with a QR code\n\n**Good to know**\n\n- It never says that one part may replace another. Check the datasheet, and ask a qualified person where safety depends on it.\n- It knows no parts and no prices of its own, and it orders nothing.\n- Parts cannot be read from CSV yet, only parts lists of projects.\n- The file is not encrypted. It never uses the internet; a web address opens in your browser when you click it.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented parts. Lists of real shops, a real scanner and a real label printer have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nbaa88ef9d9bb1e4a7ff9c5a82f5556f6836d8dfffe10645c0338f80a033b7e98  novrin-parts-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-parts/releases/tag/v0.1.0",
+          "sha256": "baa88ef9d9bb1e4a7ff9c5a82f5556f6836d8dfffe10645c0338f80a033b7e98"
+        }
+      },
+      "updatedAt": "2026-12-30T07:24:17Z"
+    },
+    {
+      "id": "novrin-books",
+      "name": "Novrin Books",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "E-book library and reader with highlights",
+      "description": "Drop your books on the window, read them, mark what matters and find it again. Reads EPUB, PDF, plain text, Markdown and simple HTML, with highlights in five colours, notes, bookmarks, reading aloud and a search through all your books at once.\n\nThe files you add are only read, and nothing leaves your Mac. Books with copy protection, which includes most books bought from Amazon, Apple or Kobo, cannot be opened.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented books, not yet with bought or downloaded ones. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-books.png",
+      "accent": "#3b57d0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-books",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-books-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-books/releases/download/v0.1.0/novrin-books-0.1.0-arm64.dmg",
+          "size": 4709409,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T07:24:13Z",
+          "releaseNotes": "First version. An e-book library and reader with highlights.\n\n- Reads EPUB, PDF, plain text, Markdown and simple HTML\n- A shelf with covers, collections, tags and series\n- Search in titles, authors and the whole text of all books\n- Pages or scrolling, one or two columns, eight fonts, light, sepia or dark\n- Highlights in five colours, notes and bookmarks, also as Markdown or text files\n- Reading aloud with the voices of macOS\n- Contents, footnotes in place, and a way back after each jump\n\n**Good to know**\n\n- Books with copy protection cannot be opened. Most books bought from Amazon, Apple or Kobo have it.\n- Books are shown in the app's own quiet layout, not exactly as the publisher designed them.\n- The library is not encrypted by the app. Anyone who can use your Mac account can read it.\n- It never uses the internet. A web address in a book opens in your browser only after a click and a question.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented books. Bought or downloaded books, scanned PDFs, reading aloud with sound and VoiceOver have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nacd1dd3c9b9ccc474135d19b44bf96f5614247fa9a19dbca7a8b9ba0e17c58ca  novrin-books-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-books/releases/tag/v0.1.0",
+          "sha256": "acd1dd3c9b9ccc474135d19b44bf96f5614247fa9a19dbca7a8b9ba0e17c58ca"
+        }
+      },
+      "updatedAt": "2026-12-30T07:24:13Z"
+    },
+    {
+      "id": "novrin-music",
+      "name": "Novrin Music",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Library and player for your own music",
+      "description": "A library and player for music you own as files. Albums, artists, folders and playlists, no gaps between the songs of an album, even loudness, an equaliser, lyrics from your files and a sleep timer.\n\nYour music stays where it is, on this Mac or on an external disk. The app only reads your music files and never moves, changes or deletes one. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented songs, not yet with a real music collection. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-music.png",
+      "accent": "#b0307a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-music",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-music-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-music/releases/download/v0.1.0/novrin-music-0.1.0-arm64.dmg",
+          "size": 4881467,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T07:24:10Z",
+          "releaseNotes": "First version. A library and player for music you own as files.\n\n- Albums, artists, songs, genres, years and folders, with covers and search while you type\n- No gaps between songs, crossfade, even loudness and an equaliser\n- Playlists by hand, and smart ones that fill themselves by simple rules\n- Lyrics from the file, or from an LRC file beside it\n- Media keys, Control Center, a small window and a sleep timer\n- Shows songs you have more than once\n- Plays MP3, AAC, Apple Lossless, FLAC, WAV, AIFF and what else macOS can play\n\n**Good to know**\n\n- Your music files are only read. Nothing is moved, changed or deleted.\n- Playlists, stars and corrections are kept in the app, so other programs do not see them.\n- Protected files, such as old iTunes Store purchases, are named and left alone.\n- It never uses the internet, so it fetches no covers or lyrics from there.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented songs. A real music collection, Bluetooth, real headphones and servers have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\ne78c192883f7aaa8e67d8fc5422b87b1c588cdcdced1dd35844cccb7809d3413  novrin-music-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-music/releases/tag/v0.1.0",
+          "sha256": "e78c192883f7aaa8e67d8fc5422b87b1c588cdcdced1dd35844cccb7809d3413"
+        }
+      },
+      "updatedAt": "2026-12-30T07:24:10Z"
+    },
+    {
+      "id": "novrin-paint",
+      "name": "Novrin Paint",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Paint with natural brushes and layers",
+      "description": "Painting from an empty canvas, with pencils, ink, watercolour, oil, palette knife, airbrush and chalk. Layers, masks, perspective guides, mirrors, a place to mix colours, and a playback of how the picture was painted.\n\nWhile you paint, a safety copy is written every few seconds. Export as PNG, JPEG, TIFF, HEIC, PDF or PSD with layers. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented pen movements, not yet with a real drawing tablet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-paint.png",
+      "accent": "#d9572b",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-paint",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-paint-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-paint/releases/download/v0.1.0/novrin-paint-0.1.0-arm64.dmg",
+          "size": 3253802,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T07:24:09Z",
+          "releaseNotes": "First version. Painting from an empty canvas with natural brushes, layers and pen pressure.\n\n- Pencils, ink, watercolour, oil, palette knife, airbrush, chalk and more, and brushes of your own\n- Canvas up to 8,000 x 8,000 dots, with five papers whose grain the brushes feel\n- Layers with groups, masks, clipping and 17 ways to blend\n- Guides for lines, circles and perspective, and mirrors\n- A place to mix colours, where blue and yellow give green\n- Undo of up to 500 steps, and a playback that can be saved as a film\n- Export as PNG, JPEG, TIFF, HEIC, PDF and PSD with layers\n\n**Good to know**\n\n- A safety copy is written every few seconds while you paint.\n- It writes PSD files but does not read them.\n- One painting is open at a time, and undo is forgotten when you leave it.\n- A large painting with many layers needs a gigabyte or more of free disk space.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented pen movements. A real drawing tablet, a real printer and opening its PSD files in Photoshop have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\neafeabe5d0c8349bfc54b28d5b6c9f5cf88c2e4523304de3fdaa6c546c518f3d  novrin-paint-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-paint/releases/tag/v0.1.0",
+          "sha256": "eafeabe5d0c8349bfc54b28d5b6c9f5cf88c2e4523304de3fdaa6c546c518f3d"
+        }
+      },
+      "updatedAt": "2026-12-30T07:24:09Z"
+    },
+    {
+      "id": "novrin-ayo",
+      "name": "Novrin Ayo",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "The West African seed game",
+      "description": "The West African seed game, against the computer or with two of you at one Mac. Play Twos and Threes, the well-known rules of Oware, or Relay, one published way of playing Ayò Ọlọ́pọ́n. With eight levels, hints that say why, 180 puzzles and one more every day, and eight short lessons.\n\nThe game is played in many ways, and rules on which players differ can be chosen. The Relay rules follow a short written description and have not been checked by a player who grew up with the game. No advertising, no purchases, no account. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet played by people. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-ayo.png",
+      "accent": "#b5561c",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-ayo",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-ayo-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-ayo/releases/download/v0.1.0/novrin-ayo-0.1.0-arm64.dmg",
+          "size": 2827229,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-30T07:23:59Z",
+          "releaseNotes": "First version. The West African seed game, against the computer or for two people at one Mac.\n\n- Two ways to play: Twos and Threes (Oware), and Relay, one published way of playing Ayò Ọlọ́pọ́n\n- Eight levels\n- Hints that say why, take back, and a look back at each game\n- 180 puzzles and one more every day\n- Eight short lessons that you play\n- Three woods and three kinds of seeds\n- Mouse, trackpad or keys, and VoiceOver\n\n**Good to know**\n\n- The game is played in more than one way. Rules on which players differ can be chosen.\n- The Relay rules follow a short written description. If you grew up with the game and know it differently, please open an issue.\n- The levels are measured against each other only, not against people.\n- No advertising, no purchases and no account. It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac. Nobody has played it by hand yet. The sounds, a real trackpad, full screen and VoiceOver have not been tried by a person.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n3b9017dde3c53e1703c90e620f06644b95b2a3ff9368f63d140410137ecbf775  novrin-ayo-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-ayo/releases/tag/v0.1.0",
+          "sha256": "3b9017dde3c53e1703c90e620f06644b95b2a3ff9368f63d140410137ecbf775"
+        }
+      },
+      "updatedAt": "2026-12-30T07:23:59Z"
     },
     {
       "id": "novrin-tower-watch",
