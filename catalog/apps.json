@@ -1595,6 +1595,106 @@
           "asset": "^novrin\\-git\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-models",
+      "name": "Novrin Models",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Open AI models that run on your Mac",
+      "description": "Download, try and manage open AI models that suit your Mac. For each model the app says whether it runs well, slowly or not, and why, before you download anything. The models run here: what you write to them does not leave this Mac.\n\nA short list checked by hand, or your own GGUF files. Downloads start only when you click, and the app goes online only for them. Models can be wrong, also when they sound sure, so check what matters.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with one real model, Granite 4.0 350M. The other models of the list have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-models.png",
+      "accent": "#3355bb",
+      "featured": false,
+      "repo": "novrin-models",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-models",
+          "asset": "^novrin\\-models\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-voice",
+      "name": "Novrin Voice",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Listen to your documents and articles",
+      "description": "Drop a document on the window, press Play, and go on tomorrow where you stopped. Reads plain text, Markdown, RTF, Word, PDF and EPUB with the voices of macOS, marks the word you hear, leaves out page numbers and headers, and makes sound files with chapters.\n\nThe standard voices are clear but plain. Apple offers better ones for free, and the app shows where to get them. Your documents are only read, and nothing leaves your Mac.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with the standard voices and invented texts. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-voice.png",
+      "accent": "#118888",
+      "featured": false,
+      "repo": "novrin-voice",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-voice",
+          "asset": "^novrin\\-voice\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-vision",
+      "name": "Novrin Vision",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Text, tables and data from pictures",
+      "description": "Takes text, tables and data out of pictures and scanned papers, and says what a picture shows. Every page is read twice, and where the two do not agree the word is marked. Save as text, Markdown, a PDF you can search in, CSV or Excel.\n\nA machine misreads, and what is not marked can still be wrong, so check what matters. Descriptions in full sentences need macOS 27 with Apple Intelligence. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented papers. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-vision.png",
+      "accent": "#117788",
+      "featured": false,
+      "repo": "novrin-vision",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-vision",
+          "asset": "^novrin\\-vision\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-research",
+      "name": "Novrin Research",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Ask your own papers, with sources",
+      "description": "Ask questions across your own papers. Every sentence of the answer leads to the passage it comes from, marked on its page. What no passage supports is left out, and \"Not found in your papers\" is an answer too. Search, compare up to 12 papers, take notes and make a list of sources.\n\nAnswers can be wrong: what counts is the passage in the paper. Written answers need macOS 26 with Apple Intelligence; without it the app shows the passages. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented papers, not yet with real ones. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-research.png",
+      "accent": "#bb6611",
+      "featured": false,
+      "repo": "novrin-research",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-research",
+          "asset": "^novrin\\-research\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-tutor",
+      "name": "Novrin Tutor",
+      "developer": "BJTM Technologies",
+      "category": "Education",
+      "tagline": "Lessons, cards and quizzes from your notes",
+      "description": "Lessons, flashcards and quizzes from your own material: text, Markdown, Word, PDF or EPUB. Suggestions wait as drafts beside their passage until you take, change or throw them away. Cards come back when you are about to forget them, and quizzes show what is right, why, and where it stands.\n\nWhat Apple's model writes can be wrong, and the app does not check it, so compare it with the passage. These suggestions need macOS 26 with Apple Intelligence; everything else works without. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented material, not yet by a real learner. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-tutor.png",
+      "accent": "#6644cc",
+      "featured": false,
+      "repo": "novrin-tutor",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-tutor",
+          "asset": "^novrin\\-tutor\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
