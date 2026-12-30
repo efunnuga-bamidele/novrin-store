@@ -1515,6 +1515,86 @@
           "asset": "^novrin\\-school\\-desk\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-markdown",
+      "name": "Novrin Markdown",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Write Markdown, see the page",
+      "description": "A clean Markdown editor with a live preview. It opens ordinary .md and text files where they are, and what you do not touch stays exactly the same. Tables, tasks, footnotes and coloured code, a folder beside the text, search in all its files, and export as HTML, PDF or Word.\n\nA safety copy of your text is made a second after each change, and earlier versions are kept. Formulas and diagrams are shown as code. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac. Word files have not been opened in Microsoft Word yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-markdown.png",
+      "accent": "#1f7a72",
+      "featured": false,
+      "repo": "novrin-markdown",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-markdown",
+          "asset": "^novrin\\-markdown\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-pixel",
+      "name": "Novrin Pixel",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Pixel art and sprites that move",
+      "description": "Pixel art and sprites that move, for games, icons and fun. Clean pencil lines, own brushes, dotted gradients, shading along a row of colours, mirrors, palettes of up to 256 colours, layers and frames in one table, onion skin, and tile sets where a change shows everywhere.\n\nExports PNG, GIF, APNG and sprite sheets with a description. It does not read Aseprite files yet. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac, not yet drawn with by hand for long. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-pixel.png",
+      "accent": "#1c6f9c",
+      "featured": false,
+      "repo": "novrin-pixel",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-pixel",
+          "asset": "^novrin\\-pixel\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-pcb",
+      "name": "Novrin PCB",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "From the diagram to the factory files",
+      "description": "Lay out circuit boards: take the parts from Novrin Schematic or a KiCad netlist, place them, draw tracks on one, two or four layers, fill copper areas, check your rules, and write the files for the factory in one ZIP. The app reads its own files back and compares them with your board.\n\nNo board has been made with it yet. The check does not certify safety, and mains voltage needs a qualified person. Compare footprints with the datasheets, look at the factory's own preview, and order a few boards first. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac. No real board has been made with it yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-pcb.png",
+      "accent": "#1c6b47",
+      "featured": false,
+      "repo": "novrin-pcb",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-pcb",
+          "asset": "^novrin\\-pcb\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-git",
+      "name": "Novrin Git",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Commits, branches and a way back",
+      "description": "A calm window for Git. See what you changed, commit whole files or single lines, look through the history, work on branches and settle conflicts side by side. Every action has a plain name with Git's own word beside it, and Way Back keeps what an action could lose.\n\nIt uses the Git on your Mac (2.42 or newer) and goes online only when you click. It never asks for passwords. It has not been tried with a real server such as GitHub yet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented repositories, not yet with a real server. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-git.png",
+      "accent": "#8a1f56",
+      "featured": false,
+      "repo": "novrin-git",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-git",
+          "asset": "^novrin\\-git\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
