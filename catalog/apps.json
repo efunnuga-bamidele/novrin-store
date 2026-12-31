@@ -1775,6 +1775,26 @@
           "asset": "^novrin\\-imagine\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-triage",
+      "name": "Novrin Triage",
+      "developer": "BJTM Technologies",
+      "category": "Communication",
+      "tagline": "Sorts your mail with you",
+      "description": "Suggests what each message is and how urgent, gives the reason, and drafts replies for you to change. Changes to your mailbox wait in a list until you carry them out. It does not send and it does not delete.\n\nThe text of your mail stays on your Mac, except in a draft you save in your own mailbox or open in your mail app. You need an app password from your mail provider. Outlook.com, Hotmail, Microsoft 365 and Proton do not work. Drafts need Apple Intelligence on macOS 26 or later, or a model in Novrin Models.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented mail and a test server. It has not been tried with a real mailbox yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-triage.png",
+      "accent": "#1f4fb0",
+      "featured": false,
+      "repo": "novrin-triage",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-triage",
+          "asset": "^novrin\\-triage\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
