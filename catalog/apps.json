@@ -1695,6 +1695,26 @@
           "asset": "^novrin\\-tutor\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-digest",
+      "name": "Novrin Digest",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Your day on one calm morning page",
+      "description": "One page in the morning with your calendar, what is due, the weather and the news. Each part is off until you switch it on. News comes from the websites you choose, and the same story from several of them stands there once, with its sources.\n\nThe page is put together on your Mac. Calendar, reminders and tasks are only read and never leave it. The app goes online only for the feeds you added and for the weather of the town you typed.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with an invented calendar. A real calendar, real reminders, notifications and printing have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-digest.png",
+      "accent": "#b5561c",
+      "featured": false,
+      "repo": "novrin-digest",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-digest",
+          "asset": "^novrin\\-digest\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
