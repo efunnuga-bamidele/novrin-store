@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-31T20:10:38Z",
+  "generatedAt": "2026-12-31T20:15:07Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-write",
+      "name": "Novrin Write",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Letters and reports with real pages and Word files",
+      "description": "Write a letter or a report on real pages, open the Word file somebody sent, print it or make a PDF. Comments, tracked changes, footnotes, columns, tables, pictures, shapes, equations, templates, letters to many people, a table of contents and spelling. Your work is saved by itself, and earlier versions are kept.\n\nIt also opens OpenDocument, rich text and files with a password, and reads old .doc files. There are no macros, charts or tables inside tables. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files, not yet with files made by Microsoft Word itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-write.png",
+      "accent": "#3b52c9",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-write",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-write-0.2.1-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-write/releases/download/v0.2.1/novrin-write-0.2.1-arm64.dmg",
+          "size": 5558516,
+          "versionName": "0.2.1",
+          "releasedAt": "2026-12-31T20:14:32Z",
+          "releaseNotes": "Repairs a mistake in 0.2.0: Novrin Write made itself the standard app for Word files with macros (`.docm`, `.dotm`) and for templates (`.dotx`, `.dot`, `.ott`). It no longer does. You can still open them from inside the app. Macros were never run.\n\nIf you had 0.2.0, installing this version is enough.\n\n**New since 0.1.0**\n\n- **Working together:** comments with answers, tracked changes you accept or reject, and comparing two versions\n- **Long documents:** footnotes, endnotes, sections, columns, captions, cross-references, an index and fields\n- **Layout:** joined table cells, text around pictures, text boxes, shapes and watermarks\n- **Tools:** themes, templates, equations, letters to many people, quick parts, corrections while typing, and reading aloud\n- **Files:** Word files and templates, also with a password; OpenDocument, rich text and web pages; old `.doc` files can be read\n\n**Good to know**\n\n- Files from 0.1.0 open with everything in them. Version 0.1.0 cannot open files saved by 0.2.0 or later.\n- There are no macros, charts, SmartArt, tables inside tables, digital signatures, or working together over the internet. Old `.doc` files cannot be written.\n- Changes to page settings, table looks and the table of contents are not tracked.\n- Notes, headers and bookmarks saved as rich text cannot be read back by the app. It says so before saving.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files. It has not been tried with files made by Microsoft Word itself, or with a real printer. Keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nb9bcdb0ff41f5b038e3544a8faeecef1f41d61c573778299d744781a2c35949b  novrin-write-0.2.1-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-write/releases/tag/v0.2.1",
+          "sha256": "b9bcdb0ff41f5b038e3544a8faeecef1f41d61c573778299d744781a2c35949b"
+        }
+      },
+      "updatedAt": "2026-12-31T20:14:32Z"
     },
     {
       "id": "novrin-digest",
@@ -154,34 +182,6 @@
         }
       },
       "updatedAt": "2026-12-30T20:06:39Z"
-    },
-    {
-      "id": "novrin-write",
-      "name": "Novrin Write",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Letters and reports with real pages and Word files",
-      "description": "Write a letter or a report on real pages, open the Word file somebody sent, print it or make a PDF. Comments, tracked changes, footnotes, columns, tables, pictures, shapes, equations, templates, letters to many people, a table of contents and spelling. Your work is saved by itself, and earlier versions are kept.\n\nIt also opens OpenDocument, rich text and files with a password, and reads old .doc files. There are no macros, charts or tables inside tables. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files, not yet with files made by Microsoft Word itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-write.png",
-      "accent": "#3b52c9",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-write",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-write-0.2.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-write/releases/download/v0.2.0/novrin-write-0.2.0-arm64.dmg",
-          "size": 5558640,
-          "versionName": "0.2.0",
-          "releasedAt": "2026-12-30T20:06:36Z",
-          "releaseNotes": "Much closer to Microsoft Word.\n\n- **Working together:** comments with answers, tracked changes you accept or reject, and comparing two versions\n- **Long documents:** footnotes, endnotes, sections, columns, captions, cross-references, an index and fields\n- **Layout:** joined table cells, text around pictures, text boxes, shapes and watermarks\n- **Tools:** themes, templates, equations, letters to many people, quick parts, corrections while typing, and reading aloud\n- **Files:** Word files and templates, also with a password; OpenDocument, rich text and web pages; old `.doc` files can be read\n\n**Good to know**\n\n- Files from 0.1.0 open with everything in them. Version 0.1.0 cannot open files saved by 0.2.0.\n- There are no macros, charts, SmartArt, tables inside tables, digital signatures, or working together over the internet. Old `.doc` files cannot be written.\n- Changes to page settings, table looks and the table of contents are not tracked.\n- Notes, headers and bookmarks saved as rich text cannot be read back by the app. It says so before saving.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files. It has not been tried with files made by Microsoft Word itself, or with a real printer. Keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nd679e9826a4b5175964086f6cc181c8fc34b303c4f7821b20bda33841037846a  novrin-write-0.2.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-write/releases/tag/v0.2.0",
-          "sha256": "d679e9826a4b5175964086f6cc181c8fc34b303c4f7821b20bda33841037846a"
-        }
-      },
-      "updatedAt": "2026-12-30T20:06:36Z"
     },
     {
       "id": "novrin-models",
