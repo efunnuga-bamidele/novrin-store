@@ -1715,6 +1715,66 @@
           "asset": "^novrin\\-digest\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-coder",
+      "name": "Novrin Coder",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Private help with your code",
+      "description": "Open a project, read and search it, ask about it, and let a model on your Mac suggest changes. Answers name the file and line, and the app checks that these places exist. You see every suggested change first and accept or reject it piece by piece. Each one can be undone.\n\nNothing leaves your Mac, and the app never runs code. Questions need Apple Intelligence on macOS 26 or later, or a chat model in Novrin Models. Reading and searching work without. Answers can be wrong, also when they sound sure.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with small invented projects and Apple's model. Real projects and a chat model of Novrin Models have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-coder.png",
+      "accent": "#2f7d72",
+      "featured": false,
+      "repo": "novrin-coder",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-coder",
+          "asset": "^novrin\\-coder\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-flow",
+      "name": "Novrin Flow",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Small jobs your Mac does for you",
+      "description": "Join simple blocks with lines and read in one sentence what they do. Sort and rename files, make pictures smaller, join PDFs, take rows out of a table, or run one of your own shortcuts: with a button, at a set time, or when a file comes into a folder.\n\nTry shows every step without changing anything. A flow can only touch folders you picked, files are never deleted but put into the Trash, and what a run did to files can be taken back. The app never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files. Real shortcuts, real notifications and folders on a server have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-flow.png",
+      "accent": "#2a8f7a",
+      "featured": false,
+      "repo": "novrin-flow",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-flow",
+          "asset": "^novrin\\-flow\\-.*\\.dmg$"
+        }
+      ]
+    },
+    {
+      "id": "novrin-imagine",
+      "name": "Novrin Imagine",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Edit pictures without the internet",
+      "description": "Cut out a person or a thing and give it a new background, crop, straighten, change light and colour, mend small spots, and put words and layers on a picture. Your original is never changed, and every step can be undone, also tomorrow.\n\nMaking pictures from words needs an engine that does not come with the app. On macOS 27 you have to add a model of your own, a download of about 7 GB. On macOS 15.4 to 26 the app offers Apple's engine. Neither has been tried with real pictures yet. Editing works without. The app never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented pictures. Making pictures from words was tried only with a tiny made-up model. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-imagine.png",
+      "accent": "#a03c8c",
+      "featured": false,
+      "repo": "novrin-imagine",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-imagine",
+          "asset": "^novrin\\-imagine\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
