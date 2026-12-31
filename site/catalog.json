@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-31T20:38:08Z",
+  "generatedAt": "2026-12-31T20:44:43Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-triage",
+      "name": "Novrin Triage",
+      "developer": "BJTM Technologies",
+      "category": "Communication",
+      "tagline": "Sorts your mail with you",
+      "description": "Suggests what each message is and how urgent, gives the reason, and drafts replies for you to change. Changes to your mailbox wait in a list until you carry them out. It does not send and it does not delete.\n\nThe text of your mail stays on your Mac, except in a draft you save in your own mailbox or open in your mail app. You need an app password from your mail provider. Outlook.com, Hotmail, Microsoft 365 and Proton do not work. Drafts need Apple Intelligence on macOS 26 or later, or a model in Novrin Models.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented mail and a test server. It has not been tried with a real mailbox yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-triage.png",
+      "accent": "#1f4fb0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-triage",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-triage-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-triage/releases/download/v0.1.0/novrin-triage-0.1.0-arm64.dmg",
+          "size": 3209779,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-31T20:43:46Z",
+          "releaseNotes": "First version. Sorts your mail with you, and does nothing to your mailbox without your yes.\n\n- Suggests for each message: needs an answer, waiting, to read, newsletter, receipt or probably unwanted, how urgent, and your own labels\n- Learns from your clicks, on this Mac only. You can see what it learned and make it forget\n- Draft replies in a friendly, short or formal tone, with dates, sums and promises marked when nobody mentioned them\n- A list of changes that waits for your yes. Most can be undone\n- Plain reading without pictures from the net, and each link shows where it really leads\n- Mail from an account, or from .eml and .mbox files\n\n**Good to know**\n\n- It does not send and it does not delete. A draft goes into your Drafts folder or your mail app, and you send it.\n- You need an app password, which you make on your provider's website. Outlook.com, Hotmail, Microsoft 365 and Proton do not work.\n- Suggestions and drafts can be wrong. Read before you send.\n- Drafts need Apple Intelligence on macOS 26 or later, or a model in Novrin Models. Everything else works without.\n- The password is in the Keychain. The app keeps a copy of the text of your mail on your Mac, and it is not encrypted. FileVault protects it when the Mac is off.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented mail and a test server. No real mailbox or mail provider has been tried yet. Try it first with an account that is not important.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nc68fb1a9a2a6e228fedd4b097c4956eae59307b17c286defe1f78c24629cafbb  novrin-triage-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-triage/releases/tag/v0.1.0",
+          "sha256": "c68fb1a9a2a6e228fedd4b097c4956eae59307b17c286defe1f78c24629cafbb"
+        }
+      },
+      "updatedAt": "2026-12-31T20:43:46Z"
     },
     {
       "id": "novrin-coder",
