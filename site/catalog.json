@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-31T20:15:07Z",
+  "generatedAt": "2026-12-31T20:38:08Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,90 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-coder",
+      "name": "Novrin Coder",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Private help with your code",
+      "description": "Open a project, read and search it, ask about it, and let a model on your Mac suggest changes. Answers name the file and line, and the app checks that these places exist. You see every suggested change first and accept or reject it piece by piece. Each one can be undone.\n\nNothing leaves your Mac, and the app never runs code. Questions need Apple Intelligence on macOS 26 or later, or a chat model in Novrin Models. Reading and searching work without. Answers can be wrong, also when they sound sure.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with small invented projects and Apple's model. Real projects and a chat model of Novrin Models have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-coder.png",
+      "accent": "#2f7d72",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-coder",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-coder-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-coder/releases/download/v0.1.0/novrin-coder-0.1.0-arm64.dmg",
+          "size": 3041087,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-31T20:37:13Z",
+          "releaseNotes": "First version. Private help with code, with a model on your own Mac.\n\n- Read a project with colours for 23 languages, and search by words, by names and for every use of a name\n- Ask about the code: answers name file and line, and a click opens them\n- Names, files and lines in an answer are looked up in the project, and what is not there is marked\n- Explain a file or some lines, write a test, suggest a commit message\n- Suggested changes, accepted or rejected piece by piece, with undo that also works after a restart\n- See word for word what was given to the model\n\n**Good to know**\n\n- Answers and changes can be wrong, also when nothing is marked. In a small trial a written test expected wrong results. Read everything before you accept it.\n- Questions need Apple Intelligence on macOS 26 or later, or a chat model in Novrin Models. Reading and searching work without.\n- Nothing leaves your Mac, and the app never runs code, builds or commands.\n- Files with secrets, such as .env, are left out unless you pick them. The app can miss some.\n- Conversations and the undo copies are kept on your Mac and are not encrypted.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with small invented projects and Apple's model. Real projects, a chat model of Novrin Models, and folders in iCloud or on a server have not been tried yet. Keep your project in git or keep a copy.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n8ccfe27e79a6d18373714f88903cf8950a9d7acb3439d0d902f4e3d2f762f026  novrin-coder-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-coder/releases/tag/v0.1.0",
+          "sha256": "8ccfe27e79a6d18373714f88903cf8950a9d7acb3439d0d902f4e3d2f762f026"
+        }
+      },
+      "updatedAt": "2026-12-31T20:37:13Z"
+    },
+    {
+      "id": "novrin-imagine",
+      "name": "Novrin Imagine",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Edit pictures without the internet",
+      "description": "Cut out a person or a thing and give it a new background, crop, straighten, change light and colour, mend small spots, and put words and layers on a picture. Your original is never changed, and every step can be undone, also tomorrow.\n\nMaking pictures from words needs an engine that does not come with the app. On macOS 27 you have to add a model of your own, a download of about 7 GB. On macOS 15.4 to 26 the app offers Apple's engine. Neither has been tried with real pictures yet. Editing works without. The app never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented pictures. Making pictures from words was tried only with a tiny made-up model. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-imagine.png",
+      "accent": "#a03c8c",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-imagine",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-imagine-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-imagine/releases/download/v0.1.0/novrin-imagine-0.1.0-arm64.dmg",
+          "size": 4282708,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-31T20:37:10Z",
+          "releaseNotes": "First version. Edit pictures without the internet.\n\n- Cut out a person, an animal or a thing, and give it a clear, coloured, blurred or other background\n- Crop, straighten, turn, mirror, size, light, colour and filters\n- Fill dust and wires, or make something small unreadable\n- Words and layers on a picture, and variations side by side\n- Undo for every step, also after a restart\n- Export as PNG, JPEG or HEIC\n\n**Good to know**\n\n- Making pictures from words needs an engine, and on macOS 27 none is there at first. You can add a model of your own; the app is built for FLUX.2 [klein] 4B in Core ML form, 7.3 GB, Apache 2.0. The app downloads nothing itself.\n- On macOS 15.4 to 26 with Apple Intelligence the app offers Apple's engine. Apple took it out of macOS 27.\n- It makes no sexual pictures and no pictures of named people. The check stops ordinary attempts, not everybody, and sometimes stops something harmless.\n- When AI made a picture, the exported file says so, unless you leave that out.\n- Taking away a whole variation cannot be undone. The app asks first.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented pictures. Making pictures from words was tried only with a tiny made-up model, never with a real one, and Apple's engine could not be tried at all. Real photos have not been tried yet either.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n054f53f21b71d2bac244923323501c94205b5b4a3a8422623372f273b738f19a  novrin-imagine-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-imagine/releases/tag/v0.1.0",
+          "sha256": "054f53f21b71d2bac244923323501c94205b5b4a3a8422623372f273b738f19a"
+        }
+      },
+      "updatedAt": "2026-12-31T20:37:10Z"
+    },
+    {
+      "id": "novrin-flow",
+      "name": "Novrin Flow",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Small jobs your Mac does for you",
+      "description": "Join simple blocks with lines and read in one sentence what they do. Sort and rename files, make pictures smaller, join PDFs, take rows out of a table, or run one of your own shortcuts: with a button, at a set time, or when a file comes into a folder.\n\nTry shows every step without changing anything. A flow can only touch folders you picked, files are never deleted but put into the Trash, and what a run did to files can be taken back. The app never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files. Real shortcuts, real notifications and folders on a server have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-flow.png",
+      "accent": "#2a8f7a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-flow",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-flow-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-flow/releases/download/v0.1.0/novrin-flow-0.1.0-arm64.dmg",
+          "size": 3060054,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-31T20:37:09Z",
+          "releaseNotes": "First version. Small jobs that your Mac does for you.\n\n- Blocks for files, text, tables, pictures and PDFs, with conditions, repeats, waiting and questions to you\n- Starts with a button, from the menu bar, at a time on days you pick, or when a file comes into a folder\n- Try: every step is shown, and nothing is changed\n- Undo This Run takes back what a run did to files, and says what cannot be taken back\n- A model on your Mac can sum up, sort into kinds or look for facts\n- Seven ready examples, and flows can be shared as a file\n\n**Good to know**\n\n- A flow can only touch folders that you picked. Files are never deleted, only put into the Trash, and nothing is replaced unless you chose that.\n- A flow from somebody else never starts by itself. You first see everything it would touch.\n- Flows start by themselves only while the app is open. Opening at login is off until you switch it on.\n- A shortcut of Apple's Shortcuts can do all it was made for. Flow cannot see into it.\n- A model can be wrong. The app never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files. Real shortcuts, real notifications, real answers of a model inside a flow, and folders on a server have not been tried yet. Press Try first, and keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nc3a8945d02f69c43eade73f1e0c61c04f3019f9eeaf7901ee90f23c3e8499ea0  novrin-flow-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-flow/releases/tag/v0.1.0",
+          "sha256": "c3a8945d02f69c43eade73f1e0c61c04f3019f9eeaf7901ee90f23c3e8499ea0"
+        }
+      },
+      "updatedAt": "2026-12-31T20:37:09Z"
     },
     {
       "id": "novrin-write",
