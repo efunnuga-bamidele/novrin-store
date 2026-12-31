@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2026-12-31T15:13:34Z",
+  "generatedAt": "2026-12-31T20:10:38Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-digest",
+      "name": "Novrin Digest",
+      "developer": "BJTM Technologies",
+      "category": "Productivity",
+      "tagline": "Your day on one calm morning page",
+      "description": "One page in the morning with your calendar, what is due, the weather and the news. Each part is off until you switch it on. News comes from the websites you choose, and the same story from several of them stands there once, with its sources.\n\nThe page is put together on your Mac. Calendar, reminders and tasks are only read and never leave it. The app goes online only for the feeds you added and for the weather of the town you typed.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with an invented calendar. A real calendar, real reminders, notifications and printing have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-digest.png",
+      "accent": "#b5561c",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-digest",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-digest-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-digest/releases/download/v0.1.0/novrin-digest-0.1.0-arm64.dmg",
+          "size": 2784002,
+          "versionName": "0.1.0",
+          "releasedAt": "2026-12-31T20:09:31Z",
+          "releaseNotes": "First version. Your day on one calm morning page.\n\n- Calendar and reminders of your Mac, and open tasks of Novrin Tasks, only read\n- News from the RSS and Atom feeds you choose, with the same story joined\n- Weather for a town you type\n- A few sentences at the top, each leading to where it came from\n- At the time you set, with a notification if you want one, and a small page in the menu bar\n- Earlier pages, reading aloud, printing and PDF\n\n**Good to know**\n\n- Only two things go over the internet: the websites of your feeds are asked for their news, and Open-Meteo.com for the weather of your town. They see the internet address of your Mac.\n- Headlines are never changed. Whether a headline is right, the app cannot know.\n- For a page that comes by itself, the app has to run. Opening at login is off until you switch it on.\n- Pages are kept 30 days on your Mac and are not encrypted.\n- Weather data by Open-Meteo.com, CC BY 4.0, places by GeoNames.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with an invented calendar. A real calendar, real reminders, real notifications, a printer and a model of Novrin Models have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n4c361a0f0349710e613c2b227a174865d7839eafadd099ec828a891ed659f0c1  novrin-digest-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-digest/releases/tag/v0.1.0",
+          "sha256": "4c361a0f0349710e613c2b227a174865d7839eafadd099ec828a891ed659f0c1"
+        }
+      },
+      "updatedAt": "2026-12-31T20:09:31Z"
     },
     {
       "id": "novrin-pdf",
