@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-01T13:47:01Z",
+  "generatedAt": "2027-01-01T13:50:37Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-fitness",
+      "name": "Novrin Fitness",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Workout plans and progress, on your Mac only",
+      "description": "Plan your week, train with the next set always in view, and see how you get on. 48 exercises with simple drawings, five ready plans for beginners, a timer for the rest, and your own measures with a smoothed line. Reads files from Apple Health, GPX and CSV.\n\nNo calories, no ideal weight, no streaks, and no medical advice. The app has no internet connection. Your data is not encrypted until you set a password, and a forgotten password cannot be recovered.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented data. A real Apple Health file and real training have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-fitness.png",
+      "accent": "#1f7a70",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-fitness",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-fitness-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-fitness/releases/download/v0.1.0/novrin-fitness-0.1.0-arm64.dmg",
+          "size": 3516219,
+          "versionName": "0.1.0",
+          "releasedAt": "2027-01-01T13:49:41Z",
+          "releaseNotes": "First version. Workout plans, progress and body measurements, on your Mac only.\n\n- 48 exercises with muscles, how it is done, usual mistakes and a simple drawing, and your own\n- Plans by week for strength, endurance and stretching, with five ready ones for beginners\n- A training view with what is next, what you did last time and a timer for the rest\n- Progress: weight moved, best sets, pace, a calendar and an estimate of your best single lift\n- Body weight, girths and your own measures, with a smoothed line\n- Reads Apple Health's export, GPX and CSV, and writes CSV and PDF\n\n**Good to know**\n\n- No medical advice. Stop when something hurts. Ask a doctor first if you are ill, have had an injury or have not moved for a long time, and your doctor or midwife if you are pregnant.\n- The ready plans were written for this app from published advice of the World Health Organization and the American College of Sports Medicine. No health body made or checked them.\n- Everything stays on your Mac. The app has no internet connection.\n- Your data is not encrypted until you set a password. If you forget the password, nobody can open the file.\n- No outside expert has checked the encryption yet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented data. A real export of Apple Health, files of other fitness apps, real photos and real training over weeks have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\ne30982d3a31867de941c27962ed47b5c1056cd950e1f2dc05893a5aba6ba0036  novrin-fitness-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-fitness/releases/tag/v0.1.0",
+          "sha256": "e30982d3a31867de941c27962ed47b5c1056cd950e1f2dc05893a5aba6ba0036"
+        }
+      },
+      "updatedAt": "2027-01-01T13:49:41Z"
     },
     {
       "id": "novrin-weather",
