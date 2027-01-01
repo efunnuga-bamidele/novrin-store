@@ -1895,6 +1895,26 @@
           "asset": "^novrin\\-trips\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-forge",
+      "name": "Novrin Forge",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "A fast code editor that keeps your code on your Mac",
+      "description": "A native code editor: several cursors, split panes, quick open, and search and replace in the whole project with a preview. Language help, git, a terminal and a model on your Mac are built in. What you have not saved is kept, also after a crash.\n\nA new folder can start no programs until you trust it. This first version has no debugger, test runner, extensions or AI agent, and the big editors do more. Git uses the internet only when you press Get or Send.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented projects. Language help has been tried only for Swift and the C languages. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-forge.png",
+      "accent": "#b0562a",
+      "featured": false,
+      "repo": "novrin-forge",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-forge",
+          "asset": "^novrin\\-forge\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
