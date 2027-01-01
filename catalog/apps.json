@@ -1855,6 +1855,26 @@
           "asset": "^novrin\\-fitness\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-recipes",
+      "name": "Novrin Recipes",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Recipes, the week's meals and one shopping list",
+      "description": "Type a recipe, paste it, read it from a photo or PDF, or take it from a web address. Change the number of people and the amounts follow. Plan the week, and get one shopping list, added up, sorted by the parts of a shop and without what you have at home. In the cook view the steps stand in large letters, with timers.\n\nYour recipes stay on your Mac. The app goes online only for a page whose address you give. Hints about allergens are no proof, so read the labels.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented recipes and two public pages. Weeks in a real kitchen and real cookbook photos have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-recipes.png",
+      "accent": "#b8502a",
+      "featured": false,
+      "repo": "novrin-recipes",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-recipes",
+          "asset": "^novrin\\-recipes\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
