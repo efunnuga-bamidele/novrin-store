@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-01T13:50:37Z",
+  "generatedAt": "2027-01-01T14:03:15Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-recipes",
+      "name": "Novrin Recipes",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Recipes, the week's meals and one shopping list",
+      "description": "Type a recipe, paste it, read it from a photo or PDF, or take it from a web address. Change the number of people and the amounts follow. Plan the week, and get one shopping list, added up, sorted by the parts of a shop and without what you have at home. In the cook view the steps stand in large letters, with timers.\n\nYour recipes stay on your Mac. The app goes online only for a page whose address you give. Hints about allergens are no proof, so read the labels.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented recipes and two public pages. Weeks in a real kitchen and real cookbook photos have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-recipes.png",
+      "accent": "#b8502a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-recipes",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-recipes-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-recipes/releases/download/v0.1.0/novrin-recipes-0.1.0-arm64.dmg",
+          "size": 3351757,
+          "versionName": "0.1.0",
+          "releasedAt": "2027-01-01T14:02:13Z",
+          "releaseNotes": "First version. Recipes, the week's meals and one shopping list.\n\n- Recipes typed, pasted, read from a photo or PDF, or taken from a web address, always as a draft you check first\n- Amounts for as many people as you like, metric or American\n- A cook view with large steps, several timers and a screen that stays on\n- A plan for the week and one shopping list from it\n- Find a recipe by words, time, tags, stars or what is at home\n- Cards as PDF, files for others, and JSON-LD for other recipe apps\n\n**Good to know**\n\n- Compare a draft with the picture or page before you keep it. An amount that can be read in two ways is left as it is, and the app says why.\n- Numbers inside the steps do not change when you cook for more or fewer people.\n- Hints about allergens come from single words and can miss something. Read the labels.\n- Some websites let no app read their pages. Then copy the text and paste it.\n- Recipes are kept on your Mac and are not encrypted. The first photo can take some minutes.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented recipes and two public pages. Weeks in a real kitchen, real cookbook photos, handwriting and a real printer have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n0bf86cfaa36e9a30ce84682f4d5e101bc581e7538ec092aff920e4aaf42cab60  novrin-recipes-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-recipes/releases/tag/v0.1.0",
+          "sha256": "0bf86cfaa36e9a30ce84682f4d5e101bc581e7538ec092aff920e4aaf42cab60"
+        }
+      },
+      "updatedAt": "2027-01-01T14:02:13Z"
     },
     {
       "id": "novrin-fitness",
