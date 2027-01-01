@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-01T14:26:14Z",
+  "generatedAt": "2027-01-01T14:49:16Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-forge",
+      "name": "Novrin Forge",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "A fast code editor that keeps your code on your Mac",
+      "description": "A native code editor: several cursors, split panes, quick open, and search and replace in the whole project with a preview. Language help, git, a terminal and a model on your Mac are built in. What you have not saved is kept, also after a crash.\n\nA new folder can start no programs until you trust it. This first version has no debugger, test runner, extensions or AI agent, and the big editors do more. Git uses the internet only when you press Get or Send.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented projects. Language help has been tried only for Swift and the C languages. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-forge.png",
+      "accent": "#b0562a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-forge",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-forge-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-forge/releases/download/v0.1.0/novrin-forge-0.1.0-arm64.dmg",
+          "size": 4409712,
+          "versionName": "0.1.0",
+          "releasedAt": "2027-01-01T14:48:18Z",
+          "releaseNotes": "First version. A fast code editor that keeps your code on your Mac.\n\n- Several cursors, column selection, folding, tabs and split panes, and files of 100 MB\n- Quick open, all commands by name, and search and replace in the whole project with a preview\n- Completion, errors, go to definition, uses, rename, outline and format through language servers\n- Git: changed lines in the margin, stage, commit, branches, and old and new side by side\n- A terminal in the folder of the project\n- Ask a model on your Mac about your code, or let it change marked lines. You accept or reject each change\n- Unsaved text is kept as you write, and is there again after a crash\n\n**Good to know**\n\n- No debugger, test runner, extensions, AI agent or remote work yet. Zed, VS Code and the JetBrains editors do much more.\n- A folder is not trusted until you say so. Trust only folders whose origin you know: then language servers, the terminal and git may run programs from it.\n- Swift and the C languages work with Xcode. TypeScript, Python, Go and Rust need a language server that you install yourself, and have not been tried yet.\n- Answers of the model can be wrong. Rename can miss places in files the language server has not read yet.\n- Drafts and undo are kept on your Mac and are not encrypted.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented projects. Keep your work in git or a backup. Chinese and Japanese typing by hand, and a real sign-in to a git server, have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n4332cbdc01a1165365c03e9701679502d2ace46cab78f5a1b507ec037f59b7ee  novrin-forge-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-forge/releases/tag/v0.1.0",
+          "sha256": "4332cbdc01a1165365c03e9701679502d2ace46cab78f5a1b507ec037f59b7ee"
+        }
+      },
+      "updatedAt": "2027-01-01T14:48:18Z"
     },
     {
       "id": "novrin-trips",
