@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-01T21:56:46Z",
+  "generatedAt": "2027-01-01T22:09:58Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,174 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-notes",
+      "name": "Novrin Notes",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Linked notes with sketches and handwriting",
+      "description": "Notes that link to each other, with notebooks, tags, a note for each day, a map and quick search. Draw and write by hand inside a note. Every note is a plain Markdown file in a folder of yours.\n\nThe notes are not encrypted: whoever can use your Mac account can read them. Search finds clear, separate handwritten letters, but often not joined-up writing. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented notes, not yet with a pen tablet or a synced folder. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-notes.png",
+      "accent": "#c98a2b",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-notes",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-notes-0.1.1-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-notes/releases/download/v0.1.1/novrin-notes-0.1.1-arm64.dmg",
+          "size": 2892466,
+          "versionName": "0.1.1",
+          "releasedAt": "2027-01-01T22:09:08Z",
+          "releaseNotes": "- A changed file gets a new date when it is saved. Before, it kept the date of the old one: Finder showed the wrong day, and programs that compare dates, as some backups do, could pass over the change. What was saved was always right.\n\nIf a backup or sync program may have passed over a file you changed, open the file in this version, change something and save it, or start a full backup.\n\nFor Macs with Apple silicon and macOS 14 or later. It is not signed with an Apple developer certificate: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-notes/releases/tag/v0.1.1",
+          "sha256": "25fdf88c2d5dbdc7d312ae8ef9011104449f135c9d4b53cab61eba59e933ef77"
+        }
+      },
+      "updatedAt": "2027-01-01T22:09:08Z"
+    },
+    {
+      "id": "novrin-project",
+      "name": "Novrin Project",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Tasks, timelines and Gantt charts",
+      "description": "Write down what has to be done, how long it takes and what has to be ready first, and the app works out the dates. Chart, board and calendar of the same plan, the critical path, people, simple costs, PDF and CSV. Templates for a house, a solar installation and an event.\n\nIt plans whole working days only. Microsoft Project files do not open; save them as CSV there first. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented plans, not yet with files on a server or CSV files from Microsoft Project. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-project.png",
+      "accent": "#7a5cd6",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-project",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-project-0.1.1-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-project/releases/download/v0.1.1/novrin-project-0.1.1-arm64.dmg",
+          "size": 3054531,
+          "versionName": "0.1.1",
+          "releasedAt": "2027-01-01T22:09:06Z",
+          "releaseNotes": "- A changed file gets a new date when it is saved. Before, it kept the date of the old one: Finder showed the wrong day, and programs that compare dates, as some backups do, could pass over the change. What was saved was always right.\n\nIf a backup or sync program may have passed over a file you changed, open the file in this version, change something and save it, or start a full backup.\n\nFor Macs with Apple silicon and macOS 14 or later. It is not signed with an Apple developer certificate: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-project/releases/tag/v0.1.1",
+          "sha256": "579e7c55d36be36717eebbfc70dded2b9c76ab4a4cc5840c4c1b3b0002157805"
+        }
+      },
+      "updatedAt": "2027-01-01T22:09:06Z"
+    },
+    {
+      "id": "novrin-diagram",
+      "name": "Novrin Diagram",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Flowcharts, network maps and block diagrams",
+      "description": "Click a shape, write in it, and pull a line to the next one. Lines stick to shapes and follow them, Tidy up puts a flowchart in order, and a diagram can have several pages. Exports PDF, SVG and PNG.\n\nIt saves by itself, brings your diagram back after a crash, and never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested with invented diagrams on one Mac. Printing on paper has not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-diagram.png",
+      "accent": "#4a7bd0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-diagram",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-diagram-0.1.1-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-diagram/releases/download/v0.1.1/novrin-diagram-0.1.1-arm64.dmg",
+          "size": 2640197,
+          "versionName": "0.1.1",
+          "releasedAt": "2027-01-01T22:08:59Z",
+          "releaseNotes": "- A changed file gets a new date when it is saved. Before, it kept the date of the old one: Finder showed the wrong day, and programs that compare dates, as some backups do, could pass over the change. What was saved was always right.\n\nIf a backup or sync program may have passed over a file you changed, open the file in this version, change something and save it, or start a full backup.\n\nFor Macs with Apple silicon and macOS 14 or later. It is not signed with an Apple developer certificate: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-diagram/releases/tag/v0.1.1",
+          "sha256": "c3fadae474c5aff3244a885e2a257d6d4f442796bf5a8a6b770549a525b61c08"
+        }
+      },
+      "updatedAt": "2027-01-01T22:08:59Z"
+    },
+    {
+      "id": "novrin-write",
+      "name": "Novrin Write",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Letters and reports with real pages and Word files",
+      "description": "Write a letter or a report on real pages, open the Word file somebody sent, print it or make a PDF. Comments, tracked changes, footnotes, columns, tables, pictures, shapes, equations, templates, letters to many people, a table of contents and spelling. Your work is saved by itself, and earlier versions are kept.\n\nIt also opens OpenDocument, rich text and files with a password, and reads old .doc files. There are no macros, charts or tables inside tables. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files, not yet with files made by Microsoft Word itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-write.png",
+      "accent": "#3b52c9",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-write",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-write-0.2.2-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-write/releases/download/v0.2.2/novrin-write-0.2.2-arm64.dmg",
+          "size": 5558523,
+          "versionName": "0.2.2",
+          "releasedAt": "2027-01-01T22:08:34Z",
+          "releaseNotes": "- A changed file gets a new date when it is saved. Before, it kept the date of the old one: Finder showed the wrong day, and programs that compare dates, as some backups do, could pass over the change. What was saved was always right.\n\nIf a backup or sync program may have passed over a file you changed, open the file in this version, change something and save it, or start a full backup.\n\nFor Macs with Apple silicon and macOS 14 or later. It is not signed with an Apple developer certificate: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-write/releases/tag/v0.2.2",
+          "sha256": "e9ab1aaf9edd126f6e2e513c2fd7f11fff7212b8acec8c86b17ee90ec261b170"
+        }
+      },
+      "updatedAt": "2027-01-01T22:08:34Z"
+    },
+    {
+      "id": "novrin-slides",
+      "name": "Novrin Slides",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Presentations with themes and PowerPoint files",
+      "description": "Pick a look, write, show. Six themes, text, shapes, pictures, tables and charts, speaker notes, and a presenter view with the next slide and a clock. Opens and saves PowerPoint files, and makes PDF and pictures.\n\nAnimations, sound and video are not kept; the app names them before you save. Open PowerPoint files from inside the app with Command + O. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and LibreOffice, not yet with PowerPoint itself or a real second screen. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-slides.png",
+      "accent": "#e8663a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-slides",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-slides-0.1.1-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-slides/releases/download/v0.1.1/novrin-slides-0.1.1-arm64.dmg",
+          "size": 3490794,
+          "versionName": "0.1.1",
+          "releasedAt": "2027-01-01T22:08:29Z",
+          "releaseNotes": "- A changed file gets a new date when it is saved. Before, it kept the date of the old one: Finder showed the wrong day, and programs that compare dates, as some backups do, could pass over the change. What was saved was always right.\n\nIf a backup or sync program may have passed over a file you changed, open the file in this version, change something and save it, or start a full backup.\n\nFor Macs with Apple silicon and macOS 14 or later. It is not signed with an Apple developer certificate: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-slides/releases/tag/v0.1.1",
+          "sha256": "51687585767df6234446306bc90dd42a5aba824a759bbcfa67a797f721bd9d10"
+        }
+      },
+      "updatedAt": "2027-01-01T22:08:29Z"
+    },
+    {
+      "id": "novrin-sheets",
+      "name": "Novrin Sheets",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Spreadsheets with formulas, charts and Excel files",
+      "description": "Type numbers, add them up, and open the Excel file somebody sent. About 430 functions, tables, pivot tables, colour rules, many charts, what-if tables and a solver, PDF and printing. Your work is saved by itself, and earlier versions are kept.\n\nIt also opens OpenDocument files, old .xls files and files with a password. In Excel files, pivot tables are saved only as their results, and histogram, box and waterfall charts are not saved; the app says so before you save. There are no macros. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and LibreOffice, not yet with files made by Excel itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-sheets.png",
+      "accent": "#2f8a5b",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-sheets",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-sheets-0.2.1-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-sheets/releases/download/v0.2.1/novrin-sheets-0.2.1-arm64.dmg",
+          "size": 5671622,
+          "versionName": "0.2.1",
+          "releasedAt": "2027-01-01T22:08:25Z",
+          "releaseNotes": "- A changed file gets a new date when it is saved. Before, it kept the date of the old one: Finder showed the wrong day, and programs that compare dates, as some backups do, could pass over the change. What was saved was always right.\n\nIf a backup or sync program may have passed over a file you changed, open the file in this version, change something and save it, or start a full backup.\n\nFor Macs with Apple silicon and macOS 14 or later. It is not signed with an Apple developer certificate: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-sheets/releases/tag/v0.2.1",
+          "sha256": "d9a5a5a8a54b86e992e66352afdf6285672169c9baa34e620bad0901aac4af36"
+        }
+      },
+      "updatedAt": "2027-01-01T22:08:25Z"
     },
     {
       "id": "novrin-clan-keep",
@@ -408,34 +576,6 @@
       "updatedAt": "2026-12-31T20:37:09Z"
     },
     {
-      "id": "novrin-write",
-      "name": "Novrin Write",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Letters and reports with real pages and Word files",
-      "description": "Write a letter or a report on real pages, open the Word file somebody sent, print it or make a PDF. Comments, tracked changes, footnotes, columns, tables, pictures, shapes, equations, templates, letters to many people, a table of contents and spelling. Your work is saved by itself, and earlier versions are kept.\n\nIt also opens OpenDocument, rich text and files with a password, and reads old .doc files. There are no macros, charts or tables inside tables. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files, not yet with files made by Microsoft Word itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-write.png",
-      "accent": "#3b52c9",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-write",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-write-0.2.1-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-write/releases/download/v0.2.1/novrin-write-0.2.1-arm64.dmg",
-          "size": 5558516,
-          "versionName": "0.2.1",
-          "releasedAt": "2026-12-31T20:14:32Z",
-          "releaseNotes": "Repairs a mistake in 0.2.0: Novrin Write made itself the standard app for Word files with macros (`.docm`, `.dotm`) and for templates (`.dotx`, `.dot`, `.ott`). It no longer does. You can still open them from inside the app. Macros were never run.\n\nIf you had 0.2.0, installing this version is enough.\n\n**New since 0.1.0**\n\n- **Working together:** comments with answers, tracked changes you accept or reject, and comparing two versions\n- **Long documents:** footnotes, endnotes, sections, columns, captions, cross-references, an index and fields\n- **Layout:** joined table cells, text around pictures, text boxes, shapes and watermarks\n- **Tools:** themes, templates, equations, letters to many people, quick parts, corrections while typing, and reading aloud\n- **Files:** Word files and templates, also with a password; OpenDocument, rich text and web pages; old `.doc` files can be read\n\n**Good to know**\n\n- Files from 0.1.0 open with everything in them. Version 0.1.0 cannot open files saved by 0.2.0 or later.\n- There are no macros, charts, SmartArt, tables inside tables, digital signatures, or working together over the internet. Old `.doc` files cannot be written.\n- Changes to page settings, table looks and the table of contents are not tracked.\n- Notes, headers and bookmarks saved as rich text cannot be read back by the app. It says so before saving.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files. It has not been tried with files made by Microsoft Word itself, or with a real printer. Keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nb9bcdb0ff41f5b038e3544a8faeecef1f41d61c573778299d744781a2c35949b  novrin-write-0.2.1-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-write/releases/tag/v0.2.1",
-          "sha256": "b9bcdb0ff41f5b038e3544a8faeecef1f41d61c573778299d744781a2c35949b"
-        }
-      },
-      "updatedAt": "2026-12-31T20:14:32Z"
-    },
-    {
       "id": "novrin-digest",
       "name": "Novrin Digest",
       "developer": "BJTM Technologies",
@@ -490,34 +630,6 @@
         }
       },
       "updatedAt": "2026-12-30T20:28:41Z"
-    },
-    {
-      "id": "novrin-sheets",
-      "name": "Novrin Sheets",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Spreadsheets with formulas, charts and Excel files",
-      "description": "Type numbers, add them up, and open the Excel file somebody sent. About 430 functions, tables, pivot tables, colour rules, many charts, what-if tables and a solver, PDF and printing. Your work is saved by itself, and earlier versions are kept.\n\nIt also opens OpenDocument files, old .xls files and files with a password. In Excel files, pivot tables are saved only as their results, and histogram, box and waterfall charts are not saved; the app says so before you save. There are no macros. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and LibreOffice, not yet with files made by Excel itself. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-sheets.png",
-      "accent": "#2f8a5b",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-sheets",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-sheets-0.2.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-sheets/releases/download/v0.2.0/novrin-sheets-0.2.0-arm64.dmg",
-          "size": 5671651,
-          "versionName": "0.2.0",
-          "releasedAt": "2026-12-30T20:06:39Z",
-          "releaseNotes": "Much closer to Microsoft Excel.\n\n- **The sheet:** merged cells, names, tables, colour rules, rules for what may be typed, notes, pictures, groups, split view and protected sheets\n- **Formulas:** about 430 functions instead of 150, lists that fill cells, LET and LAMBDA, and arrows that show what a cell uses\n- **Analysis:** pivot tables, many more charts, small charts in cells, what-if tables, scenarios, and a solver\n- **Files:** Excel files, also with a password; OpenDocument in and out; old `.xls` files can be read\n\n**Good to know**\n\n- Workbooks from 0.1.0 open with everything in them. Version 0.1.0 cannot open workbooks saved by 0.2.0.\n- In Excel files, pivot tables are saved only as their results, and histogram, box and waterfall charts are not saved. The app says so before saving.\n- OpenDocument files keep no charts, pictures, colour rules or tables.\n- The solver handles linear problems only.\n- There are no macros, data connections, or working together over the internet.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files and with LibreOffice. It has not been tried with files made by Microsoft Excel itself, or with a real printer. Keep a copy of important files.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n6eb147b88c77b82cee145879d88ffc3a17e00fe23ed807bceffd37508dc78577  novrin-sheets-0.2.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-sheets/releases/tag/v0.2.0",
-          "sha256": "6eb147b88c77b82cee145879d88ffc3a17e00fe23ed807bceffd37508dc78577"
-        }
-      },
-      "updatedAt": "2026-12-30T20:06:39Z"
     },
     {
       "id": "novrin-models",
@@ -1472,34 +1584,6 @@
       "updatedAt": "2026-12-29T12:15:38Z"
     },
     {
-      "id": "novrin-project",
-      "name": "Novrin Project",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Tasks, timelines and Gantt charts",
-      "description": "Write down what has to be done, how long it takes and what has to be ready first, and the app works out the dates. Chart, board and calendar of the same plan, the critical path, people, simple costs, PDF and CSV. Templates for a house, a solar installation and an event.\n\nIt plans whole working days only. Microsoft Project files do not open; save them as CSV there first. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented plans, not yet with files on a server or CSV files from Microsoft Project. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-project.png",
-      "accent": "#7a5cd6",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-project",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-project-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-project/releases/download/v0.1.0/novrin-project-0.1.0-arm64.dmg",
-          "size": 3053887,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-29T10:47:40Z",
-          "releaseNotes": "First version. Tasks, timelines and Gantt charts for the Mac.\n\n- Task list and chart side by side, changed by typing or by dragging\n- Links between tasks, and dates that work themselves out\n- The critical path, spare time, and a saved first plan to compare with\n- Working days, holidays, people, and simple costs\n- The same plan as a chart, a board or a calendar\n- CSV in and out, PDF and picture export, and printing\n- Templates for building a house, a solar installation and an event\n\n**Good to know**\n\n- Whole working days only: no half days, and no holidays of single people.\n- It shows who has too much to do, but does not move the tasks by itself.\n- Files of Microsoft Project do not open. Save them as CSV there, and import the table.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented plans. It has not been tried with files on a server, CSV files from Microsoft Project itself, or a real printer. Keep a copy of important plans.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n699ee2b94d5ebc0b914ba4cd01c30aca189c6c9d05fc9255a9bab891a1b937c2  novrin-project-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-project/releases/tag/v0.1.0",
-          "sha256": "699ee2b94d5ebc0b914ba4cd01c30aca189c6c9d05fc9255a9bab891a1b937c2"
-        }
-      },
-      "updatedAt": "2026-12-29T10:47:40Z"
-    },
-    {
       "id": "novrin-forms",
       "name": "Novrin Forms",
       "developer": "BJTM Technologies",
@@ -1556,34 +1640,6 @@
       "updatedAt": "2026-12-29T10:47:17Z"
     },
     {
-      "id": "novrin-notes",
-      "name": "Novrin Notes",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Linked notes with sketches and handwriting",
-      "description": "Notes that link to each other, with notebooks, tags, a note for each day, a map and quick search. Draw and write by hand inside a note. Every note is a plain Markdown file in a folder of yours.\n\nThe notes are not encrypted: whoever can use your Mac account can read them. Search finds clear, separate handwritten letters, but often not joined-up writing. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented notes, not yet with a pen tablet or a synced folder. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-notes.png",
-      "accent": "#c98a2b",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-notes",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-notes-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-notes/releases/download/v0.1.0/novrin-notes-0.1.0-arm64.dmg",
-          "size": 2892456,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-29T09:35:31Z",
-          "releaseNotes": "First version. Linked notes for the Mac, with sketches and handwriting.\n\n- Notebooks, tags, pins, and a note for each day\n- Type `[[` to link notes, see what links here, and look at the map\n- A calm editor for headings, lists, tick boxes, pictures and files\n- Sketches with pen, marker and eraser, inside the note\n- Quick search, also in clear handwriting\n- Plain Markdown files in a folder of yours, readable without the app\n- PDF, HTML and Markdown export, and printing\n\n**Good to know**\n\n- **The notes are not encrypted.** Whoever can use your Mac account can read them. FileVault protects them when the Mac is off.\n- Joined-up handwriting will often not be found by searching. The first time, the Mac needs a few minutes to get ready for it.\n- Deleted notes stay in the bin for 30 days, and earlier versions are kept.\n- It does not read Apple Notes, and never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented notes. It has not been tried with a real pen tablet, real handwriting, or a synced or server folder. Keep a copy of important notes.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n48790701d5a6506d193e59c445220bfa6745ec6149dc87bcdd1ca356587adaf4  novrin-notes-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-notes/releases/tag/v0.1.0",
-          "sha256": "48790701d5a6506d193e59c445220bfa6745ec6149dc87bcdd1ca356587adaf4"
-        }
-      },
-      "updatedAt": "2026-12-29T09:35:31Z"
-    },
-    {
       "id": "novrin-cad-3d",
       "name": "Novrin CAD 3D",
       "developer": "BJTM Technologies",
@@ -1610,34 +1666,6 @@
         }
       },
       "updatedAt": "2026-12-29T09:35:15Z"
-    },
-    {
-      "id": "novrin-slides",
-      "name": "Novrin Slides",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Presentations with themes and PowerPoint files",
-      "description": "Pick a look, write, show. Six themes, text, shapes, pictures, tables and charts, speaker notes, and a presenter view with the next slide and a clock. Opens and saves PowerPoint files, and makes PDF and pictures.\n\nAnimations, sound and video are not kept; the app names them before you save. Open PowerPoint files from inside the app with Command + O. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented files and LibreOffice, not yet with PowerPoint itself or a real second screen. Keep a copy of important files. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-slides.png",
-      "accent": "#e8663a",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-slides",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-slides-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-slides/releases/download/v0.1.0/novrin-slides-0.1.0-arm64.dmg",
-          "size": 3490599,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-29T09:34:54Z",
-          "releaseNotes": "First version. Presentations for the Mac: pick a look, write, show.\n\n- Six themes: change the theme, and all slides change with it\n- Text, lists, about 30 shapes, pictures, tables, and bar, line and pie charts\n- Guides, align, groups, and undo for everything\n- Full-screen presenting, and a presenter view with notes, the next slide and a clock\n- Opens and saves PowerPoint files (`.pptx`)\n- PDF, pictures and printing, also with notes\n\n**Good to know**\n\n- Animations, sound and video are not kept. The app names them before it saves over a PowerPoint file.\n- Open PowerPoint files from inside the app with ⌘O. It is not listed under Open With in the Finder.\n- A PowerPoint file can look a little different, above all when its fonts are not on your Mac.\n- It never uses the internet, and never runs macros.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented files and with LibreOffice. It has not been tried with PowerPoint itself, a real second screen or a real printer. Keep a copy of important files, and rehearse before you present.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nef62d5f1470c708eaf5db749858d0455ff4ec12255d88346f4bf79df89a56ec9  novrin-slides-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-slides/releases/tag/v0.1.0",
-          "sha256": "ef62d5f1470c708eaf5db749858d0455ff4ec12255d88346f4bf79df89a56ec9"
-        }
-      },
-      "updatedAt": "2026-12-29T09:34:54Z"
     },
     {
       "id": "novrin-cad-2d",
@@ -1806,34 +1834,6 @@
         }
       },
       "updatedAt": "2026-12-29T00:52:08Z"
-    },
-    {
-      "id": "novrin-diagram",
-      "name": "Novrin Diagram",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Flowcharts, network maps and block diagrams",
-      "description": "Click a shape, write in it, and pull a line to the next one. Lines stick to shapes and follow them, Tidy up puts a flowchart in order, and a diagram can have several pages. Exports PDF, SVG and PNG.\n\nIt saves by itself, brings your diagram back after a crash, and never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested with invented diagrams on one Mac. Printing on paper has not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-diagram.png",
-      "accent": "#4a7bd0",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-diagram",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-diagram-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-diagram/releases/download/v0.1.0/novrin-diagram-0.1.0-arm64.dmg",
-          "size": 2639179,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-28T23:43:03Z",
-          "releaseNotes": "First version. Flowcharts, network maps and block diagrams: click a shape, write in it, pull a line to the next one.\n\n- Shapes for flowcharts, networks and block diagrams.\n- Lines that stick to shapes, follow them and go around others, with arrowheads and labels.\n- Tidy up puts a flowchart in order. Guides, align, groups, and undo for everything.\n- Several pages, and templates to start from.\n- PDF, SVG and PNG export, and printing.\n\n**Good to know**\n- It saves by itself, and brings your diagram back after a crash. A damaged or newer file is never overwritten.\n- No turned shapes, no pictures inside a diagram, and no files of other diagram programs.\n- It never uses the internet.\n\n**Before you install**\n- Early version, tested with invented diagrams on one Mac. A real mouse and printing on paper have not been tried by hand yet.\n- Needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n86c8c6642638aa0a3972938e7e22c03a31126905b59f09bb758f95fd1b666909  novrin-diagram-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-diagram/releases/tag/v0.1.0",
-          "sha256": "86c8c6642638aa0a3972938e7e22c03a31126905b59f09bb758f95fd1b666909"
-        }
-      },
-      "updatedAt": "2026-12-28T23:43:03Z"
     },
     {
       "id": "novrin-dictate",
