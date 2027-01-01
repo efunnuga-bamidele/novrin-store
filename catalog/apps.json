@@ -1835,6 +1835,26 @@
           "asset": "^novrin\\-games\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-fitness",
+      "name": "Novrin Fitness",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Workout plans and progress, on your Mac only",
+      "description": "Plan your week, train with the next set always in view, and see how you get on. 48 exercises with simple drawings, five ready plans for beginners, a timer for the rest, and your own measures with a smoothed line. Reads files from Apple Health, GPX and CSV.\n\nNo calories, no ideal weight, no streaks, and no medical advice. The app has no internet connection. Your data is not encrypted until you set a password, and a forgotten password cannot be recovered.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented data. A real Apple Health file and real training have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-fitness.png",
+      "accent": "#1f7a70",
+      "featured": false,
+      "repo": "novrin-fitness",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-fitness",
+          "asset": "^novrin\\-fitness\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
