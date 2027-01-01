@@ -1875,6 +1875,26 @@
           "asset": "^novrin\\-recipes\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-trips",
+      "name": "Novrin Trips",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Trips, bookings, packing and costs in one plan",
+      "description": "Your trip day by day, with every time in its own zone and the time at home beside it. Open a confirmation as PDF, mail, pass or calendar file, and the app makes a draft beside the original and asks about what is not clear. It points out tight changes, nights without a bed and a passport that runs out. With packing lists, and costs in several currencies.\n\nNo account, and nothing to book or pay. Apple's map is used only if you allow it. Always compare the times with your ticket. Booking codes and passport numbers are kept on your Mac and are not encrypted by the app.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented bookings. Real confirmations and Apple's real map have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-trips.png",
+      "accent": "#2450a8",
+      "featured": false,
+      "repo": "novrin-trips",
+      "sources": [
+        {
+          "platform": "macos",
+          "kind": "github",
+          "repo": "novrin-trips",
+          "asset": "^novrin\\-trips\\-.*\\.dmg$"
+        }
+      ]
     }
   ]
 }
