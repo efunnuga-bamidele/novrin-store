@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-01T22:09:58Z",
+  "generatedAt": "2027-01-01T22:27:23Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-forge",
+      "name": "Novrin Forge",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "A fast code editor that keeps your code on your Mac",
+      "description": "A native code editor: several cursors, split panes, quick open, and search and replace in the whole project with a preview. Language help, git, a terminal, a debugger for Swift and C, a test list for Swift packages, the commands of your project, and a model on your Mac are built in. What you have not saved is kept, also after a crash.\n\nA new folder can start no programs until you trust it. The debugger and the tests need Xcode. There are no extensions or AI agent yet, and the big editors do more. Forge itself uses the internet only when you press Get or Send; a build may fetch the packages your project asks for.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented projects. Language help has been tried only for Swift and the C languages. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-forge.png",
+      "accent": "#b0562a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-forge",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-forge-0.4.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-forge/releases/download/v0.4.0/novrin-forge-0.4.0-arm64.dmg",
+          "size": 5427865,
+          "versionName": "0.4.0",
+          "releasedAt": "2027-01-01T22:26:46Z",
+          "releaseNotes": "Forge can now run your tests and the commands of your project.\n\n**New: tests of Swift packages**\n\n- A list of all tests with their groups, for Swift Testing and XCTest. Forge finds them by reading your files\n- Run all, one, a group, or only those that failed, with a click in the list, beside the line, or with a key\n- What failed is marked at its line and listed with the problems. The marks move with your text\n- Look into a test with the debugger\n\n**New: tasks**\n\n- The commands of `Package.swift`, `Makefile` and `package.json`, one click away, and also in the list of commands (⇧⌘P)\n- Add your own commands. They stay in the app, not in the project\n- You see the whole command before it runs. The output is in the window, and a click on an error goes to its line\n\n**Fixed in the debugger**\n\n- Breakpoints could land on the wrong line when you typed or renamed a file while the program was built\n- A pause right after a step could be lost\n- The debugger was now tried with small C++ and Objective-C programs too: breakpoints, variables, steps, expressions and the line of a crash worked\n\n**Good to know**\n\n- Nothing is built or run in a folder you do not trust, and nothing without a click or a key from you.\n- **Tests need Xcode** and a Swift package. Projects made with Xcode, and other languages, are not covered. A task can run their tests and show the text.\n- A class of XCTest that is private or lies inside another type runs only together with all tests. Swift cannot pick it out.\n- At a line with `#expect`, Apple's debugger does not always know the variables, and a step can leave the test. A breakpoint on a line before it works better.\n- Tasks get no input. `tasks.json` of VS Code is not read.\n- macOS asks for an administrator's password before a debugger may look into a program or a test. Forge never sees it.\n- Still no extensions, AI agent or remote work. Zed, VS Code and the JetBrains editors do much more.\n\n**Before you install**\n\n- This is an early version, tested on one Mac",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-forge/releases/tag/v0.4.0",
+          "sha256": "79fb86c8adb5c6a3dcc8c22a582508e0822c41fcb6f8d779b05c8bf75d89365a"
+        }
+      },
+      "updatedAt": "2027-01-01T22:26:46Z"
     },
     {
       "id": "novrin-notes",
@@ -266,34 +294,6 @@
         }
       },
       "updatedAt": "2027-01-01T21:55:41Z"
-    },
-    {
-      "id": "novrin-forge",
-      "name": "Novrin Forge",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "A fast code editor that keeps your code on your Mac",
-      "description": "A native code editor: several cursors, split panes, quick open, and search and replace in the whole project with a preview. Language help, git, a terminal, a debugger for Swift and C, and a model on your Mac are built in. What you have not saved is kept, also after a crash.\n\nA new folder can start no programs until you trust it. The debugger needs Xcode. There is no test runner, extensions or AI agent yet, and the big editors do more. Forge itself uses the internet only when you press Get or Send; a build may fetch the packages your project asks for.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented projects. Language help has been tried only for Swift and the C languages. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-forge.png",
-      "accent": "#b0562a",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-forge",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-forge-0.3.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-forge/releases/download/v0.3.0/novrin-forge-0.3.0-arm64.dmg",
-          "size": 5066091,
-          "versionName": "0.3.0",
-          "releasedAt": "2027-01-01T20:54:09Z",
-          "releaseNotes": "Forge gets a debugger, and one important fix. **If you build your project from Forge 0.1.0 or 0.2.0, please update.**\n\n**Fixed**\n\n- A file saved in Forge kept its old time of change. `swift build`, `make` and other tools could think that nothing was new and build the old text. Saved files now get a new time. If a build seems to have missed a change, save that file once more with 0.3.0, or build from scratch.\n\n**New: a debugger for Swift, C, C++ and Objective-C**\n\n- Click left of a line number to set a breakpoint and press F5. Forge builds the program, runs it and stops there\n- Go on step by step, into functions and out again. You see the variables, what has changed, the calls and the threads, and can ask for the value of an expression\n- An error in the program stops it at the line in your project\n- Run a program without the debugger, with its output in the window. A click on an error of the build goes to its line\n- It uses the debugger that comes with Xcode. Keys are those of VS Code or the JetBrains editors, as you chose\n\n**Good to know**\n\n- **Xcode is needed for it**, and macOS asks for an administrator's password before a debugger may look into a program, once after each login. That window comes from macOS; Forge never sees the password. Run Without Debugger does not need it.\n- Nothing is built or run in a folder you do not trust, and nothing without a click or a key from you.\n- A build gets packages from the internet when your project asks for them. Forge itself never uses the internet.\n- Forge builds the programs of Swift packages. For anything else, build it in the terminal and choose the built program.\n- The program gets no input. Apps with windows, tests, and programs that already run cannot be debugged yet. Breakpoints have no conditions.\n- Still no test runner, extensions, AI agent or remote work. Zed, VS Code and the JetBrains editors do much more.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with small invented programs in Swift",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-forge/releases/tag/v0.3.0",
-          "sha256": "0b99159bbf643ce326d83240185d60a77e4cdc5f0828074c9c72aab9d0aac147"
-        }
-      },
-      "updatedAt": "2027-01-01T20:54:09Z"
     },
     {
       "id": "novrin-git",
