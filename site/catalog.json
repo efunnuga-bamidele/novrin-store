@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-01T09:55:37Z",
+  "generatedAt": "2027-01-01T13:47:01Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,62 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-weather",
+      "name": "Novrin Weather",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Clear forecasts, and alerts when you want them",
+      "description": "The weather for the places you type: now, the next 48 hours and ten days, with one plain sentence for each day and a sign of how sure the forecast is. The temperature can stand in the menu bar, and you can switch on your own alerts for frost, strong wind, rain, heat and strong sun.\n\nOfficial warnings are shown for the United States and Germany; for other countries there is a link. The app's own alerts are no replacement for official warnings. It never looks up where your Mac is.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented weather and a few big cities. Real notifications and real official warnings have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-weather.png",
+      "accent": "#2456b8",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-weather",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-weather-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-weather/releases/download/v0.1.0/novrin-weather-0.1.0-arm64.dmg",
+          "size": 2692669,
+          "versionName": "0.1.0",
+          "releasedAt": "2027-01-01T13:46:06Z",
+          "releaseNotes": "First version. Clear forecasts for the places you choose, and alerts when you want them.\n\n- Now, the next 48 hours and ten days: temperature, rain, wind, humidity, UV, air quality, sun and moon\n- One plain sentence for each day, made by fixed rules from the numbers\n- How sure it is: how far 51 forecasts of the European weather centre lie apart\n- Your own alerts for frost, strong wind, rain soon, heat and strong sun, each off until you switch it on\n- Official warnings for the United States and Germany\n- The temperature in the menu bar, and a small window on the desktop if you want it\n\n**Good to know**\n\n- The app's own alerts are no replacement for official warnings. They can be wrong or late, and come only while the Mac is awake and the app is running.\n- Official warnings are shown only for the United States and Germany. For other countries the app has a link to an official page.\n- Only questions about the places you typed go over the internet, to Open-Meteo.com, the US National Weather Service and Bright Sky. They see the internet address of your Mac.\n- \"Now\" is calculated from the forecast, not measured.\n- Weather data by Open-Meteo.com, CC BY 4.0, free for non-commercial use. Places by GeoNames. Warnings by the US National Weather Service, and the Deutscher Wetterdienst through Bright Sky.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented weather and a few big cities. A real notification, a real official warning and days of use have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nc0110dd4bfe82992c8a479032d1ba46b2966e9e652938ee98cbcd80500b13168  novrin-weather-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-weather/releases/tag/v0.1.0",
+          "sha256": "c0110dd4bfe82992c8a479032d1ba46b2966e9e652938ee98cbcd80500b13168"
+        }
+      },
+      "updatedAt": "2027-01-01T13:46:06Z"
+    },
+    {
+      "id": "novrin-games",
+      "name": "Novrin Games",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "All your games in one library",
+      "description": "Finds the games installed on your Mac by itself: Steam, Epic Games, GOG, itch.io, Battle.net, the App Store and the Novrin games. Add others by hand, start them, and see how long you played. With notes, ratings, collections, a wish list, and the space games take on each disk.\n\nIt needs no account and never uses the internet. Files of the stores are only read, and it never removes a store's game. It was built without these stores on the Mac, from public descriptions of their files, so a real store may differ.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented games. Real games from Steam, Epic, GOG, itch.io and Battle.net have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-games.png",
+      "accent": "#4a34b0",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-games",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-games-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-games/releases/download/v0.1.0/novrin-games-0.1.0-arm64.dmg",
+          "size": 2934289,
+          "versionName": "0.1.0",
+          "releasedAt": "2027-01-01T13:46:02Z",
+          "releaseNotes": "First version. One library for your games from different stores.\n\n- Finds installed games from Steam, Epic Games, GOG, itch.io, Battle.net and the App Store, also on other disks\n- Add any app by hand, or an emulator with the file of a game you own\n- Search, filters, favourites and your own collections\n- Time played, measured for games you start here\n- Notes, ratings, a status for each game, a wish list and a backlog\n- Space on each disk, and use with the keyboard or a game controller\n\n**Good to know**\n\n- It was built without the stores. Their files were understood from public descriptions, so a real store may differ.\n- Files of the stores are only read. No passwords or accounts are read, and the app never uses the internet.\n- It never removes a store's game. Only an app you added by hand can go to the Trash, after a question.\n- Time is how long a game was open, also when paused. Games started outside this app are not measured.\n- Games you own but have not installed are not shown.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented games. Real games from Steam, Epic, GOG, itch.io and Battle.net, a real emulator and a real game controller have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\na43ca38de82dbb64aab91038117ee346b06aa6cc2caf82886f8a0545c9e96366  novrin-games-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-games/releases/tag/v0.1.0",
+          "sha256": "a43ca38de82dbb64aab91038117ee346b06aa6cc2caf82886f8a0545c9e96366"
+        }
+      },
+      "updatedAt": "2027-01-01T13:46:02Z"
     },
     {
       "id": "novrin-triage",
