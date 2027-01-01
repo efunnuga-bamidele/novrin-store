@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-01T22:27:23Z",
+  "generatedAt": "2027-01-01T23:49:05Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -77,7 +77,7 @@
       "developer": "BJTM Technologies",
       "category": "Tools",
       "tagline": "A fast code editor that keeps your code on your Mac",
-      "description": "A native code editor: several cursors, split panes, quick open, and search and replace in the whole project with a preview. Language help, git, a terminal, a debugger for Swift and C, a test list for Swift packages, the commands of your project, and a model on your Mac are built in. What you have not saved is kept, also after a crash.\n\nA new folder can start no programs until you trust it. The debugger and the tests need Xcode. There are no extensions or AI agent yet, and the big editors do more. Forge itself uses the internet only when you press Get or Send; a build may fetch the packages your project asks for.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented projects. Language help has been tried only for Swift and the C languages. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "description": "A native code editor: several cursors, split panes, quick open, and search and replace in the whole project with a preview. Language help, git, a terminal, a debugger for Swift and C, a test list for Swift packages, the commands of your project, and a model on your Mac are built in. A helper plans small changes over several files with that model; you see each change and nothing happens without your yes. What you have not saved is kept, also after a crash.\n\nA new folder can start no programs until you trust it. The debugger and the tests need Xcode. The helper is often wrong, so read each change. There are no extensions yet, and the big editors do more. Forge itself uses the internet only when you press Get or Send; a build may fetch the packages your project asks for.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented projects. Language help has been tried only for Swift and the C languages. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
       "icon": "icons/novrin-forge.png",
       "accent": "#b0562a",
       "featured": false,
@@ -86,18 +86,18 @@
       "screenshots": [],
       "releases": {
         "macos": {
-          "fileName": "novrin-forge-0.4.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-forge/releases/download/v0.4.0/novrin-forge-0.4.0-arm64.dmg",
-          "size": 5427865,
-          "versionName": "0.4.0",
-          "releasedAt": "2027-01-01T22:26:46Z",
-          "releaseNotes": "Forge can now run your tests and the commands of your project.\n\n**New: tests of Swift packages**\n\n- A list of all tests with their groups, for Swift Testing and XCTest. Forge finds them by reading your files\n- Run all, one, a group, or only those that failed, with a click in the list, beside the line, or with a key\n- What failed is marked at its line and listed with the problems. The marks move with your text\n- Look into a test with the debugger\n\n**New: tasks**\n\n- The commands of `Package.swift`, `Makefile` and `package.json`, one click away, and also in the list of commands (⇧⌘P)\n- Add your own commands. They stay in the app, not in the project\n- You see the whole command before it runs. The output is in the window, and a click on an error goes to its line\n\n**Fixed in the debugger**\n\n- Breakpoints could land on the wrong line when you typed or renamed a file while the program was built\n- A pause right after a step could be lost\n- The debugger was now tried with small C++ and Objective-C programs too: breakpoints, variables, steps, expressions and the line of a crash worked\n\n**Good to know**\n\n- Nothing is built or run in a folder you do not trust, and nothing without a click or a key from you.\n- **Tests need Xcode** and a Swift package. Projects made with Xcode, and other languages, are not covered. A task can run their tests and show the text.\n- A class of XCTest that is private or lies inside another type runs only together with all tests. Swift cannot pick it out.\n- At a line with `#expect`, Apple's debugger does not always know the variables, and a step can leave the test. A breakpoint on a line before it works better.\n- Tasks get no input. `tasks.json` of VS Code is not read.\n- macOS asks for an administrator's password before a debugger may look into a program or a test. Forge never sees it.\n- Still no extensions, AI agent or remote work. Zed, VS Code and the JetBrains editors do much more.\n\n**Before you install**\n\n- This is an early version, tested on one Mac",
+          "fileName": "novrin-forge-0.5.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-forge/releases/download/v0.5.0/novrin-forge-0.5.0-arm64.dmg",
+          "size": 5682902,
+          "versionName": "0.5.0",
+          "releasedAt": "2027-01-01T23:48:20Z",
+          "releaseNotes": "Forge can now plan a change over several files with the AI model on your Mac. You see every change first, and nothing happens without your yes.\n\n**New: the helper** (⇧⌘I, or **Plan** beside **Ask**)\n\n- Say what should be different. Forge finds the code that fits, and you choose what the model may read\n- The model makes a plan. Change its words, take steps out or add some\n- Then it writes one change after the other. Accept it, skip it, or have it written again\n- It can suggest new files too\n- **Take All Back** undoes everything it changed and leaves alone what you changed since\n- When tests fail, the helper can plan how to mend the code\n\n**What it cannot do**\n\n- It runs no command. Running the tests is a button for you, with the commands beside it\n- It works only in a folder you trust, and everything stays on your Mac\n- It is not given files that look like secrets. Passwords and keys it recognises inside other files are hidden\n- It does not delete, rename or save files\n\n**Also new**\n\n- Changes by the model are easier to read: long lines are wrapped, and long parts that stay the same are folded\n\n**Good to know**\n\n- **The helper is often wrong.** In 18 trials with Apple's small built-in model on simple invented tasks, 16 results could be built. That does not mean they were right, and it forgot a test that was asked for. Read each change before you accept it.\n- It needs a model: Novrin Models with its service on, or Apple's built-in model (macOS 26 with Apple Intelligence). Forge downloads nothing.\n- It works on short pieces of code and a few steps at a time, not on a whole project at once.\n- Still no extensions or remote work. Zed, VS Code and the JetBrains editors do much more.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with small invented programs. Keep your work in git or a backup.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first t",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-forge/releases/tag/v0.4.0",
-          "sha256": "79fb86c8adb5c6a3dcc8c22a582508e0822c41fcb6f8d779b05c8bf75d89365a"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-forge/releases/tag/v0.5.0",
+          "sha256": "5e384895191365a62aaea985fff29ef5026fb08c37ee2a6e231f6ba264d92a79"
         }
       },
-      "updatedAt": "2027-01-01T22:26:46Z"
+      "updatedAt": "2027-01-01T23:48:20Z"
     },
     {
       "id": "novrin-notes",
