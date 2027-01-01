@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-01T14:49:16Z",
+  "generatedAt": "2027-01-01T18:00:21Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,62 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-git",
+      "name": "Novrin Git",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Commits, branches and a way back",
+      "description": "A calm window for Git. See what you changed, commit whole files or single lines, look through the history, work on branches and settle conflicts side by side. Every action has a plain name with Git's own word beside it, and Way Back keeps what an action could lose.\n\nIt uses the Git on your Mac (2.42 or newer) and goes online only when you click. It never asks for passwords. It has not been tried with a real server such as GitHub yet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented repositories, not yet with a real server. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-git.png",
+      "accent": "#8a1f56",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-git",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-git-0.1.1-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-git/releases/download/v0.1.1/novrin-git-0.1.1-arm64.dmg",
+          "size": 3215967,
+          "versionName": "0.1.1",
+          "releasedAt": "2027-01-01T17:59:39Z",
+          "releaseNotes": "A security update. Please install it if you use 0.1.0.\n\n**Security**\n\nIn 0.1.0 a repository made to do harm could get one of its own programs (a hook or a filter) started without Novrin Git asking you first. These ways are closed:\n\n- a filter that was changed or added in a folder you already trust\n- names with hidden accents, and settings that include a file of the project itself\n- a folder of hooks written in one of Git's special ways, or one that does not let anyone list what is in it\n- a hook changed by putting work aside or bringing it back\n\nUntil you have this version, open only your own repositories.\n\n**Also fixed**\n\n- Actions no longer slow down or seem to hang while another window covers the app.\n- Fetching and sending stop when the address of the server changed since the page showed it.\n- Committing a deletion no longer takes in a folder that stands in the place of the deleted file.\n- A branch whose name begins with a hyphen is no longer misread.\n\n**Good to know**\n\n- The last of these fixes were tested, each with a test that fails without it, but had no further independent review.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented repositories. A real server such as GitHub, a stored sign-in, SSH keys, Git LFS, signed commits, macOS 14 and 15, and VoiceOver have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n892df53e95400ba57f861d13d1f407fdd868c44f2cda67d671c513371b553efc  novrin-git-0.1.1-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-git/releases/tag/v0.1.1",
+          "sha256": "892df53e95400ba57f861d13d1f407fdd868c44f2cda67d671c513371b553efc"
+        }
+      },
+      "updatedAt": "2027-01-01T17:59:39Z"
+    },
+    {
+      "id": "novrin-clan-keep",
+      "name": "Novrin Clan Keep",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Build a village, train troops and raid bases",
+      "description": "A strategy game against the computer. Build a village with eight levels, train eight kinds of troops, and raid thirty villages made by hand, or villages without end. Watch every battle again, plan your layout, and defend yourself when raiders come.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-clan-keep.png",
+      "accent": "#e8663a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-clan-keep-0.3.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v0.3.0/novrin-clan-keep-0.3.0-arm64.dmg",
+          "size": 2976968,
+          "versionName": "0.3.0",
+          "releasedAt": "2027-01-01T15:37:42Z",
+          "releaseNotes": "Graphics overhaul with textured terrain, village paths, richer woodland, architectural detail, roof tiles, redesigned character sprites and a live field map. Apple silicon and macOS 14 or later.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v0.3.0",
+          "sha256": "fc7995540dd785fc1b284cb385a13d5b07bb6cbefab59ccdbfb7f66ba9b245e6"
+        }
+      },
+      "updatedAt": "2027-01-01T15:37:42Z"
     },
     {
       "id": "novrin-forge",
@@ -688,34 +744,6 @@
       "updatedAt": "2026-12-30T09:30:58Z"
     },
     {
-      "id": "novrin-git",
-      "name": "Novrin Git",
-      "developer": "BJTM Technologies",
-      "category": "Tools",
-      "tagline": "Commits, branches and a way back",
-      "description": "A calm window for Git. See what you changed, commit whole files or single lines, look through the history, work on branches and settle conflicts side by side. Every action has a plain name with Git's own word beside it, and Way Back keeps what an action could lose.\n\nIt uses the Git on your Mac (2.42 or newer) and goes online only when you click. It never asks for passwords. It has not been tried with a real server such as GitHub yet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented repositories, not yet with a real server. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-git.png",
-      "accent": "#8a1f56",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-git",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-git-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-git/releases/download/v0.1.0/novrin-git-0.1.0-arm64.dmg",
-          "size": 3191592,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-30T09:30:58Z",
-          "releaseNotes": "First version. A calm window for Git, for people who are new to it and for those who are not.\n\n- Changes side by side, and commits of whole files, blocks or single lines\n- History as a graph, with search, the history of one file and who wrote which line\n- Branches, tags, merging, putting work aside, taking over and undoing commits\n- Conflicts with both sides next to each other, and breaking off at any time\n- Get and send, with a list of what goes where before it is sent\n- Way Back: what an action could lose is kept and can be brought back\n\n**Good to know**\n\n- It needs Git 2.42 or newer on your Mac. If there is none, the app says how to get Apple's.\n- The network is used only on your click. The app never asks for, shows or stores a password.\n- Programs that a repository brings along run only after you say that you trust it.\n- Way Back is not a backup. When the folder is deleted, it is gone as well.\n- No reordering or joining of commits, no bisect, and submodules are only shown.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented repositories. A real server such as GitHub, a stored sign-in, SSH keys, Git LFS, signed commits, macOS 14 and 15, and VoiceOver have not been tried yet. Try it first with a repository that you also have elsewhere.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n4e490a65e3d4e3cc8c2f30fd02f5aa9f8637292ef60a06c6ec2fc356c8c8bfcb  novrin-git-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-git/releases/tag/v0.1.0",
-          "sha256": "4e490a65e3d4e3cc8c2f30fd02f5aa9f8637292ef60a06c6ec2fc356c8c8bfcb"
-        }
-      },
-      "updatedAt": "2026-12-30T09:30:58Z"
-    },
-    {
       "id": "novrin-draughts",
       "name": "Novrin Draughts",
       "developer": "BJTM Technologies",
@@ -1246,34 +1274,6 @@
         }
       },
       "updatedAt": "2026-12-29T17:45:02Z"
-    },
-    {
-      "id": "novrin-clan-keep",
-      "name": "Novrin Clan Keep",
-      "developer": "BJTM Technologies",
-      "category": "Games",
-      "tagline": "Build a village, train troops and raid bases",
-      "description": "A strategy game against the computer. Build a village with eight levels, train eight kinds of troops, and raid thirty villages made by hand, or villages without end. Watch every battle again, plan your layout, and defend yourself when raiders come.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-clan-keep.png",
-      "accent": "#e8663a",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-clan-keep-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v0.1.0/novrin-clan-keep-0.1.0-arm64.dmg",
-          "size": 2908000,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-29T17:34:43Z",
-          "releaseNotes": "First version. A strategy game for the Mac: build a village, train troops, and raid the villages of other clans.\n\n- A village with eight levels, walls and five kinds of defence, and a mode to plan the layout\n- Eight kinds of troops and three helps, each with a strength and a weakness\n- Thirty villages to raid in five lands, and villages without end\n- See every battle again, at different speeds\n- Raiders come now and then, only while you play, and you may send them away\n- Mouse, trackpad or keyboard alone, day and evening, and four short lessons\n\n**Good to know**\n\n- **No advertising, no purchases, no account.** Building takes seconds or a few minutes, or no time at all if you like.\n- Nothing is lost because you were away. Raiders can take at most a tenth of your stores.\n- You play against the computer only.\n- It never uses the internet.\n\n**Before you install**\n\n- This is an early version, tested on one Mac by automatic play. No person has played it through yet, so the difficulty may still need changes. Its sounds have not been tried aloud.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n64c2fd8e3c216d5694eee86808bb57aa7350b03d4f50cadf79174ef0a6fafc8b  novrin-clan-keep-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v0.1.0",
-          "sha256": "64c2fd8e3c216d5694eee86808bb57aa7350b03d4f50cadf79174ef0a6fafc8b"
-        }
-      },
-      "updatedAt": "2026-12-29T17:34:43Z"
     },
     {
       "id": "novrin-backup",
