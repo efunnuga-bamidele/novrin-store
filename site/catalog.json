@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-01T14:03:15Z",
+  "generatedAt": "2027-01-01T14:26:14Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-trips",
+      "name": "Novrin Trips",
+      "developer": "BJTM Technologies",
+      "category": "Tools",
+      "tagline": "Trips, bookings, packing and costs in one plan",
+      "description": "Your trip day by day, with every time in its own zone and the time at home beside it. Open a confirmation as PDF, mail, pass or calendar file, and the app makes a draft beside the original and asks about what is not clear. It points out tight changes, nights without a bed and a passport that runs out. With packing lists, and costs in several currencies.\n\nNo account, and nothing to book or pay. Apple's map is used only if you allow it. Always compare the times with your ticket. Booking codes and passport numbers are kept on your Mac and are not encrypted by the app.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented bookings. Real confirmations and Apple's real map have not been tried yet. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-trips.png",
+      "accent": "#2450a8",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-trips",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-trips-0.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-trips/releases/download/v0.1.0/novrin-trips-0.1.0-arm64.dmg",
+          "size": 3564396,
+          "versionName": "0.1.0",
+          "releasedAt": "2027-01-01T14:25:18Z",
+          "releaseNotes": "First version. Trips, bookings, packing and costs in one plan.\n\n- Every time in its own zone, with the time at home and the real length of each journey\n- Bookings read from PDF, mail, pass, calendar file or text, always as a draft you check first\n- Points out overlaps, tight changes, a night without a bed and papers that run out\n- A map of each day with Apple's maps if you allow it, or a sketch without the internet\n- Packing lists by nights, weather and kind of trip, and your own templates\n- Costs in several currencies with rates you type, and who owes whom\n- PDF, print, a calendar file, or a file to share with or without codes and costs\n\n**Good to know**\n\n- Always compare the times with your ticket. The app does not know whether a flight was changed or is late.\n- Booking codes, passport numbers and the originals are not encrypted by the app. Switch on FileVault to protect them while the Mac is off.\n- Only the map uses the internet, and only after your yes. Then Apple sees the place you look up and the area you look at.\n- It cannot read scans or photos of a confirmation yet.\n- Reminders appear inside the app only.\n\n**Before you install**\n\n- This is an early version, tested on one Mac with invented bookings. Real confirmations, Apple's real map, a real printer and a real calendar app have not been tried yet.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\nf1158be54dcb4eeec5ebe09dc54ed87c50304675ac33251d4336e417d5339647  novrin-trips-0.1.0-arm64.dmg\n```",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-trips/releases/tag/v0.1.0",
+          "sha256": "f1158be54dcb4eeec5ebe09dc54ed87c50304675ac33251d4336e417d5339647"
+        }
+      },
+      "updatedAt": "2027-01-01T14:25:18Z"
     },
     {
       "id": "novrin-recipes",
