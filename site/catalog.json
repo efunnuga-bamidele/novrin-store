@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-02T00:43:29Z",
+  "generatedAt": "2027-01-02T02:19:37Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -77,7 +77,7 @@
       "developer": "BJTM Technologies",
       "category": "Tools",
       "tagline": "A fast code editor that keeps your code on your Mac",
-      "description": "A native code editor: several cursors, split panes, quick open, and search and replace in the whole project. Renaming, quick fixes and refactoring show every change over several files first, and do all of it or nothing. Language help, git, a terminal, a debugger for Swift and C, a test list for Swift packages, the commands of your project, and a model on your Mac are built in. A helper plans small changes over several files with that model; you see each change and nothing happens without your yes. What you have not saved is kept, also after a crash.\n\nA new folder can start no programs until you trust it. The debugger and the tests need Xcode. The helper is often wrong, so read each change. There are no extensions yet, and the big editors do more. Forge itself uses the internet only when you press Get or Send; a build may fetch the packages your project asks for.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented projects. Language help has been tried only for Swift and the C languages. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "description": "A native code editor: several cursors, split panes, quick open, and search and replace in the whole project. Renaming, quick fixes and refactoring show every change over several files first, and do all of it or nothing. Language help, git, a terminal, a debugger for Swift and C, a test list for Swift packages, the commands of your project, and a model on your Mac are built in. A helper plans small changes over several files with that model; you see each change and nothing happens without your yes. What you have not saved is kept, also after a crash.\n\nA new folder can start no programs until you trust it. The debugger and the tests need Xcode. The helper is often wrong, so read each change. Extensions are files with themes, snippets, languages, keys and tasks that you look at first; they run no programs, and those made for VS Code do not work here. The big editors do more. Forge itself uses the internet only when you press Get or Send; a build may fetch the packages your project asks for.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with invented projects. Language help has been tried only for Swift and the C languages. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
       "icon": "icons/novrin-forge.png",
       "accent": "#b0562a",
       "featured": false,
@@ -86,18 +86,18 @@
       "screenshots": [],
       "releases": {
         "macos": {
-          "fileName": "novrin-forge-0.6.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-forge/releases/download/v0.6.0/novrin-forge-0.6.0-arm64.dmg",
-          "size": 5848895,
-          "versionName": "0.6.0",
-          "releasedAt": "2027-01-02T00:42:38Z",
-          "releaseNotes": "Forge can now refactor your code, and shows every change over several files before it happens.\n\n**New: quick fixes and refactorings** (⌘., or ⌥↩ with JetBrains' keys)\n\n- A list of what can be done with the code at the cursor or the marked lines: extract a method, add what a protocol asks for, mend an error, and more. What is in it depends on the language\n- **A preview** shows each place, file by file, old and new side by side. This goes for renaming, refactorings and replacing in the whole project\n- **All or nothing.** If a file changed meanwhile or cannot be written, none is changed. If the app dies in the middle, the next start puts the files back\n- **Take the last change back** with one click. Files that changed since stay as they are, and Forge tells you which\n- **Rename without language help.** Forge looks for the same word, says plainly that this is only a text match, and lets you choose each place\n- **Move lines to another file**, also to a new one\n\n**Good to know**\n\n- Extracting and mending come from the language servers. Only the two that come with Xcode were tried, for Swift and C. Others, for Python or TypeScript for example, should work but were not tried\n- A rename can miss places in files the language server has not read yet. The preview lists the files where the old word still stands. Building the project once helps\n- Moving lines moves only the text. Imports are yours to mend\n- After a change, files that are open are not saved yet; the others are on the disk already\n- Only the last change over several files can be taken back as one\n- Still no extensions or remote work. Zed, VS Code and the JetBrains editors do much more\n\n**Before you install**\n\n- This is an early version, tested on one Mac with small invented programs. Keep your work in git or a backup.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Sett",
+          "fileName": "novrin-forge-0.7.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-forge/releases/download/v0.7.0/novrin-forge-0.7.0-arm64.dmg",
+          "size": 6072609,
+          "versionName": "0.7.0",
+          "releasedAt": "2027-01-02T02:18:48Z",
+          "releaseNotes": "Forge can now be extended with files that are only data. No program of an extension ever runs in it.\n\n**New: extensions**\n\n- One file can bring **themes, snippets, languages, keys and tasks**. Choose Novrin Forge > Extensions…, then Add from a File…\n- **You see everything first:** each colour theme, each snippet, each command, and every key that would lose what it does now. It counts only when you say yes, and can be switched off or removed\n- **Themes are measured.** Forge says when one is hard to read, and leaves out one that would hide words\n- **Tasks are only an offer.** You see the whole command, take it into your project if you like, and start it yourself\n- **A damaged file cannot keep Forge from starting.** It is left out and named. If a start does not come to its end, all extensions are off at the next one\n- **Show an Example** opens a file with one of everything, to change and add\n\n**Also new**\n\n- **Tab goes through the places of a snippet**, Shift-Tab goes back, and the same place is written everywhere at once. This also works for what language servers offer\n\n**Good to know**\n\n- Extensions of VS Code do not work here, and Forge has no shop for extensions. Nothing is downloaded\n- An extension cannot add a language server, a panel or anything else that needs a program\n- A language from an extension gets colours, comments, folding and an outline, but no completion or errors\n- After undoing and redoing a snippet, Tab no longer goes through its places\n- Zed, VS Code and the JetBrains editors do much more\n\n**Before you install**\n\n- This is an early version, tested on one Mac with small invented programs. Keep your work in git or a backup.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\na504837bba18ae13d217d1070afa26cd589ebacc048734c60c5e9d6facdb0b6a  ",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-forge/releases/tag/v0.6.0",
-          "sha256": "f2528c1ebfac17f4251e2f3acf2cb94ee31f3bb192b0624eda62d6af9ffdee07"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-forge/releases/tag/v0.7.0",
+          "sha256": "a504837bba18ae13d217d1070afa26cd589ebacc048734c60c5e9d6facdb0b6a"
         }
       },
-      "updatedAt": "2027-01-02T00:42:38Z"
+      "updatedAt": "2027-01-02T02:18:48Z"
     },
     {
       "id": "novrin-clan-keep",
