@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-02T08:53:31Z",
+  "generatedAt": "2027-01-02T09:10:44Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -72,6 +72,34 @@
       "updatedAt": "2026-12-22T14:46:45Z"
     },
     {
+      "id": "novrin-clan-keep",
+      "name": "Novrin Clan Keep",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Build a village into a country, and defend it",
+      "description": "A world-building and strategy game against the computer. Grow a fortress into a village, a town, a city and a country, with villagers, farms, animals, rivers, power, trade, roads, railways, ships and aircraft. Train sixteen kinds of troops, from spearfolk to tanks and fighter jets, and raid thirty villages made by hand, or villages without end. Guard your own with walls, electric fences, air defence and more, and watch every battle again. Turn the view to see what stands behind a building.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-clan-keep.png",
+      "accent": "#e8663a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-clan-keep-1.1.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v1.1.0/novrin-clan-keep-1.1.0-arm64.dmg",
+          "size": 66752665,
+          "versionName": "1.1.0",
+          "releasedAt": "2027-01-02T09:09:53Z",
+          "releaseNotes": "Novrin Clan Keep 1.1.0\n\n\n- **The game no longer freezes** for a moment or for seconds: when you open Battles, Troops, Raids or How to Play, when a battle begins or ends, when a sound plays for the first time, and after a quiet minute. Pictures, sounds and saving are now done on the side.\n- **Turn the view** to see what stands behind a building: with the two round arrows beside + and −, the keys , and . or two fingers on the trackpad. “Face North” in the View menu brings it back. The field map turns too and shows where north is.\n\n\nFor Macs with Apple silicon and macOS 14 or later. Not signed with a paid Apple account: open it once, then choose Open Anyway in System Settings, Privacy & Security.\n\nSHA-256: `202a11a31d89915bba38e738f093fa25f9a067a64962a10c41f5f33f9197bf94`",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v1.1.0",
+          "sha256": "202a11a31d89915bba38e738f093fa25f9a067a64962a10c41f5f33f9197bf94"
+        }
+      },
+      "updatedAt": "2027-01-02T09:09:53Z"
+    },
+    {
       "id": "novrin-fold",
       "name": "Novrin Fold",
       "developer": "BJTM Technologies",
@@ -130,34 +158,6 @@
         }
       },
       "updatedAt": "2027-01-02T06:53:19Z"
-    },
-    {
-      "id": "novrin-clan-keep",
-      "name": "Novrin Clan Keep",
-      "developer": "BJTM Technologies",
-      "category": "Games",
-      "tagline": "Build a village into a country, and defend it",
-      "description": "A world-building and strategy game against the computer. Grow a fortress into a village, a town, a city and a country, with villagers, farms, animals, rivers, power, trade, roads, railways, ships and aircraft. Train sixteen kinds of troops, from spearfolk to tanks and fighter jets, and raid thirty villages made by hand, or villages without end. Guard your own with walls, electric fences, air defence and more, and watch every battle again.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-clan-keep.png",
-      "accent": "#e8663a",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-clan-keep-1.0.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v1.0.0/novrin-clan-keep-1.0.0-arm64.dmg",
-          "size": 67249084,
-          "versionName": "1.0.0",
-          "releasedAt": "2027-01-02T06:53:02Z",
-          "releaseNotes": "Novrin Clan Keep 1.0.0\n\n\nClan Keep becomes a world-building game. The fights stay; they are now one part of a larger life.\n\n- **The view** goes out until the whole land can be seen, and moves freely past its edge. Click or drag in the field map to go there. While you build there is a grid, and Place several, or ⇧, keeps the same thing in your hand.\n- **More crews:** hire up to eight. The more they have raised, the quicker they are.\n- **New defences:** Flak Gun, Missile Battery, Radar, Searchlight, Mortar, Laser Tower, Mine, and the Electric Fence, a wall that strikes back.\n- **New troops:** Helicopter and Fighter Jet from the Air Base, Ambulance from the Hospital, Engineer from the Toolmaker. Raiders bring them too.\n- **Water and ways:** rivers, ponds, bridges, roads and railways, laid square by square. Walkers wade slowly, so water slows raiders down.\n- **People:** houses bring villagers. Food, water, parks, schools, a hospital and cloth bring joy, and joy and enough hands bring more of everything. You see them walk about, and animals graze beside their pens.\n- **Food and materials:** fields, orchards, hens, sheep, cows, pigs, horses, fishing, mill and bakery; wood, clay, iron, coal, bricks, steel, tools, wool and cloth.\n- **Power** from wind, sun and coal.\n- **Trade:** a market whose prices move, and routes to villages you have beaten, by cart, wagon, lorry, boat, ship, train and aircraft.\n- **Ages:** Fortress, Village, Town, City, Country. Each comes once, with a gift, and changes the look of your roads.\n- **Laws:** choose one, and more with a better Town Hall.\n- **Your country:** found up to six more settlements on the map and join them by road, rail, water or air.\n- Most strong villages without end now use the new defences, so the same number can show another village than in 0.5.0.\n- Nothing harms an older village: what is missing only means less of a gain. Battles and replays from 0.5.0 stay as they were.\n- Once this version has saved your village, 0.5.0 canno",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v1.0.0",
-          "sha256": "d0fb9bb65ce47507086a61b4ff701a73f2d8be79ad3e49abb13d64a38e1cacc1"
-        }
-      },
-      "updatedAt": "2027-01-02T06:53:02Z"
     },
     {
       "id": "novrin-forge",
