@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-02T10:21:43Z",
+  "generatedAt": "2027-01-02T12:02:28Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -77,7 +77,7 @@
       "developer": "BJTM Technologies",
       "category": "System",
       "tagline": "An everyday home screen for the Galaxy Z Fold 7",
-      "description": "A calm home screen for Samsung's Galaxy Z Fold 7, with one layout for the outside screen and two pages side by side on the inside. Half folded, the content splits at the fold.\n\nThe Novrin look: deep colours that change from place to place, clear glass cards, glass emblems and light headings. Novrin Day is its bright sister. Painted themes with waves, mountains, the sea or the night sky, more colour sets, or your own photo can be chosen instead.\n\nHome greets you with the date and the weather, a search field, your favourite apps and large buttons for Planner, Kitchen, People and Notes. Phone, messages, browser and camera stay at the bottom of every page, and the round plus takes a to-do, something to buy or a note.\n\nThere are to-dos with reminders, a calendar, notes, a diary, habits, a shopping list sorted by aisle, recipes with cooking timers and a week plan, birthdays, favourite people with one-tap calls, and a photo of the day. Calm time hides everything but the apps you choose.\n\nEverything stays on the phone: no account, no advertising, no tracking. Only for the weather, the town you choose is sent to Open-Meteo.com.\n\nFor Android 12 or later. It has been tested on a computer, but not yet on a real phone. Your old home screen stays on the phone, and you can switch back at any time under Settings > Apps > Choose default apps.",
+      "description": "The Novrin home screen for Samsung's Galaxy Z Fold 7, with a planner and a kitchen built in. On the outside screen the menu is at the bottom; on the inside it stands at the left and two pages share the width.\n\nThe full Novrin look: a deep colour for every page, clear glass cards and glass emblems. Choose from 58 themes and nine phone styles, change icons, letters and wallpapers, and decide which widgets the home page shows.\n\nHome greets you with the date and the weather, a search field, large buttons, your favourite apps, today's plans and the kitchen. Phone, messages, browser and camera stay at the bottom of every page. Apps can be sorted into folders or opened side by side, and a swipe from the left edge opens brightness, sound and music.\n\nThe planner has a calendar, to-dos with reminders, notes, habits, a diary, birthdays, favourite people with one-tap calls, and photos. The kitchen has a shopping list sorted by aisle, a week plan, and recipes with cooking timers.\n\nWhat you write stays on the phone: no account, no advertising, no tracking. The weather comes from Open-Meteo.com for the town you choose, or for your rough location if you ask for it; headlines come from BBC News.\n\nFor Android 12 or later. Updating keeps everything you have written. It has been tested on a computer, but not yet on a real phone. Your old home screen stays on the phone, and you can switch back at any time under Settings > Apps > Choose default apps.",
       "icon": "icons/novrin-fold.png",
       "accent": "#7c5bc4",
       "featured": false,
@@ -86,22 +86,22 @@
       "screenshots": [],
       "releases": {
         "android": {
-          "fileName": "Novrin-Fold-1.2.0.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-fold/releases/download/v1.2.0/Novrin-Fold-1.2.0.apk",
-          "size": 24534492,
-          "versionName": "1.2.0",
-          "releasedAt": "2027-01-02T10:20:07Z",
-          "releaseNotes": "The Novrin look. Updating keeps everything you have written and chosen, except the theme: it changes to Novrin once.\n\n- **New look**: deep colours that change from place to place, clear glass cards, glass emblems and light, thin headings. **Novrin Day** is its bright sister.\n- **Home page**: greeting with date, time and weather, a search field, and large buttons for **Planner**, **Kitchen**, **People** and **Notes**. Your favourite apps come right below.\n- **No bar at the side**: the places are in one glass bar at the bottom, on both screens.\n- **Phone, messages, browser and camera** stay at the bottom of every page.\n- **The round plus** takes a to-do, something to buy or a note in one go.\n- The painted themes are still there, under Settings, Themes.\n\nTested on a computer, not yet on a real phone.",
+          "fileName": "Novrin-Fold-2.0.0.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-fold/releases/download/v2.0.0/Novrin-Fold-2.0.0.apk",
+          "size": 25304708,
+          "versionName": "2.0.0",
+          "releasedAt": "2027-01-02T11:56:45Z",
+          "releaseNotes": "The original Novrin home screen, now for the Fold. Updating keeps everything you have written.\n\n- **Novrin itself**: its home page, menu, glass, colours, themes, phone styles, wallpapers, widgets, side-by-side apps, AI page, Pen & Notes, Novrin apps, standby clock and Novrin Settings.\n- **Planner and Kitchen** have their own places in the menu: calendar, to-dos, notes, habits, diary, people, special days and photos; shopping, the week's meals and recipes. The inner screen shows two of them side by side.\n- **Nothing at the right edge.** On the cover screen the menu is at the bottom, on the inner screen at the left.\n- **Phone, messages, browser and camera** stay at the bottom of every page.\n- **One list of to-dos**: what you tick on the home page is ticked in the planner.\n- **Backup** now holds the look of the home screen too. Older backups still open.\n\nGood to know after the update:\n- Your bottom apps, home page apps, folders, app pairs, name and town come along. The painted themes of the last version are gone; choose a new one in Novrin Settings.\n- Apps you had hidden show again. Calm time is gone; the focus timer is there instead.\n- Apps in Secure Folder or a work profile are no longer listed; open them from Samsung's own folder.\n- Headlines come from the BBC's public feed. Weather needs a town or your rough location, and only if you choose one.\n\nTested on a computer, not yet on a real phone.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-fold/releases/tag/v1.2.0",
-          "sha256": "a5ed680c5840bfea8f5dc37853b9756e5c3d77911dfd131fd86b98dc1e28cd03",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-fold/releases/tag/v2.0.0",
+          "sha256": "3cb8afb34ac4ba420e7eabfda76861331a53fc826503d41ef8541eb0044b72d6",
           "packageName": "org.novrin.fold",
-          "versionCode": 3,
+          "versionCode": 4,
           "minSdk": 31,
           "targetSdk": 35
         }
       },
-      "updatedAt": "2027-01-02T10:20:07Z"
+      "updatedAt": "2027-01-02T11:56:45Z"
     },
     {
       "id": "novrin-clan-keep",
