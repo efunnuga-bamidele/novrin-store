@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-01T23:50:54Z",
+  "generatedAt": "2027-01-02T00:27:34Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -70,6 +70,34 @@
         }
       },
       "updatedAt": "2026-12-22T14:46:45Z"
+    },
+    {
+      "id": "novrin-clan-keep",
+      "name": "Novrin Clan Keep",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Build a village, train troops and raid bases",
+      "description": "A strategy game against the computer. Build a village with eight levels, train twelve kinds of troops, from spearfolk to robots, drones and tanks, and raid thirty villages made by hand, or villages without end. Build what you can pay for, sell what you no longer want, and buy more land. Watch every battle again, plan your layout, and defend yourself when raiders come.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-clan-keep.png",
+      "accent": "#e8663a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-clan-keep-0.5.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v0.5.0/novrin-clan-keep-0.5.0-arm64.dmg",
+          "size": 34004935,
+          "versionName": "0.5.0",
+          "releasedAt": "2027-01-02T00:26:35Z",
+          "releaseNotes": "- Buildings, weapons and walls can be sold. Choose one and press Sell, or the Delete key. For a building the game asks first and says what comes back: half the plain price of all its levels. A wall goes at once and brings its whole price. What the village cannot do without stays, such as the Keep, the last quarry, or the room your army needs.\n- More land: the new Land button makes your field larger, up to four times, from 26 by 26 to 42 by 42 squares. Everything stays where it is.\n- Every building and weapon can be built as soon as you can pay for it, as many as you like, without waiting for a Keep level. What is beyond the number your Keep provides for costs more each time. Of Keep, Drill Yard, Iron Works and Smithy there is one. How high a building can be raised still depends on the Keep.\n- However many Muster Greens and Herb Huts there are, an army has at most 400 places and 40 helps.\n- Battles and replays from 0.4.0 stay as they were.\n- Once you have bought land, or built more than your Keep provides for, 0.4.0 cannot read your village any more. It would set the file aside and go on from an older copy.\n\n\nFor Macs with Apple silicon and macOS 14 or later. Not signed with a paid Apple account: open it once, then choose Open Anyway in System Settings, Privacy & Security.\n\nSHA-256: `2ba3d43a2e6e670c615f6963bf7e904e89fb2d5907674d58b0d3bed91925c199`",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v0.5.0",
+          "sha256": "2ba3d43a2e6e670c615f6963bf7e904e89fb2d5907674d58b0d3bed91925c199"
+        }
+      },
+      "updatedAt": "2027-01-02T00:26:35Z"
     },
     {
       "id": "novrin-forge",
@@ -266,34 +294,6 @@
         }
       },
       "updatedAt": "2027-01-01T22:08:25Z"
-    },
-    {
-      "id": "novrin-clan-keep",
-      "name": "Novrin Clan Keep",
-      "developer": "BJTM Technologies",
-      "category": "Games",
-      "tagline": "Build a village, train troops and raid bases",
-      "description": "A strategy game against the computer. Build a village with eight levels, train twelve kinds of troops, from spearfolk to robots, drones and tanks, and raid thirty villages made by hand, or villages without end. Watch every battle again, plan your layout, and defend yourself when raiders come.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-clan-keep.png",
-      "accent": "#e8663a",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-clan-keep-0.4.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v0.4.0/novrin-clan-keep-0.4.0-arm64.dmg",
-          "size": 34014644,
-          "versionName": "0.4.0",
-          "releasedAt": "2027-01-01T21:55:41Z",
-          "releaseNotes": "Everything is drawn anew, and modern weapons have come to the Fells.\n\n**New look**\n- Every building at every level, all troops, the five lands by day and in the evening, blasts, smoke, rubble, icons, cards and pages, all in this game's own style.\n\n**New weapons**\n- Troops from the new Iron Works: Gunner, Robot, Drone and Tank. That makes twelve kinds of troops.\n- Defences: Machine Gun, Rocket Battery and Shock Tower.\n- Raiders and the villages without end use them too, so the endless villages are harder than before.\n\n**Put right**\n- The Kite Lance no longer stands idle when raiders bring no flyers. It still shoots at flyers first.\n- Buildings of both clans keep their own clan's look when you go to a raid and come back.\n- Pausing, calling home, plans, raiders who ask, the festival and the keys in a battle: see the changelog for all of them.\n\n**Before you update**\n- Your village, army, stars and stores stay as they are. A raid that is going on is called off and its troops come home. Battles fought before can still be read, but not watched again, because the rules have changed.\n- Once this version has saved your village, 0.3.0 cannot read it any more.\n\nFor Macs with Apple silicon and macOS 14 or later. Tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v0.4.0",
-          "sha256": "6d410e37266456021dce310a4c0ac6285c3fa0877ef624394fa112a9b7f97940"
-        }
-      },
-      "updatedAt": "2027-01-01T21:55:41Z"
     },
     {
       "id": "novrin-git",
