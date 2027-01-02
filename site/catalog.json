@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-02T14:37:31Z",
+  "generatedAt": "2027-01-02T14:42:12Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -86,18 +86,18 @@
       "screenshots": [],
       "releases": {
         "macos": {
-          "fileName": "novrin-clan-keep-1.2.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v1.2.0/novrin-clan-keep-1.2.0-arm64.dmg",
-          "size": 70644615,
-          "versionName": "1.2.0",
-          "releasedAt": "2027-01-02T12:22:27Z",
-          "releaseNotes": "- **Your village defends itself for real.** When raiders land, your army, the helicopters and jets of the Air Base, and the cars and tanks of the new **Motor Pool** go out to meet them, and go home when none are left. Nobody is lost by it. The card that warns you says who would come out; the report says who came. A switch under Build, Defences keeps the army at home.\n- Raiders come stronger against a strong guard, but a guard always helps.\n- **Twenty levels** instead of eight, for the Keep, walls, troops, the Smithy and most buildings. They look grander from levels 9, 13 and 17. Towns and ages go on growing with them, and villages without end can be chosen up to strength 20.\n- **More land:** twelve strips instead of four, up to 74 by 74 squares.\n- **Roads by themselves:** one button under Build, Water and roads, joins your buildings by roads. You see the plan and its price first. Carts, and later wagons and lorries, drive there also without a Depot, and cars of your guard are quicker on roads.\n- Large villages stay smooth when raiders come, when they leave, and when a long battle is watched again.\n- Long prices and large stores fit on their cards also in a small window.\n- Battles fought before this version cannot be watched any more, as the rules have changed. Your village stays as it was. If raiders, or a raid of yours, were on the way at that moment, they are called off and your troops come home.\n- Once this version has saved your village, 1.1.0 cannot read it any more. It would set the file aside and go on from an older copy.\n\n\nFor Macs with Apple silicon and macOS 14 or later. Not signed with a paid Apple account: open it once, then choose Open Anyway in System Settings, Privacy & Security.\n\nSHA-256: `ef23c46e4f13077540686fa17b0c721ee58d9e151139509be32bb7ba63efd705`",
+          "fileName": "novrin-clan-keep-1.2.1-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v1.2.1/novrin-clan-keep-1.2.1-arm64.dmg",
+          "size": 70644672,
+          "versionName": "1.2.1",
+          "releasedAt": "2027-01-02T14:41:16Z",
+          "releaseNotes": "- The game no longer quits when you change to another list while the Build panel is open. It happened when the pointer had been on a card that the new list is too short for.\n\nNothing else changes, and your village stays as it is.\n\nFor Macs with Apple silicon and macOS 14 or later. Not signed with a paid Apple account: open it once, then choose **Open Anyway** in System Settings, Privacy & Security.\n\nSHA-256: `7de2d5e614499ea8d43aa2ac8083ebc9886a7bcdc28cb97cf08b0563de0e5982`",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v1.2.0",
-          "sha256": "ef23c46e4f13077540686fa17b0c721ee58d9e151139509be32bb7ba63efd705"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v1.2.1",
+          "sha256": "7de2d5e614499ea8d43aa2ac8083ebc9886a7bcdc28cb97cf08b0563de0e5982"
         }
       },
-      "updatedAt": "2027-01-02T12:22:27Z"
+      "updatedAt": "2027-01-02T14:41:16Z"
     },
     {
       "id": "novrin-fold",
