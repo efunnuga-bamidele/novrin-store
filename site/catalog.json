@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-02T05:52:56Z",
+  "generatedAt": "2027-01-02T06:57:41Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -72,6 +72,62 @@
       "updatedAt": "2026-12-22T14:46:45Z"
     },
     {
+      "id": "novrin-tower-watch",
+      "name": "Novrin Tower Watch",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Tower defence with heroes and own maps",
+      "description": "Creatures of the dusk come up the paths to put out the beacon. Stop them with seven towers and one of three heroes, on 25 maps in five lands, all drawn as solid figures with real light and shadow. Zoom in and out and move the view freely. There is a new map every day, waves without end, and an editor for your own maps.\n\nPause at any moment and give orders, or go back to the moment before a wave. No purchases, no advertising, no account. Every map was won by an automatic player, but nobody has played it by hand yet, so the difficulty may need changes. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with an automatic player, not yet played by people. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-tower-watch.png",
+      "accent": "#2a6fb8",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-tower-watch",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-tower-watch-0.2.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-tower-watch/releases/download/v0.2.0/novrin-tower-watch-0.2.0-arm64.dmg",
+          "size": 20725313,
+          "versionName": "0.2.0",
+          "releasedAt": "2027-01-02T06:53:19Z",
+          "releaseNotes": "Novrin Tower Watch 0.2.0\n\n\n- The field can be made larger and smaller: pinch, mouse wheel, ⌘ and scroll, buttons, or + and −. From far out the land goes on around the map.\n- The view can be moved: two fingers, a drag on the ground, or a drag with the right or middle button. Every corner comes to the middle. 0 shows the whole map again.\n- A small map shows paths, towers, creatures and the beacon when not everything can be seen. Click or drag in it to go there.\n- While a tower is in the hand, all free places are marked. Hold ⇧, or switch on Place several, to build one after another.\n- A click now counts when the button is let go, so that a drag can move the view.\n- Everything is a solid model with real light and shadow: all seven towers in every level and way, all twelve creatures, the five giants and the three heroes.\n- The five lands have new ground, water, paths, trees and rocks of their own, and a new gate and lighthouse. Lamps, embers and windows glow in the evening.\n- Creatures and heroes walk in eight steps, turn with the path and show their backs when they go up. Heroes are larger, so that you find them at once.\n\n\nFor Macs with Apple silicon and macOS 14 or later. Not signed with a paid Apple account: open it once, then choose Open Anyway in System Settings, Privacy & Security.\n\nSHA-256: `1337c5610c28c6ce17b30285da7afcd97dac25c1b3e43561742d34af765d7d9a`",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-tower-watch/releases/tag/v0.2.0",
+          "sha256": "1337c5610c28c6ce17b30285da7afcd97dac25c1b3e43561742d34af765d7d9a"
+        }
+      },
+      "updatedAt": "2027-01-02T06:53:19Z"
+    },
+    {
+      "id": "novrin-clan-keep",
+      "name": "Novrin Clan Keep",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Build a village into a country, and defend it",
+      "description": "A world-building and strategy game against the computer. Grow a fortress into a village, a town, a city and a country, with villagers, farms, animals, rivers, power, trade, roads, railways, ships and aircraft. Train sixteen kinds of troops, from spearfolk to tanks and fighter jets, and raid thirty villages made by hand, or villages without end. Guard your own with walls, electric fences, air defence and more, and watch every battle again.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-clan-keep.png",
+      "accent": "#e8663a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-clan-keep-1.0.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v1.0.0/novrin-clan-keep-1.0.0-arm64.dmg",
+          "size": 67249084,
+          "versionName": "1.0.0",
+          "releasedAt": "2027-01-02T06:53:02Z",
+          "releaseNotes": "Novrin Clan Keep 1.0.0\n\n\nClan Keep becomes a world-building game. The fights stay; they are now one part of a larger life.\n\n- **The view** goes out until the whole land can be seen, and moves freely past its edge. Click or drag in the field map to go there. While you build there is a grid, and Place several, or ⇧, keeps the same thing in your hand.\n- **More crews:** hire up to eight. The more they have raised, the quicker they are.\n- **New defences:** Flak Gun, Missile Battery, Radar, Searchlight, Mortar, Laser Tower, Mine, and the Electric Fence, a wall that strikes back.\n- **New troops:** Helicopter and Fighter Jet from the Air Base, Ambulance from the Hospital, Engineer from the Toolmaker. Raiders bring them too.\n- **Water and ways:** rivers, ponds, bridges, roads and railways, laid square by square. Walkers wade slowly, so water slows raiders down.\n- **People:** houses bring villagers. Food, water, parks, schools, a hospital and cloth bring joy, and joy and enough hands bring more of everything. You see them walk about, and animals graze beside their pens.\n- **Food and materials:** fields, orchards, hens, sheep, cows, pigs, horses, fishing, mill and bakery; wood, clay, iron, coal, bricks, steel, tools, wool and cloth.\n- **Power** from wind, sun and coal.\n- **Trade:** a market whose prices move, and routes to villages you have beaten, by cart, wagon, lorry, boat, ship, train and aircraft.\n- **Ages:** Fortress, Village, Town, City, Country. Each comes once, with a gift, and changes the look of your roads.\n- **Laws:** choose one, and more with a better Town Hall.\n- **Your country:** found up to six more settlements on the map and join them by road, rail, water or air.\n- Most strong villages without end now use the new defences, so the same number can show another village than in 0.5.0.\n- Nothing harms an older village: what is missing only means less of a gain. Battles and replays from 0.5.0 stay as they were.\n- Once this version has saved your village, 0.5.0 canno",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v1.0.0",
+          "sha256": "d0fb9bb65ce47507086a61b4ff701a73f2d8be79ad3e49abb13d64a38e1cacc1"
+        }
+      },
+      "updatedAt": "2027-01-02T06:53:02Z"
+    },
+    {
       "id": "novrin-forge",
       "name": "Novrin Forge",
       "developer": "BJTM Technologies",
@@ -98,34 +154,6 @@
         }
       },
       "updatedAt": "2027-01-02T02:18:48Z"
-    },
-    {
-      "id": "novrin-clan-keep",
-      "name": "Novrin Clan Keep",
-      "developer": "BJTM Technologies",
-      "category": "Games",
-      "tagline": "Build a village, train troops and raid bases",
-      "description": "A strategy game against the computer. Build a village with eight levels, train twelve kinds of troops, from spearfolk to robots, drones and tanks, and raid thirty villages made by hand, or villages without end. Build what you can pay for, sell what you no longer want, and buy more land. Watch every battle again, plan your layout, and defend yourself when raiders come.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-clan-keep.png",
-      "accent": "#e8663a",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-clan-keep-0.5.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v0.5.0/novrin-clan-keep-0.5.0-arm64.dmg",
-          "size": 34004935,
-          "versionName": "0.5.0",
-          "releasedAt": "2027-01-02T00:26:35Z",
-          "releaseNotes": "- Buildings, weapons and walls can be sold. Choose one and press Sell, or the Delete key. For a building the game asks first and says what comes back: half the plain price of all its levels. A wall goes at once and brings its whole price. What the village cannot do without stays, such as the Keep, the last quarry, or the room your army needs.\n- More land: the new Land button makes your field larger, up to four times, from 26 by 26 to 42 by 42 squares. Everything stays where it is.\n- Every building and weapon can be built as soon as you can pay for it, as many as you like, without waiting for a Keep level. What is beyond the number your Keep provides for costs more each time. Of Keep, Drill Yard, Iron Works and Smithy there is one. How high a building can be raised still depends on the Keep.\n- However many Muster Greens and Herb Huts there are, an army has at most 400 places and 40 helps.\n- Battles and replays from 0.4.0 stay as they were.\n- Once you have bought land, or built more than your Keep provides for, 0.4.0 cannot read your village any more. It would set the file aside and go on from an older copy.\n\n\nFor Macs with Apple silicon and macOS 14 or later. Not signed with a paid Apple account: open it once, then choose Open Anyway in System Settings, Privacy & Security.\n\nSHA-256: `2ba3d43a2e6e670c615f6963bf7e904e89fb2d5907674d58b0d3bed91925c199`",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v0.5.0",
-          "sha256": "2ba3d43a2e6e670c615f6963bf7e904e89fb2d5907674d58b0d3bed91925c199"
-        }
-      },
-      "updatedAt": "2027-01-02T00:26:35Z"
     },
     {
       "id": "novrin-notes",
@@ -1134,34 +1162,6 @@
         }
       },
       "updatedAt": "2026-12-30T07:23:59Z"
-    },
-    {
-      "id": "novrin-tower-watch",
-      "name": "Novrin Tower Watch",
-      "developer": "BJTM Technologies",
-      "category": "Games",
-      "tagline": "Tower defence with heroes and own maps",
-      "description": "Creatures of the dusk come up the paths to put out the beacon. Stop them with seven towers and one of three heroes, on 25 maps in five lands. There is a new map every day, waves without end, and an editor for your own maps.\n\nPause at any moment and give orders, or go back to the moment before a wave. No purchases, no advertising, no account. Every map was won by an automatic player, but nobody has played it by hand yet, so the difficulty may need changes. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac with an automatic player, not yet played by people. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-tower-watch.png",
-      "accent": "#2a6fb8",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-tower-watch",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-tower-watch-0.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-tower-watch/releases/download/v0.1.0/novrin-tower-watch-0.1.0-arm64.dmg",
-          "size": 3149600,
-          "versionName": "0.1.0",
-          "releasedAt": "2026-12-29T19:39:34Z",
-          "releaseNotes": "First version. A tower defence game: stop the creatures of the dusk before they put out the beacon.\n\n- Seven towers, each with two ways to upgrade, and seventeen creatures\n- Three heroes with two abilities each\n- Twenty-five maps in five lands, on easy, normal and hard\n- A new map every day, made from the date alone\n- An editor for your own maps, which can be given away as files\n- Pause at any moment, give orders while paused, and go back a wave\n- Mouse, trackpad or keyboard alone, and VoiceOver\n\n**Good to know**\n\n- No purchases, no advertising, no account and no waiting.\n- Every map was won by an automatic player on every difficulty. People may find some too easy or too hard.\n- A game you leave waits for you as it was before its wave.\n- It never uses the internet, so there is no list of other people's results.\n\n**Before you install**\n\n- This is an early version, tested on one Mac. Nobody has played it by hand yet. The sounds, a real trackpad, full screen and VoiceOver have not been tried by a person.\n- It needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.\n- It is not signed with an Apple developer certificate, so macOS blocks it the first time. Open it once, then go to System Settings > Privacy & Security and click Open Anyway.\n\nSHA-256:\n\n```\n8d6f712f50d14667a5f0497ff2440c21c07ca99e621fb046557ae0f498d57edf  novrin-tower-watch-0.1.0-arm64.dmg\n```",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-tower-watch/releases/tag/v0.1.0",
-          "sha256": "8d6f712f50d14667a5f0497ff2440c21c07ca99e621fb046557ae0f498d57edf"
-        }
-      },
-      "updatedAt": "2026-12-29T19:39:34Z"
     },
     {
       "id": "novrin-audio",
