@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-02T14:42:12Z",
+  "generatedAt": "2027-01-02T15:03:37Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -77,7 +77,7 @@
       "developer": "BJTM Technologies",
       "category": "Games",
       "tagline": "Build a village into a country, and defend it",
-      "description": "A world-building and strategy game against the computer. Grow a fortress into a village, a town, a city and a country, with villagers, farms, animals, rivers, power, trade, roads, railways, ships and aircraft. Train sixteen kinds of troops, from spearfolk to tanks and fighter jets, and raid thirty villages made by hand, or villages without end. Guard your own with walls, electric fences and air defence, while your army, aircraft, cars and tanks go out to meet raiders, and watch every battle again. The Keep and most buildings have twenty levels, the land grows by twelve strips, and one button joins everything by roads. Turn the view to see what stands behind a building.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "description": "A world-building and strategy game against the computer. Grow a fortress into a village, a town, a city and a country, with villagers, farms, animals, rivers, power, trade, roads, railways, ships and aircraft. Train sixteen kinds of troops, from spearfolk to tanks and fighter jets, and raid thirty villages made by hand, or villages without end. Guard your own with walls, electric fences and air defence, while your army, aircraft, cars and tanks go out to meet raiders, and watch every battle again. The Keep and most buildings have twenty levels, the land grows by twelve strips, and one button joins everything by roads. Turn the view to see what stands behind a building.\n\nSpring, summer, autumn and winter pass over your village, with day and night, rain, snow and storms. Wild beasts come out of the woods, from wolves to trolls and dragons. Twelve heroes, among them a knight, a mage, a witch, a hunter and a tamer, fight for you at home and on raids, and tamed beasts live in a yard of their own. Travellers bring tales in which you choose the way, and every season has its feast.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
       "icon": "icons/novrin-clan-keep.png",
       "accent": "#e8663a",
       "featured": false,
@@ -86,18 +86,18 @@
       "screenshots": [],
       "releases": {
         "macos": {
-          "fileName": "novrin-clan-keep-1.2.1-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v1.2.1/novrin-clan-keep-1.2.1-arm64.dmg",
-          "size": 70644672,
-          "versionName": "1.2.1",
-          "releasedAt": "2027-01-02T14:41:16Z",
-          "releaseNotes": "- The game no longer quits when you change to another list while the Build panel is open. It happened when the pointer had been on a card that the new list is too short for.\n\nNothing else changes, and your village stays as it is.\n\nFor Macs with Apple silicon and macOS 14 or later. Not signed with a paid Apple account: open it once, then choose **Open Anyway** in System Settings, Privacy & Security.\n\nSHA-256: `7de2d5e614499ea8d43aa2ac8083ebc9886a7bcdc28cb97cf08b0563de0e5982`",
+          "fileName": "novrin-clan-keep-1.3.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v1.3.0/novrin-clan-keep-1.3.0-arm64.dmg",
+          "size": 84817108,
+          "versionName": "1.3.0",
+          "releasedAt": "2027-01-02T15:02:55Z",
+          "releaseNotes": "- **Four seasons and a whole day.** Morning, noon, evening and night follow each other while you play, and spring, summer, autumn and winter after them, with blossom, high corn, red leaves and snow, with rain, mist, snowfall and storms. Each season gives a little more of something and never takes anything. In Settings you can also keep one light all the time.\n- **Wild beasts** come out of the woods now and then from Keep 3 on, more often at night and in winter: wolves, boars, bears, great bats, giant spiders and trolls, and as great events the Frost Wyrm and the Ember Dragon. You are warned, may send them away at no cost, and can switch them off.\n- **Twelve heroes** live in the new **Guild Hall**, from Keep 5 on: Knight, Mage, Frost Mage, Witch, Hunter, Tamer, Druid, Paladin, Rogue, Necromancer, Smith and Bard. Each has a power of its own. They fight beside your guard at home, and up to three go on a raid with you. Who falls rests and comes back.\n- **Companions:** the Tamer can tame beaten beasts. Up to three live in the new **Beast Yard**, from Keep 7 on, and help to defend your village.\n- **Tales and feasts:** travellers come to the gate with nineteen tales in which you choose how it goes on, and every season has a feast with three tasks. Some tales leave a keepsake before your village.\n- Raiders of other clans bring heroes, too, when your Keep is high enough.\n- Battles fought before this version cannot be watched any more, as the rules have changed. Your village stays as it was. If raiders, or a raid of yours, were on the way at that moment, they are called off and your troops come home.\n- Once this version has saved your village, older versions cannot read it any more. They would set the file aside and go on from an older copy.\n\nFor Macs with Apple silicon and macOS 14 or later. Not signed with a paid Apple account: open it once, then choose **Open Anyway** in System Settings, Privacy & Security.\n\nSHA-256: `de08a6b63bb2505f967a447d54d7537586b2016e5c612ec469d31bd",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v1.2.1",
-          "sha256": "7de2d5e614499ea8d43aa2ac8083ebc9886a7bcdc28cb97cf08b0563de0e5982"
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v1.3.0",
+          "sha256": "de08a6b63bb2505f967a447d54d7537586b2016e5c612ec469d31bd7478bb3dc"
         }
       },
-      "updatedAt": "2027-01-02T14:41:16Z"
+      "updatedAt": "2027-01-02T15:02:55Z"
     },
     {
       "id": "novrin-fold",
