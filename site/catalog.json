@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-02T09:10:44Z",
+  "generatedAt": "2027-01-02T09:30:31Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -72,6 +72,38 @@
       "updatedAt": "2026-12-22T14:46:45Z"
     },
     {
+      "id": "novrin-fold",
+      "name": "Novrin Fold",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "An everyday home screen for the Galaxy Z Fold 7",
+      "description": "A calm home screen for Samsung's Galaxy Z Fold 7, with one layout for the outside screen and two pages side by side on the inside. Half folded, the content splits at the fold.\n\nEight themes with painted scenes: waves, mountains, a meadow, the sea, a tree that follows the seasons, a city and the night sky. The sun, the moon and your town's weather appear in them. Choose from twelve colour sets and four clocks, or use your own photo.\n\nToday shows the next appointment, weather, to-dos and tonight's dinner. There are to-dos with reminders, a calendar, notes, a diary, habits, a shopping list sorted by aisle, recipes with cooking timers and a week plan, birthdays, favourite people with one-tap calls, and a photo of the day. Calm time hides everything but the apps you choose.\n\nEverything stays on the phone: no account, no advertising, no tracking. Only for the weather, the town you choose is sent to Open-Meteo.com.\n\nFor Android 12 or later. It has been tested on a computer, but not yet on a real phone. Your old home screen stays on the phone, and you can switch back at any time under Settings > Apps > Choose default apps.",
+      "icon": "icons/novrin-fold.png",
+      "accent": "#7c5bc4",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-fold",
+      "screenshots": [],
+      "releases": {
+        "android": {
+          "fileName": "Novrin-Fold-1.1.0.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-fold/releases/download/v1.1.0/Novrin-Fold-1.1.0.apk",
+          "size": 24425180,
+          "versionName": "1.1.0",
+          "releasedAt": "2027-01-02T09:28:39Z",
+          "releaseNotes": "New looks and new helpers. Updating keeps everything.\n\n- **Eight themes**, each with a painting of its own: waves, mountains, a meadow, the sea, a tree that follows the seasons, a city, the night sky. The sun, the moon in its real phase and your town's weather appear in them.\n- **Twelve colour sets** or the colours of your wallpaper, your own photo as the background, four clocks, classic headings, larger icons and icons in the theme's colours.\n- **Reminders** for to-dos at a time, on the morning of birthdays and special days, and to-dos that come back every day, week or month.\n- **Diary**: a few words a day, which return on the same day next year.\n- **Weather** for the next hours and seven days, with painted signs.\n- **Cooking timers** from recipes, and the screen stays on while one is open.\n- New cards for Today: habits, a countdown and the diary. Notes can have colours. Search can go on to the web.\n\nTested on a computer, not yet on a real phone.",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-fold/releases/tag/v1.1.0",
+          "sha256": "0b9cdba099c005453f4699051af65d0dbe430eb3be0fd2a5c78ebd4e70a20b7d",
+          "packageName": "org.novrin.fold",
+          "versionCode": 2,
+          "minSdk": 31,
+          "targetSdk": 35
+        }
+      },
+      "updatedAt": "2027-01-02T09:28:39Z"
+    },
+    {
       "id": "novrin-clan-keep",
       "name": "Novrin Clan Keep",
       "developer": "BJTM Technologies",
@@ -98,38 +130,6 @@
         }
       },
       "updatedAt": "2027-01-02T09:09:53Z"
-    },
-    {
-      "id": "novrin-fold",
-      "name": "Novrin Fold",
-      "developer": "BJTM Technologies",
-      "category": "System",
-      "tagline": "An everyday home screen for the Galaxy Z Fold 7",
-      "description": "A calm home screen for Samsung's Galaxy Z Fold 7, with one layout for the outside screen and two pages side by side on the inside. Half folded, the content splits at the fold.\n\nToday shows the next appointment, weather, to-dos and tonight's dinner. There is a calendar, notes, habits, a shopping list sorted by aisle, recipes with a week plan, birthdays, favourite people with one-tap calls, and a photo of the day. Calm time hides everything but the apps you choose.\n\nEverything stays on the phone: no account, no advertising, no tracking. Only for the weather, the town you choose is sent to Open-Meteo.com.\n\nFirst version, for Android 12 or later. It has been tested on a computer, but not yet on a real phone. Your old home screen stays on the phone, and you can switch back at any time under Settings > Apps > Choose default apps.",
-      "icon": "icons/novrin-fold.png",
-      "accent": "#7c5bc4",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-fold",
-      "screenshots": [],
-      "releases": {
-        "android": {
-          "fileName": "Novrin-Fold-1.0.0.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-fold/releases/download/v1.0.0/Novrin-Fold-1.0.0.apk",
-          "size": 24159704,
-          "versionName": "1.0.0",
-          "releasedAt": "2027-01-02T08:49:31Z",
-          "releaseNotes": "The first version: an everyday home screen for the Galaxy Z Fold 7.\n\n- One layout for the outside screen, two pages side by side on the inside, and a split at the fold when it stands half open.\n- Calendar, to-dos, notes, shopping list, recipes and week plan, people and birthdays, habits, photos, weather, calm time.\n- Everything stays on the phone. No account, no advertising, no tracking.\n\nNew and not yet tried on many phones. Your old home screen stays and can be chosen again at any time. How to install it: see the README.",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-fold/releases/tag/v1.0.0",
-          "sha256": "9a3b76bf48ddc570f7d9556e5dfd02b89d4bbb98f5349a41616e5f737662ad04",
-          "packageName": "org.novrin.fold",
-          "versionCode": 1,
-          "minSdk": 31,
-          "targetSdk": 35
-        }
-      },
-      "updatedAt": "2027-01-02T08:49:31Z"
     },
     {
       "id": "novrin-tower-watch",

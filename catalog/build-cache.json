@@ -600,5 +600,15 @@
     "label": null,
     "sha256": "9a3b76bf48ddc570f7d9556e5dfd02b89d4bbb98f5349a41616e5f737662ad04",
     "size": 24159704
+  },
+  "gh:988773616:2027-01-02T09:28:38Z": {
+    "packageName": "org.novrin.fold",
+    "versionCode": 2,
+    "versionName": "1.1.0",
+    "minSdk": 31,
+    "targetSdk": 35,
+    "label": null,
+    "sha256": "0b9cdba099c005453f4699051af65d0dbe430eb3be0fd2a5c78ebd4e70a20b7d",
+    "size": 24425180
   }
 }
