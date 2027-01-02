@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-02T09:30:31Z",
+  "generatedAt": "2027-01-02T10:21:43Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -77,7 +77,7 @@
       "developer": "BJTM Technologies",
       "category": "System",
       "tagline": "An everyday home screen for the Galaxy Z Fold 7",
-      "description": "A calm home screen for Samsung's Galaxy Z Fold 7, with one layout for the outside screen and two pages side by side on the inside. Half folded, the content splits at the fold.\n\nEight themes with painted scenes: waves, mountains, a meadow, the sea, a tree that follows the seasons, a city and the night sky. The sun, the moon and your town's weather appear in them. Choose from twelve colour sets and four clocks, or use your own photo.\n\nToday shows the next appointment, weather, to-dos and tonight's dinner. There are to-dos with reminders, a calendar, notes, a diary, habits, a shopping list sorted by aisle, recipes with cooking timers and a week plan, birthdays, favourite people with one-tap calls, and a photo of the day. Calm time hides everything but the apps you choose.\n\nEverything stays on the phone: no account, no advertising, no tracking. Only for the weather, the town you choose is sent to Open-Meteo.com.\n\nFor Android 12 or later. It has been tested on a computer, but not yet on a real phone. Your old home screen stays on the phone, and you can switch back at any time under Settings > Apps > Choose default apps.",
+      "description": "A calm home screen for Samsung's Galaxy Z Fold 7, with one layout for the outside screen and two pages side by side on the inside. Half folded, the content splits at the fold.\n\nThe Novrin look: deep colours that change from place to place, clear glass cards, glass emblems and light headings. Novrin Day is its bright sister. Painted themes with waves, mountains, the sea or the night sky, more colour sets, or your own photo can be chosen instead.\n\nHome greets you with the date and the weather, a search field, your favourite apps and large buttons for Planner, Kitchen, People and Notes. Phone, messages, browser and camera stay at the bottom of every page, and the round plus takes a to-do, something to buy or a note.\n\nThere are to-dos with reminders, a calendar, notes, a diary, habits, a shopping list sorted by aisle, recipes with cooking timers and a week plan, birthdays, favourite people with one-tap calls, and a photo of the day. Calm time hides everything but the apps you choose.\n\nEverything stays on the phone: no account, no advertising, no tracking. Only for the weather, the town you choose is sent to Open-Meteo.com.\n\nFor Android 12 or later. It has been tested on a computer, but not yet on a real phone. Your old home screen stays on the phone, and you can switch back at any time under Settings > Apps > Choose default apps.",
       "icon": "icons/novrin-fold.png",
       "accent": "#7c5bc4",
       "featured": false,
@@ -86,22 +86,22 @@
       "screenshots": [],
       "releases": {
         "android": {
-          "fileName": "Novrin-Fold-1.1.0.apk",
-          "url": "https://github.com/efunnuga-bamidele/novrin-fold/releases/download/v1.1.0/Novrin-Fold-1.1.0.apk",
-          "size": 24425180,
-          "versionName": "1.1.0",
-          "releasedAt": "2027-01-02T09:28:39Z",
-          "releaseNotes": "New looks and new helpers. Updating keeps everything.\n\n- **Eight themes**, each with a painting of its own: waves, mountains, a meadow, the sea, a tree that follows the seasons, a city, the night sky. The sun, the moon in its real phase and your town's weather appear in them.\n- **Twelve colour sets** or the colours of your wallpaper, your own photo as the background, four clocks, classic headings, larger icons and icons in the theme's colours.\n- **Reminders** for to-dos at a time, on the morning of birthdays and special days, and to-dos that come back every day, week or month.\n- **Diary**: a few words a day, which return on the same day next year.\n- **Weather** for the next hours and seven days, with painted signs.\n- **Cooking timers** from recipes, and the screen stays on while one is open.\n- New cards for Today: habits, a countdown and the diary. Notes can have colours. Search can go on to the web.\n\nTested on a computer, not yet on a real phone.",
+          "fileName": "Novrin-Fold-1.2.0.apk",
+          "url": "https://github.com/efunnuga-bamidele/novrin-fold/releases/download/v1.2.0/Novrin-Fold-1.2.0.apk",
+          "size": 24534492,
+          "versionName": "1.2.0",
+          "releasedAt": "2027-01-02T10:20:07Z",
+          "releaseNotes": "The Novrin look. Updating keeps everything you have written and chosen, except the theme: it changes to Novrin once.\n\n- **New look**: deep colours that change from place to place, clear glass cards, glass emblems and light, thin headings. **Novrin Day** is its bright sister.\n- **Home page**: greeting with date, time and weather, a search field, and large buttons for **Planner**, **Kitchen**, **People** and **Notes**. Your favourite apps come right below.\n- **No bar at the side**: the places are in one glass bar at the bottom, on both screens.\n- **Phone, messages, browser and camera** stay at the bottom of every page.\n- **The round plus** takes a to-do, something to buy or a note in one go.\n- The painted themes are still there, under Settings, Themes.\n\nTested on a computer, not yet on a real phone.",
           "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-fold/releases/tag/v1.1.0",
-          "sha256": "0b9cdba099c005453f4699051af65d0dbe430eb3be0fd2a5c78ebd4e70a20b7d",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-fold/releases/tag/v1.2.0",
+          "sha256": "a5ed680c5840bfea8f5dc37853b9756e5c3d77911dfd131fd86b98dc1e28cd03",
           "packageName": "org.novrin.fold",
-          "versionCode": 2,
+          "versionCode": 3,
           "minSdk": 31,
           "targetSdk": 35
         }
       },
-      "updatedAt": "2027-01-02T09:28:39Z"
+      "updatedAt": "2027-01-02T10:20:07Z"
     },
     {
       "id": "novrin-clan-keep",
