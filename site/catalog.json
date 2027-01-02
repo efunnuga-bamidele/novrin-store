@@ -4,7 +4,7 @@
     "name": "Novrin Store",
     "siteUrl": "https://efunnuga-bamidele.github.io/novrin-store/"
   },
-  "generatedAt": "2027-01-02T12:02:28Z",
+  "generatedAt": "2027-01-02T12:23:29Z",
   "apps": [
     {
       "id": "novrin-store",
@@ -72,6 +72,34 @@
       "updatedAt": "2026-12-22T14:46:45Z"
     },
     {
+      "id": "novrin-clan-keep",
+      "name": "Novrin Clan Keep",
+      "developer": "BJTM Technologies",
+      "category": "Games",
+      "tagline": "Build a village into a country, and defend it",
+      "description": "A world-building and strategy game against the computer. Grow a fortress into a village, a town, a city and a country, with villagers, farms, animals, rivers, power, trade, roads, railways, ships and aircraft. Train sixteen kinds of troops, from spearfolk to tanks and fighter jets, and raid thirty villages made by hand, or villages without end. Guard your own with walls, electric fences and air defence, while your army, aircraft, cars and tanks go out to meet raiders, and watch every battle again. The Keep and most buildings have twenty levels, the land grows by twelve strips, and one button joins everything by roads. Turn the view to see what stands behind a building.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
+      "icon": "icons/novrin-clan-keep.png",
+      "accent": "#e8663a",
+      "featured": false,
+      "iconUrl": null,
+      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep",
+      "screenshots": [],
+      "releases": {
+        "macos": {
+          "fileName": "novrin-clan-keep-1.2.0-arm64.dmg",
+          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v1.2.0/novrin-clan-keep-1.2.0-arm64.dmg",
+          "size": 70644615,
+          "versionName": "1.2.0",
+          "releasedAt": "2027-01-02T12:22:27Z",
+          "releaseNotes": "- **Your village defends itself for real.** When raiders land, your army, the helicopters and jets of the Air Base, and the cars and tanks of the new **Motor Pool** go out to meet them, and go home when none are left. Nobody is lost by it. The card that warns you says who would come out; the report says who came. A switch under Build, Defences keeps the army at home.\n- Raiders come stronger against a strong guard, but a guard always helps.\n- **Twenty levels** instead of eight, for the Keep, walls, troops, the Smithy and most buildings. They look grander from levels 9, 13 and 17. Towns and ages go on growing with them, and villages without end can be chosen up to strength 20.\n- **More land:** twelve strips instead of four, up to 74 by 74 squares.\n- **Roads by themselves:** one button under Build, Water and roads, joins your buildings by roads. You see the plan and its price first. Carts, and later wagons and lorries, drive there also without a Depot, and cars of your guard are quicker on roads.\n- Large villages stay smooth when raiders come, when they leave, and when a long battle is watched again.\n- Long prices and large stores fit on their cards also in a small window.\n- Battles fought before this version cannot be watched any more, as the rules have changed. Your village stays as it was. If raiders, or a raid of yours, were on the way at that moment, they are called off and your troops come home.\n- Once this version has saved your village, 1.1.0 cannot read it any more. It would set the file aside and go on from an older copy.\n\n\nFor Macs with Apple silicon and macOS 14 or later. Not signed with a paid Apple account: open it once, then choose Open Anyway in System Settings, Privacy & Security.\n\nSHA-256: `ef23c46e4f13077540686fa17b0c721ee58d9e151139509be32bb7ba63efd705`",
+          "source": "github",
+          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v1.2.0",
+          "sha256": "ef23c46e4f13077540686fa17b0c721ee58d9e151139509be32bb7ba63efd705"
+        }
+      },
+      "updatedAt": "2027-01-02T12:22:27Z"
+    },
+    {
       "id": "novrin-fold",
       "name": "Novrin Fold",
       "developer": "BJTM Technologies",
@@ -102,34 +130,6 @@
         }
       },
       "updatedAt": "2027-01-02T11:56:45Z"
-    },
-    {
-      "id": "novrin-clan-keep",
-      "name": "Novrin Clan Keep",
-      "developer": "BJTM Technologies",
-      "category": "Games",
-      "tagline": "Build a village into a country, and defend it",
-      "description": "A world-building and strategy game against the computer. Grow a fortress into a village, a town, a city and a country, with villagers, farms, animals, rivers, power, trade, roads, railways, ships and aircraft. Train sixteen kinds of troops, from spearfolk to tanks and fighter jets, and raid thirty villages made by hand, or villages without end. Guard your own with walls, electric fences, air defence and more, and watch every battle again. Turn the view to see what stands behind a building.\n\nNo advertising, no purchases, no account, and no waiting for days. Nothing is lost because you were away. It never uses the internet.\n\nEarly version for Macs with Apple silicon (M1 or newer) and macOS 14 or later, tested on one Mac by automatic play, not yet by people, so the difficulty may still need changes. It is not signed with an Apple developer certificate, so macOS blocks it the first time: open it once, then go to System Settings > Privacy & Security and click Open Anyway.",
-      "icon": "icons/novrin-clan-keep.png",
-      "accent": "#e8663a",
-      "featured": false,
-      "iconUrl": null,
-      "repoUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep",
-      "screenshots": [],
-      "releases": {
-        "macos": {
-          "fileName": "novrin-clan-keep-1.1.0-arm64.dmg",
-          "url": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/download/v1.1.0/novrin-clan-keep-1.1.0-arm64.dmg",
-          "size": 66752665,
-          "versionName": "1.1.0",
-          "releasedAt": "2027-01-02T09:09:53Z",
-          "releaseNotes": "Novrin Clan Keep 1.1.0\n\n\n- **The game no longer freezes** for a moment or for seconds: when you open Battles, Troops, Raids or How to Play, when a battle begins or ends, when a sound plays for the first time, and after a quiet minute. Pictures, sounds and saving are now done on the side.\n- **Turn the view** to see what stands behind a building: with the two round arrows beside + and −, the keys , and . or two fingers on the trackpad. “Face North” in the View menu brings it back. The field map turns too and shows where north is.\n\n\nFor Macs with Apple silicon and macOS 14 or later. Not signed with a paid Apple account: open it once, then choose Open Anyway in System Settings, Privacy & Security.\n\nSHA-256: `202a11a31d89915bba38e738f093fa25f9a067a64962a10c41f5f33f9197bf94`",
-          "source": "github",
-          "releaseUrl": "https://github.com/efunnuga-bamidele/novrin-clan-keep/releases/tag/v1.1.0",
-          "sha256": "202a11a31d89915bba38e738f093fa25f9a067a64962a10c41f5f33f9197bf94"
-        }
-      },
-      "updatedAt": "2027-01-02T09:09:53Z"
     },
     {
       "id": "novrin-tower-watch",
