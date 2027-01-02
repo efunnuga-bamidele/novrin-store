@@ -1915,6 +1915,26 @@
           "asset": "^novrin\\-forge\\-.*\\.dmg$"
         }
       ]
+    },
+    {
+      "id": "novrin-fold",
+      "name": "Novrin Fold",
+      "developer": "BJTM Technologies",
+      "category": "System",
+      "tagline": "An everyday home screen for the Galaxy Z Fold 7",
+      "description": "A calm home screen for Samsung's Galaxy Z Fold 7, with one layout for the outside screen and two pages side by side on the inside. Half folded, the content splits at the fold.\n\nToday shows the next appointment, weather, to-dos and tonight's dinner. There is a calendar, notes, habits, a shopping list sorted by aisle, recipes with a week plan, birthdays, favourite people with one-tap calls, and a photo of the day. Calm time hides everything but the apps you choose.\n\nEverything stays on the phone: no account, no advertising, no tracking. Only for the weather, the town you choose is sent to Open-Meteo.com.\n\nFirst version, for Android 12 or later. It has been tested on a computer, but not yet on a real phone. Your old home screen stays on the phone, and you can switch back at any time under Settings > Apps > Choose default apps.",
+      "icon": "icons/novrin-fold.png",
+      "accent": "#7c5bc4",
+      "featured": false,
+      "repo": "novrin-fold",
+      "sources": [
+        {
+          "platform": "android",
+          "kind": "github",
+          "repo": "novrin-fold",
+          "asset": "^Novrin\\-Fold\\-.*\\.apk$"
+        }
+      ]
     }
   ]
 }
